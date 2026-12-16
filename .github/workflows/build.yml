@@ -1,0 +1,95 @@
+name: Build
+
+# Every push and PR gets a pass/fail mark and the DLL as a downloadable artifact.
+# Tags starting with v also publish a GitHub release.
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest    # net48 cannot be built anywhere else
+    permissions:
+      contents: write          # only used by the release step, and only on a tag
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # The shader bundle is built with Unity 2018.4 (unity/PPSBundle), which the runner does not
+      # have, so CI uses the committed copy. The csproj only warns when it is missing - a DLL
+      # without it loads but stays inactive - so fail loudly here instead.
+      - name: Check shader bundle
+        shell: pwsh
+        run: |
+          $b = 'src/HS2PostProcessing/Resources/pps303.unity3d'
+          if (-not (Test-Path $b)) { throw "$b is missing - build it from unity/PPSBundle and commit it." }
+          Get-Item $b | Select-Object Name, Length
+
+      - uses: microsoft/setup-msbuild@v2
+
+      # Both feeds in nuget.config (BepInEx, IllusionMods) are public, so restore needs no credentials.
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ hashFiles('**/*.csproj', 'nuget.config') }}
+          restore-keys: nuget-
+
+      # Two projects over one set of sources: Honey Select 2, and AI-Shoujo (src/AIGraphics).
+      - name: Restore
+        run: |
+          msbuild src/HS2PostProcessing/HS2PostProcessing.csproj -t:Restore -v:minimal
+          msbuild src/AIGraphics/AIGraphics.csproj -t:Restore -v:minimal
+
+      # UseSharedCompilation=false keeps VBCSCompiler from holding obj\ open.
+      - name: Build
+        run: |
+          msbuild src/HS2PostProcessing/HS2PostProcessing.csproj -p:Configuration=Release -p:UseSharedCompilation=false -v:minimal
+          msbuild src/AIGraphics/AIGraphics.csproj -p:Configuration=Release -p:UseSharedCompilation=false -v:minimal
+
+      - name: Read plugin version
+        id: ver
+        shell: pwsh
+        run: |
+          $m = Select-String -Path 'src/HS2PostProcessing/Plugin.cs' -Pattern 'public const string Version = "([^"]+)"'
+          if (-not $m) { throw 'Could not find the Version constant in src/HS2PostProcessing/Plugin.cs' }
+          $v = $m.Matches[0].Groups[1].Value
+          Write-Host "version = $v"
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      # A release named after a tag that disagrees with the DLL's own version is worse than none.
+      - name: Check tag matches version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          if ('${{ github.ref_name }}' -ne 'v${{ steps.ver.outputs.version }}') {
+            throw "Tag ${{ github.ref_name }} does not match Plugin.Version ${{ steps.ver.outputs.version }} - bump Version before tagging."
+          }
+
+      - name: Collect
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          # One DLL a game, under Graphics' assembly names (see AssemblyName in each csproj).
+          Copy-Item src/HS2PostProcessing/bin/Release/net48/HS2Graphics.dll out/
+          Copy-Item src/AIGraphics/bin/Release/net48/AIGraphics.dll out/
+          Get-ChildItem out | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HS2PostProcessing-${{ steps.ver.outputs.version }}-${{ github.sha }}
+          path: out/
+          if-no-files-found: error
+
+      # gh is preinstalled on the runner, so no third-party action is needed.
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" (Get-ChildItem out | ForEach-Object FullName) `
+            --title "${{ steps.ver.outputs.version }}" --generate-notes

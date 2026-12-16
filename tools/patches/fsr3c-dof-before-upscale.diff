@@ -1,0 +1,32 @@
+diff --git a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
+index db481a8..d06f84a 100644
+--- a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
++++ b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
+@@ -1211,6 +1211,18 @@ namespace HS2PostProcessing.Rendering
+                     // the full display size.
+                     superResolution.ConfigureJitteredProjectionMatrix(context);
+ 
++                    // Depth of field goes first, at the render size: its CoC comes from the camera's
++                    // depth, which is at that size and jittered like the picture before the upscaler,
++                    // but no longer lines up with the upscaled one - the blur then stops short of fine
++                    // edges such as hair. Graphics' FSR3 ran after its whole stack, so its DoF did too.
++                    int depthOfFieldFirst = RenderEffect<DepthOfField>(context, true);
++                    if (depthOfFieldFirst > -1)
++                    {
++                        if (lastTarget > -1)
++                            cmd.ReleaseTemporaryRT(lastTarget);
++                        lastTarget = depthOfFieldFirst;
++                    }
++
+                     context.SetRenderSize(superResolution.UpscaleSize);
+ 
+                     var upscaleTarget = m_TargetPool.Get();
+@@ -1397,7 +1409,7 @@ namespace HS2PostProcessing.Rendering
+             // Depth of field final combination pass used to be done in Uber which led to artifacts
+             // when used at the same time as Bloom (because both effects used the same source, so
+             // the stronger bloom was, the more DoF was eaten away in out of focus areas)
+-            int depthOfFieldTarget = RenderEffect<DepthOfField>(context, true);
++            int depthOfFieldTarget = context.IsSuperResolutionActive() ? -1 : RenderEffect<DepthOfField>(context, true);   // HS2 FSR3: before the upscaler
+ 
+             // Motion blur is a separate pass - could potentially be done after DoF depending on the
+             // kind of results you're looking for...

@@ -1,0 +1,72 @@
+diff --git a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
+index 5f8270c..db481a8 100644
+--- a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
++++ b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
+@@ -218,6 +218,7 @@ namespace HS2PostProcessing.Rendering
+         RenderTexture m_opaqueOnly;
+         RenderTexture m_upscaledOutput;
+         RenderTexture m_originalTargetTexture;
++        bool m_CaptureRender;
+ 
+         bool m_SettingsUpdateNeeded = true;
+         bool m_IsRenderingInSceneView = false;
+@@ -473,6 +474,9 @@ namespace HS2PostProcessing.Rendering
+ 
+         void LateUpdate()
+         {
++            // HS2 FSR3: in case a capture render never reached OnPostRender.
++            EndCaptureRender();
++
+             // HS2 FSR3: temporarily take control of the camera's target texture, so that the upscaled
+             // output doesn't get clipped to the shrunken viewport.
+             if (m_Camera != null && m_CurrentContext != null && m_Camera.targetTexture != null && m_CurrentContext.IsSuperResolutionActive())
+@@ -502,6 +506,18 @@ namespace HS2PostProcessing.Rendering
+             if (m_Camera == null || m_CurrentContext == null)
+                 InitLegacy();
+ 
++            // HS2 FSR3: a camera that still has a target texture here is being rendered by someone
++            // else (Screencap's PNG export, a mirror): LateUpdate takes the target away on every frame
++            // FSR3 renders itself. Such a render is a single frame at another size, so FSR3 would start
++            // from an empty history and DoF from an empty CoC history - hair and DoF edges come out
++            // torn. It is rendered natively with SMAA instead, and FSR3 keeps its context for the
++            // next frame on screen.
++            if (antialiasingMode == Antialiasing.AdvancedUpscaling && m_Camera.targetTexture != null)
++            {
++                m_CaptureRender = true;
++                antialiasingMode = Antialiasing.SubpixelMorphologicalAntialiasing;
++            }
++
+             // Postprocessing does tweak load/store actions when it uses render targets.
+             // But when using builtin render pipeline, Camera will silently apply viewport when setting render target,
+             //   meaning that Postprocessing might think that it is rendering to fullscreen RT
+@@ -640,8 +656,10 @@ namespace HS2PostProcessing.Rendering
+                 // LateUpdate may have shrunk the viewport on the frame FSR3 was switched off.
+                 superResolution.ResetCameraViewport(context);
+ 
+-                // Ensure all of FSR3's resources are released when it's not in use
+-                superResolution.Release();
++                // Ensure all of FSR3's resources are released when it's not in use - but not for a
++                // capture render, after which the screen goes on upscaling with the same context.
++                if (!m_CaptureRender)
++                    superResolution.Release();
+ 
+                 if (m_originalTargetTexture != null)
+                 {
+@@ -831,6 +849,17 @@ namespace HS2PostProcessing.Rendering
+                         m_Camera.ResetStereoProjectionMatrices();
+                 }
+             }
++
++            EndCaptureRender();
++        }
++
++        // HS2 FSR3: FSR3 again after a capture render (see OnPreCull).
++        void EndCaptureRender()
++        {
++            if (!m_CaptureRender)
++                return;
++            m_CaptureRender = false;
++            antialiasingMode = Antialiasing.AdvancedUpscaling;
+         }
+ 
+         /// <summary>

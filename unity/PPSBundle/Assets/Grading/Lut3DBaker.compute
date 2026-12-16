@@ -1,0 +1,381 @@
+// PPv2 3.0.3's Lut3DBaker.compute, grown into the one place colour is graded in HDR.
+//
+// Two more tone mappers, baked into the LUT next to ACES and Neutral: Khronos PBR Neutral, and AgX.
+// ColorGrading.cs picks their kernels for Tonemapper.PBRNeutral and Tonemapper.AgX (tools/patches.js).
+//
+// And the grade has three parts now, all of them per-colour and so all of them in the bake:
+//
+//   the scene's light      perceptual (Oklab) grade, contrast, white balance, colour filter,
+//   (before the mapper)    ASC CDL, channel mixer, the wheels, hue, saturation, vibrance
+//   the tone mapper        None, Neutral, ACES, PBR Neutral, Custom, AgX
+//   the finished picture   brightness, contrast, the wheels and saturation as the screen gets them
+//   (after the mapper)
+//
+// PPv2 graded before the mapper only. Graphics added what was missing as full-screen passes around
+// the stack - an Oklab pass, and two "colour layers" whose shaders exist only compiled - which is
+// three places to set a contrast and two passes a frame for arithmetic a LUT does for nothing.
+//
+// The additions are switched by a flag each, set by the plugin's modules on this shader itself
+// (Modules/ColorGrading.cs, Modules/ColorExtras.cs). All zero - nobody set them - is PPv2's own bake.
+#include "Packages/com.unity.postprocessing/PostProcessing/Shaders/StdLib.hlsl"
+#include "Packages/com.unity.postprocessing/PostProcessing/Shaders/Colors.hlsl"
+#include "Packages/com.unity.postprocessing/PostProcessing/Shaders/ACES.hlsl"
+
+#pragma kernel KGenLut3D_NoTonemap      TONEMAPPING_NONE
+#pragma kernel KGenLut3D_AcesTonemap    TONEMAPPING_ACES
+#pragma kernel KGenLut3D_NeutralTonemap TONEMAPPING_NEUTRAL
+#pragma kernel KGenLut3D_CustomTonemap  TONEMAPPING_CUSTOM
+#pragma kernel KGenLut3D_PBRNeutralTonemap TONEMAPPING_PBRNEUTRAL
+#pragma kernel KGenLut3D_AgXTonemap     TONEMAPPING_AGX
+
+// Verbatim from KhronosGroup/ToneMapping, PBR_Neutral/pbrNeutral.glsl.
+// Input is non-negative linear Rec.709, which is what colorLinear is where it is called.
+float3 PBRNeutralTonemap(float3 color)
+{
+    const float startCompression = 0.8 - 0.04;
+    const float desaturation = 0.15;
+
+    float x = min(color.r, min(color.g, color.b));
+    float offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
+    color -= offset;
+
+    float peak = max(color.r, max(color.g, color.b));
+    if (peak < startCompression) return color;
+
+    const float d = 1.0 - startCompression;
+    float newPeak = 1.0 - d * d / (peak + d - startCompression);
+    color *= newPeak / peak;
+
+    float g = 1.0 - 1.0 / (desaturation * (peak - newPeak) + 1.0);
+    return lerp(color, newPeak.xxx, g);
+}
+
+RWTexture3D<float4> _Output;
+
+CBUFFER_START(Params)
+    float4 _Size; // x: lut_size, y: 1 / (lut_size - 1), zw: unused
+
+    float4 _ColorBalance;
+    float4 _ColorFilter;
+    float4 _HueSatCon;
+
+    float4 _ChannelMixerRed;
+    float4 _ChannelMixerGreen;
+    float4 _ChannelMixerBlue;
+
+    float4 _Lift;
+    float4 _InvGamma;
+    float4 _Gain;
+
+    float4 _CustomToneCurve;
+
+    // Packing is currently borked, can't pass float arrays without it creating one vector4 per
+    // float so we'll pack manually...
+    float4 _ToeSegmentA;
+    float4 _ToeSegmentB;
+    float4 _MidSegmentA;
+    float4 _MidSegmentB;
+    float4 _ShoSegmentA;
+    float4 _ShoSegmentB;
+
+    // HS2
+    float4 _SceneExposure;  // x: the exposure the uber shader multiplied in before the lookup (0: unset)
+    float4 _OklabParams;    // x: lightness, y: chroma, z: contrast, w: 1 when on
+    float4 _OklabHue;       // x: cos, y: sin of the hue turn
+    float4 _CdlSlope;       // rgb, w: 1 when the CDL is on
+    float4 _CdlOffset;
+    float4 _CdlPower;
+    float4 _Vibrance;       // x: -1..1
+    float4 _DisplayParams;  // x: brightness, y: contrast, z: saturation, w: 1 when on
+    float4 _DisplayLift;
+    float4 _DisplayInvGamma;
+    float4 _DisplayGain;
+CBUFFER_END
+
+Texture2D _Curves;
+SamplerState sampler_Curves;
+
+// AgX is not a formula here but one of its looks as a table: a LUT from the scene's linear colour,
+// LogC encoded, to the display's linear colour, which tools/agx_looks.py has Blender itself write
+// (65 a side; the 32^3 LUTs of meenphie/AgX-Tonemapping-Unity it started with were up to 19 steps of
+// 255 from Blender). PPv2's External mode samples such a table straight from the frame,
+// which leaves no room for grading; sampled here instead, at the end of the grade, AgX is a tone
+// mapper like the others and takes the same white balance, contrast, wheels and mixer before it.
+//
+// The bake runs on a grid of the table's own size for this kernel (ColorGrading.cs), so every texel
+// of the bake falls on a texel of the table: with a neutral grade the bake is the table.
+Texture3D _AgxLut;
+SamplerState sampler_AgxLut;
+float4 _AgxLutParams; // x: 1 / size, y: size - 1
+
+// ---- Perceptual grade (Graphics' OklabGrade.shader, its pass before the stack) ------------------
+//
+// Lightness, chroma, contrast and hue in Oklab, where pushing chroma does not drag hue along.
+// Conversions verbatim from Bjorn Ottosson, https://bottosson.github.io/posts/oklab/ ; float, not
+// half: the coefficients carry ten digits and the cube root is sensitive.
+float3 LinearRGB_To_Oklab(float3 c)
+{
+    float l = 0.4122214708 * c.r + 0.5363325363 * c.g + 0.0514459929 * c.b;
+    float m = 0.2119034982 * c.r + 0.6806995451 * c.g + 0.1073969566 * c.b;
+    float s = 0.0883024619 * c.r + 0.2817188376 * c.g + 0.6299787005 * c.b;
+
+    float l_ = pow(max(0.0, l), 1.0 / 3.0);
+    float m_ = pow(max(0.0, m), 1.0 / 3.0);
+    float s_ = pow(max(0.0, s), 1.0 / 3.0);
+
+    return float3(
+        0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_,
+        1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_,
+        0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_);
+}
+
+float3 Oklab_To_LinearRGB(float3 c)
+{
+    float l_ = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
+    float m_ = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
+    float s_ = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
+
+    float l = l_ * l_ * l_;
+    float m = m_ * m_ * m_;
+    float s = s_ * s_ * s_;
+
+    return float3(
+        +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+        -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+        -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s);
+}
+
+// The pass ran on the frame before the uber shader's exposure; the LUT is looked up after it. The
+// contrast pivots on a fixed lightness, so the exposure is taken out for the grade and put back.
+float3 PerceptualGrade(float3 colorLinear)
+{
+    float exposure = _SceneExposure.x > 0.0 ? _SceneExposure.x : 1.0;
+    float3 lab = LinearRGB_To_Oklab(max(colorLinear, 0.0) / exposure);
+
+    lab.x = 0.5 + (lab.x - 0.5) * _OklabParams.z;
+    lab.x *= _OklabParams.x;
+
+    float a = lab.y * _OklabHue.x - lab.z * _OklabHue.y;
+    float b = lab.y * _OklabHue.y + lab.z * _OklabHue.x;
+    lab.y = a * _OklabParams.y;
+    lab.z = b * _OklabParams.y;
+
+    return max(Oklab_To_LinearRGB(lab), 0.0) * exposure;
+}
+
+// ---- The finished picture -------------------------------------------------------------------------
+//
+// After the tone mapper, in the order and with the functions of PPv2's own LDR grade (Lut2DBaker):
+// brightness, contrast around the screen's mid grey, the LDR wheels, saturation.
+//float3 DisplayGrade(float3 colorLinear) // BUGGED
+//{
+//    colorLinear *= _DisplayParams.x;
+//    colorLinear = Contrast(colorLinear, 0.2176376, _DisplayParams.y); // pow(0.5, 2.2)
+//    colorLinear = LiftGammaGainLDR(colorLinear, _DisplayLift.rgb, _DisplayInvGamma.rgb, _DisplayGain.rgb);
+//    colorLinear = Saturation(max(0.0, colorLinear), _DisplayParams.z);
+//    return max(0.0, colorLinear);
+//}
+
+float3 DisplayGrade(float3 colorLinear)
+{
+    float3 c = LinearToSRGB(colorLinear); // old UserLUT: saturate + LinearToSRGB, saturate removed
+    c *= _DisplayParams.x;
+    c = Contrast(c, 0.2176376, _DisplayParams.y);
+    c = LiftGammaGainLDR(c, _DisplayLift.rgb, _DisplayInvGamma.rgb, _DisplayGain.rgb);
+    c = Saturation(max(0.0, c), _DisplayParams.z);
+    return SRGBToLinear(saturate(c)); // old: saturate at the end of ColorGradeLDR + SRGBToLinear
+}
+
+float3 LogGrade(float3 colorLog)
+{
+    // Contrast feels a lot more natural when done in log rather than doing it in linear
+    colorLog = Contrast(colorLog, ACEScc_MIDGRAY, _HueSatCon.z);
+
+    return colorLog;
+}
+
+float3 LinearGrade(float3 colorLinear)
+{
+    colorLinear = WhiteBalance(colorLinear, _ColorBalance.rgb);
+    colorLinear *= _ColorFilter.rgb;
+
+    // HS2: ASC CDL, on the scene's linear light: slope scales it, offset lifts it, power bends it.
+    if (_CdlSlope.w > 0.5)
+        colorLinear = pow(max(0.0, colorLinear * _CdlSlope.rgb + _CdlOffset.rgb), _CdlPower.rgb);
+
+    colorLinear = ChannelMixer(colorLinear, _ChannelMixerRed.rgb, _ChannelMixerGreen.rgb, _ChannelMixerBlue.rgb);
+    colorLinear = LiftGammaGainHDR(colorLinear, _Lift.rgb, _InvGamma.rgb, _Gain.rgb);
+
+    // Do NOT feed negative values to RgbToHsv or they'll wrap around
+    colorLinear = max(0.0, colorLinear);
+
+    float3 hsv = RgbToHsv(colorLinear);
+
+    // Hue Vs Sat
+    float satMult;
+    satMult = saturate(_Curves.SampleLevel(sampler_Curves, float2(hsv.x, 0.25), 0).y) * 2.0;
+
+    // Sat Vs Sat
+    satMult *= saturate(_Curves.SampleLevel(sampler_Curves, float2(hsv.y, 0.25), 0).z) * 2.0;
+
+    // Lum Vs Sat
+    satMult *= saturate(_Curves.SampleLevel(sampler_Curves, float2(Luminance(colorLinear), 0.25), 0).w) * 2.0;
+
+    // Hue Vs Hue
+    float hue = hsv.x + _HueSatCon.x;
+    float offset = saturate(_Curves.SampleLevel(sampler_Curves, float2(hue, 0.25), 0).x) - 0.5;
+    hue += offset;
+    hsv.x = RotateHue(hue, 0.0, 1.0);
+
+    colorLinear = HsvToRgb(hsv);
+    colorLinear = Saturation(colorLinear, _HueSatCon.y * satMult);
+
+    // HS2: vibrance - saturation that the dull colours get more of than the vivid ones. There is no
+    // standard for it as there is for the CDL; this is the form it is commonly written in (SweetFX /
+    // ReShade's Vibrance): the saturation around luma is scaled by 1 + amount * (1 - S), and a
+    // negative amount takes more from the vivid colours, 1 + amount * (1 + S). S is the spread of the
+    // channels - over the largest of them here, where ReShade takes the spread itself, because this
+    // is the scene's light and has no fixed white; no exposure changes it.
+    //
+    // Graphics' own ("ColorBoost", in its PreCorrection shader, compiled only) was measured on a
+    // saturation sweep and is a different thing: three times as strong, 1 + 3 * amount * (1 - S), and
+    // mixed by its "perceptual" amount between scaling around Rec.601 luma and around the largest
+    // channel. A scene's value is carried over as three times itself (Core/GraphicsImport.cs).
+    if (_Vibrance.x != 0.0)
+    {
+        float high = max(colorLinear.r, max(colorLinear.g, colorLinear.b));
+        float low = min(colorLinear.r, min(colorLinear.g, colorLinear.b));
+        float vivid = high > 0.000001 ? saturate((high - low) / high) : 0.0;
+        float factor = max(0.0, 1.0 + _Vibrance.x * (1.0 - sign(_Vibrance.x) * vivid));
+        colorLinear = Saturation(colorLinear, factor);
+    }
+
+    return colorLinear;
+}
+
+#if TONEMAPPING_ACES
+
+float3 ColorGrade(float3 colorLutSpace)
+{
+    float3 colorLinear = LUT_SPACE_DECODE(colorLutSpace);
+    if (_OklabParams.w > 0.5)
+        colorLinear = PerceptualGrade(colorLinear);
+    float3 aces = unity_to_ACES(colorLinear);
+
+    // ACEScc (log) space
+    float3 acescc = ACES_to_ACEScc(aces);
+    acescc = LogGrade(acescc);
+    aces = ACEScc_to_ACES(acescc);
+
+    // ACEScg (linear) space
+    float3 acescg = ACES_to_ACEScg(aces);
+    acescg = LinearGrade(acescg);
+
+    // Tonemap ODT(RRT(aces))
+    aces = ACEScg_to_ACES(acescg);
+    colorLinear = AcesTonemap(aces);
+
+    if (_DisplayParams.w > 0.5)
+        colorLinear = DisplayGrade(colorLinear);
+
+    return colorLinear;
+}
+
+#else
+
+float3 ColorGrade(float3 colorLutSpace)
+{
+    // HS2: the perceptual grade comes first, as its pass did. Only when it is on - through linear
+    // and back the lookup would not land on a texel of an AgX look exactly.
+    if (_OklabParams.w > 0.5)
+        colorLutSpace = LUT_SPACE_ENCODE(PerceptualGrade(LUT_SPACE_DECODE(colorLutSpace)));
+
+    // colorLutSpace is already in log space
+    colorLutSpace = LogGrade(colorLutSpace);
+
+    // Switch back to linear
+    float3 colorLinear = LUT_SPACE_DECODE(colorLutSpace);
+    colorLinear = LinearGrade(colorLinear);
+    colorLinear = max(0.0, colorLinear);
+
+    // Tonemap
+    #if TONEMAPPING_NEUTRAL
+    {
+        colorLinear = NeutralTonemap(colorLinear);
+    }
+    #elif TONEMAPPING_PBRNEUTRAL
+    {
+        colorLinear = PBRNeutralTonemap(colorLinear);
+    }
+    #elif TONEMAPPING_AGX
+    {
+        // As the uber shader samples a LUT: the texel centres span the table's range.
+        float3 uvw = saturate(LUT_SPACE_ENCODE(colorLinear));
+        uvw = uvw * _AgxLutParams.y * _AgxLutParams.x + _AgxLutParams.x * 0.5;
+        colorLinear = _AgxLut.SampleLevel(sampler_AgxLut, uvw, 0.0).rgb;
+    }
+    #elif TONEMAPPING_CUSTOM
+    {
+        colorLinear = CustomTonemap(
+            colorLinear, _CustomToneCurve.xyz,
+            _ToeSegmentA, _ToeSegmentB.xy,
+            _MidSegmentA, _MidSegmentB.xy,
+            _ShoSegmentA, _ShoSegmentB.xy
+        );
+    }
+    #endif
+
+    if (_DisplayParams.w > 0.5)
+        colorLinear = DisplayGrade(colorLinear);
+
+    return colorLinear;
+}
+
+#endif
+
+void Eval(uint3 id)
+{
+    if (float(id.x) < _Size.x && float(id.y) < _Size.x && float(id.z) < _Size.x)
+    {
+        // Lut space (log space)
+        float3 colorLutSpace = float3(id) * _Size.y;
+
+        // Color grade & tonemap
+        float3 graded = ColorGrade(colorLutSpace);
+
+        _Output[id] = float4(max(graded, 0.0), 1.0);
+    }
+}
+
+#define GROUP_SIZE 4
+
+#ifdef DISABLE_COMPUTE_SHADERS
+
+TRIVIAL_COMPUTE_KERNEL(KGenLut3D_NoTonemap)
+TRIVIAL_COMPUTE_KERNEL(KGenLut3D_AcesTonemap)
+TRIVIAL_COMPUTE_KERNEL(KGenLut3D_NeutralTonemap)
+TRIVIAL_COMPUTE_KERNEL(KGenLut3D_CustomTonemap)
+TRIVIAL_COMPUTE_KERNEL(KGenLut3D_PBRNeutralTonemap)
+TRIVIAL_COMPUTE_KERNEL(KGenLut3D_AgXTonemap)
+
+#else
+
+[numthreads(GROUP_SIZE, GROUP_SIZE, GROUP_SIZE)]
+void KGenLut3D_NoTonemap(uint3 id : SV_DispatchThreadID) { Eval(id); }
+
+[numthreads(GROUP_SIZE, GROUP_SIZE, GROUP_SIZE)]
+void KGenLut3D_AcesTonemap(uint3 id : SV_DispatchThreadID) { Eval(id); }
+
+[numthreads(GROUP_SIZE, GROUP_SIZE, GROUP_SIZE)]
+void KGenLut3D_NeutralTonemap(uint3 id : SV_DispatchThreadID) { Eval(id); }
+
+[numthreads(GROUP_SIZE, GROUP_SIZE, GROUP_SIZE)]
+void KGenLut3D_CustomTonemap(uint3 id : SV_DispatchThreadID) { Eval(id); }
+
+[numthreads(GROUP_SIZE, GROUP_SIZE, GROUP_SIZE)]
+void KGenLut3D_PBRNeutralTonemap(uint3 id : SV_DispatchThreadID) { Eval(id); }
+
+[numthreads(GROUP_SIZE, GROUP_SIZE, GROUP_SIZE)]
+void KGenLut3D_AgXTonemap(uint3 id : SV_DispatchThreadID) { Eval(id); }
+
+#endif // DISABLE_COMPUTE_SHADERS

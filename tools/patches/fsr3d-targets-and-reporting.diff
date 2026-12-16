@@ -1,0 +1,161 @@
+diff --git a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
+index d06f84a..e5579b3 100644
+--- a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
++++ b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
+@@ -219,6 +219,12 @@ namespace HS2PostProcessing.Rendering
+         RenderTexture m_upscaledOutput;
+         RenderTexture m_originalTargetTexture;
+         bool m_CaptureRender;
++        /// <summary>Whether the camera's own target texture has already been reported as taken from FSR3.</summary>
++        bool m_ReportedTargetTexture;
++        /// <summary>The reason FSR3 last did not upscale, so it is logged once instead of every frame.</summary>
++        string m_SuperResolutionBlocker;
++        /// <summary>The anti-aliasing mode this layer actually held, for the log line that names it.</summary>
++        Antialiasing m_PostProcessLayerMode = Antialiasing.AdvancedUpscaling;
+ 
+         bool m_SettingsUpdateNeeded = true;
+         bool m_IsRenderingInSceneView = false;
+@@ -477,18 +483,32 @@ namespace HS2PostProcessing.Rendering
+             // HS2 FSR3: in case a capture render never reached OnPostRender.
+             EndCaptureRender();
+ 
+-            // HS2 FSR3: temporarily take control of the camera's target texture, so that the upscaled
+-            // output doesn't get clipped to the shrunken viewport.
+-            if (m_Camera != null && m_CurrentContext != null && m_Camera.targetTexture != null && m_CurrentContext.IsSuperResolutionActive())
++            // HS2 FSR3: take control of the camera's target texture while FSR3 renders, so that the
++            // upscaled output doesn't get clipped to the shrunken viewport. Read from the layer's own
++            // mode rather than the context: the context still carries the previous frame's, and once
++            // the fallback in OnPreCull has swapped that to SMAA this would never run again - FSR3 then
++            // could not start at all on a camera that something else has given a target texture.
++            if (m_Camera != null && m_Camera.targetTexture != null
++                && antialiasingMode == Antialiasing.AdvancedUpscaling
++                && HS2PostProcessing.Capture.CaptureEngine.CaptureTarget == false)
+             {
++                if (m_ReportedTargetTexture == false)
++                {
++                    m_ReportedTargetTexture = true;
++                    Plugin.Logger.LogDebug("FSR3: the camera had a target texture of its own ('" + m_Camera.targetTexture.name
++                        + "', " + m_Camera.targetTexture.width + "x" + m_Camera.targetTexture.height
++                        + "). FSR3 takes the camera back while it is on; it is put back when FSR3 is switched off.");
++                }
+                 m_originalTargetTexture = m_Camera.targetTexture;
+                 m_Camera.targetTexture = null;
+             }
+ 
+             // HS2 FSR3: shrink the viewport here, before Unity starts rendering the camera. Shrunk in
+             // OnPreCull (as the fork does), Unity 2018.4 has already sized part of the camera's
+-            // surfaces for the full viewport and logs a colour/depth size mismatch every frame.
+-            if (m_Camera != null && m_CurrentContext != null && m_CurrentContext.camera == m_Camera && m_CurrentContext.IsSuperResolutionActive())
++            // surfaces for the full viewport and logs a colour/depth size mismatch every frame. The
++            // mode is read from the field for the same reason as above.
++            if (m_Camera != null && m_CurrentContext != null && m_CurrentContext.camera == m_Camera
++                && antialiasingMode == Antialiasing.AdvancedUpscaling)
+             {
+ #if !UNITY_2019_1_OR_NEWER
+                 m_Camera.forceIntoRenderTexture = false;
+@@ -512,7 +532,12 @@ namespace HS2PostProcessing.Rendering
+             // from an empty history and DoF from an empty CoC history - hair and DoF edges come out
+             // torn. It is rendered natively with SMAA instead, and FSR3 keeps its context for the
+             // next frame on screen.
+-            if (antialiasingMode == Antialiasing.AdvancedUpscaling && m_Camera.targetTexture != null)
++            //
++            // The screenshot engine's own captures also render into a target, but they hold it for as
++            // many frames as the temporal modes need (see CaptureEngine), so FSR3 is left on there and
++            // builds its history over the warm-up frames.
++            if (antialiasingMode == Antialiasing.AdvancedUpscaling && m_Camera.targetTexture != null
++                && HS2PostProcessing.Capture.CaptureEngine.CaptureTarget == false)
+             {
+                 m_CaptureRender = true;
+                 antialiasingMode = Antialiasing.SubpixelMorphologicalAntialiasing;
+@@ -651,7 +676,12 @@ namespace HS2PostProcessing.Rendering
+             else
+             {
+ #if !UNITY_2019_1_OR_NEWER
+-                m_Camera.forceIntoRenderTexture = true; // as InitLegacy sets it
++                // A forced render texture keeps the full screen size while the viewport shrinks, so the
++                // camera's colour and depth surfaces stop matching and nothing draws ("Dimensions of
++                // color surface does not match dimensions of depth surface"). Left off while something
++                // else owns the camera's target: CTAA's supersampling renders the camera into its own
++                // double-size target, and forcing a texture here blacked that render out.
++                m_Camera.forceIntoRenderTexture = m_Camera.targetTexture == null;
+ #endif
+                 // LateUpdate may have shrunk the viewport on the frame FSR3 was switched off.
+                 superResolution.ResetCameraViewport(context);
+@@ -1207,6 +1237,7 @@ namespace HS2PostProcessing.Rendering
+                 }
+                 else if (context.IsSuperResolutionActive())
+                 {
++                    m_SuperResolutionBlocker = null;
+                     // HS2 FSR3: upscale here, where TAA would run. Everything after this renders at
+                     // the full display size.
+                     superResolution.ConfigureJitteredProjectionMatrix(context);
+@@ -1242,6 +1273,27 @@ namespace HS2PostProcessing.Rendering
+ 
+                     lastTarget = upscaleTarget;
+                 }
++                else if (antialiasingMode == Antialiasing.AdvancedUpscaling)
++                {
++                    // HS2 FSR3: FSR3 is the mode but this frame will not upscale. Said once per reason,
++                    // because otherwise a mode that never runs leaves no trace at all.
++                    string blocker = context.SuperResolutionBlocker();
++                    if (blocker != m_SuperResolutionBlocker)
++                    {
++                        m_SuperResolutionBlocker = blocker;
++                        Plugin.Logger.LogWarning("FSR3 is on but this frame does not upscale: " + blocker + ".");
++                    }
++                }
++                else if (m_PostProcessLayerMode != antialiasingMode)
++                {
++                    // Neither TAA nor FSR3 ran this frame. The mode this layer actually holds is the
++                    // thing to know then: the module can have set FSR3 while the layer carries something
++                    // else, and neither branch above would say a word about it.
++                    m_PostProcessLayerMode = antialiasingMode;
++                    Plugin.Logger.LogDebug("What renders: anti-aliasing " + antialiasingMode
++                        + ", scene view " + context.isSceneView + ", upscaling " + (context.upscaling != null)
++                        + ", context says super resolution is " + context.IsSuperResolutionActive() + ".");
++                }
+ 
+                 bool hasBeforeStackEffects = HasActiveEffects(PostProcessEvent.BeforeStack, context);
+                 bool hasAfterStackEffects = HasActiveEffects(PostProcessEvent.AfterStack, context) && !breakBeforeColorGrading;
+diff --git a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessRenderContext.cs b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessRenderContext.cs
+index c2611f6..8ec979f 100644
+--- a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessRenderContext.cs
++++ b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessRenderContext.cs
+@@ -298,13 +298,36 @@ namespace HS2PostProcessing.Rendering
+         /// </summary>
+         public bool IsSuperResolutionActive()
+         {
++            // isSceneView is deliberately not consulted. In PPv2 it keeps FSR3 out of Unity's scene
++            // view, which is an editor concept - and this plugin only ever runs in the game, where
++            // HS2's Studio camera is itself flagged CameraType.SceneView. Requiring !isSceneView here
++            // is what kept FSR3 from ever starting in Studio: the mode was set, the support was there,
++            // nothing owned the camera, and the upscaler was simply never asked to run.
+             return antialiasing == PostProcessLayer.Antialiasing.AdvancedUpscaling
+                 && Application.isPlaying
+-                && !isSceneView
+                 && upscaling != null
+                 && upscaling.IsSupported();
+         }
+ 
++        /// <summary>
++        /// HS2 FSR3: why <see cref="IsSuperResolutionActive"/> is false, as something to log, or null
++        /// when it is true. FSR3 being selected and still not upscaling was silent, which is what made
++        /// this so hard to see: the mode, the camera and the support are all reported.
++        /// </summary>
++        public string SuperResolutionBlocker()
++        {
++            if (antialiasing != PostProcessLayer.Antialiasing.AdvancedUpscaling)
++                return "the layer's anti-aliasing is " + antialiasing + ", not AdvancedUpscaling";
++            if (!Application.isPlaying)
++                return "the game is not playing";
++            if (upscaling == null)
++                return "the layer has no upscaling settings";
++            if (!upscaling.IsSupported())
++                return "the machine reports compute shaders=" + SystemInfo.supportsComputeShaders
++                    + ", motion vectors=" + SystemInfo.supportsMotionVectors;
++            return null;
++        }
++
+         /// <summary>
+         /// Checks if a specific debug overlay is enabled.
+         /// </summary>
