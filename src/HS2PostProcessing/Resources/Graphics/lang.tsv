@@ -1,0 +1,1626 @@
+# English	Japanese	Korean	Chinese (Simplified)
+# One string a line. The English is the key, exactly as the plugin writes it; a line break is written \n.
+# A string with no line here, or an empty cell, is shown in English.
+Ambient Occlusion	アンビエントオクルージョン	앰비언트 오클루전	环境光遮蔽
+Occlusion	オクルージョン	오클루전	遮蔽
+Mode	モード	모드	模式
+Scalable	スケーラブル	스케일러블	可缩放
+Intensity	強度	강도	强度
+Thickness	厚み	두께	厚度
+Radius	半径	반경	半径
+Quality	品質	품질	质量
+Lowest	最低	최저	最低
+Low	低	낮음	低
+Medium	中	중간	中
+High	高	높음	高
+Ultra	ウルトラ	울트라	超高
+Direct Lighting	直接光	직접광	直接光照
+Color	色	색상	颜色
+Ambient Only	アンビエントのみ	앰비언트만	仅环境光
+Noise Filter Tolerance	ノイズフィルター許容値	노이즈 필터 허용치	噪点滤波容差
+Blur Tolerance	ブラー許容値	블러 허용치	模糊容差
+Upsample Tolerance	アップサンプル許容値	업샘플 허용치	上采样容差
+Off	オフ	끔	关
+Fast Mode	高速モード	고속 모드	快速模式
+Keep Alpha	アルファを保持	알파 유지	保留 Alpha
+Sharpness	シャープネス	선명도	锐度
+Motion Blend	モーションブレンド	모션 블렌드	运动混合
+Jitter	ジッター	지터	抖动
+Still Blend	静止ブレンド	정지 블렌드	静止混合
+Scale	スケール	스케일	缩放
+Sharpen	シャープン	샤픈	锐化
+Reactive Mask	リアクティブマスク	리액티브 마스크	反应遮罩
+Reactive Scale	リアクティブスケール	리액티브 스케일	反应缩放
+Reactive Cutoff	リアクティブカットオフ	리액티브 컷오프	反应截止
+Reactive Value	リアクティブ値	리액티브 값	反应值
+Reactive: Tonemap	リアクティブ: トーンマップ	리액티브: 톤맵	反应: 色调映射
+Reactive: Inverse Tonemap	リアクティブ: 逆トーンマップ	리액티브: 역 톤맵	反应: 逆色调映射
+Reactive: Threshold	リアクティブ: しきい値	리액티브: 임계값	反应: 阈值
+Reactive: Components Max	リアクティブ: 成分の最大値	리액티브: 성분 최댓값	反应: 分量最大值
+Transparency & Composition	透明度と合成	투명도 및 합성	透明与合成
+TC Threshold	TC しきい値	TC 임계값	TC 阈值
+TC Scale	TC スケール	TC 스케일	TC 缩放
+TC Reactive Scale	TC リアクティブスケール	TC 리액티브 스케일	TC 反应缩放
+TC Reactive Max	TC リアクティブ最大	TC 리액티브 최대	TC 反应最大值
+Velocity Factor	速度係数	속도 계수	速度系数
+Auto Exposure	自動露出	자동 노출	自动曝光
+Filter Dithering	フィルターディザリング	필터 디더링	滤波抖动
+Stability	安定性	안정성	稳定性
+HDR Response	HDR 応答	HDR 응답	HDR 响应
+Edge Response	エッジ応答	에지 응답	边缘响应
+Soft	ソフト	소프트	柔和
+Supersampling Mode	スーパーサンプリングモード	슈퍼샘플링 모드	超采样模式
+Supersample Captures	キャプチャをスーパーサンプル	캡처 슈퍼샘플링	截图超采样
+After Effects	エフェクトの後	이펙트 후	效果之后
+Before Effects	エフェクトの前	이펙트 전	效果之前
+Resolve	解決	리졸브	解析
+Hardware	ハードウェア	하드웨어	硬件
+Atmospheric Fog	大気フォグ	대기 안개	大气雾
+Fog	フォグ	안개	雾
+Density	密度	밀도	密度
+Start	開始	시작	起始
+Fade In	フェードイン	페이드 인	淡入
+Fog Color	フォグの色	안개 색상	雾颜色
+Light	ライト	라이트	灯光
+Probe Light	プローブライト	프로브 라이트	探针光
+Sun Strength	太陽の強さ	태양 강도	太阳强度
+Tint Sun	太陽を着色	태양 색조	太阳着色
+Replace	置き換え	대체	替换
+Sun Color	太陽の色	태양 색상	太阳颜色
+Base	ベース	베이스	基础
+Height	高さ	높이	高度
+Fade Height	フェード高さ	페이드 높이	淡出高度
+Phase	位相	위상	相位
+Phase W0	位相 W0	위상 W0	相位 W0
+Phase W1	位相 W1	위상 W1	相位 W1
+Fog the Sky	空にもフォグ	하늘에도 안개	天空也起雾
+Sky Power	空のパワー	하늘 파워	天空强度
+Sky Range	空の範囲	하늘 범위	天空范围
+Noise	ノイズ	노이즈	噪点
+Max Distance	最大距離	최대 거리	最大距离
+Steps	ステップ数	스텝 수	步数
+Power	パワー	파워	幂
+Wind 1 Speed	風 1 の速度	바람 1 속도	风 1 速度
+Wind 1 Scale	風 1 のスケール	바람 1 스케일	风 1 缩放
+Wind 2 Speed	風 2 の速度	바람 2 속도	风 2 速度
+Wind 2 Scale	風 2 のスケール	바람 2 스케일	风 2 缩放
+Volumetrics	ボリュメトリック	볼류메트릭	体积光
+Amount	量	양	数量
+Scattering	散乱	산란	散射
+Ambient Lighting	アンビエントライティング	앰비언트 라이팅	环境光照
+Strength	強さ	세기	强度
+Colour	色	색상	颜色
+Glow Colour	グローの色	글로우 색상	辉光颜色
+Tint	色合い	틴트	色调
+Tint Colour	色合いの色	틴트 색상	色调颜色
+Extinction	消散	소멸	消光
+Distance	距離	거리	距离
+Depth Bias	深度バイアス	깊이 바이어스	深度偏移
+Denoise	デノイズ	디노이즈	降噪
+Denoise Range	デノイズ範囲	디노이즈 범위	降噪范围
+Blur	ブラー	블러	模糊
+Blur Range	ブラー範囲	블러 범위	模糊范围
+Box	ボックス	박스	方框
+Gaussian	ガウス	가우시안	高斯
+Blur Type	ブラーの種類	블러 종류	模糊类型
+Gaussian Deviation	ガウス偏差	가우시안 편차	高斯偏差
+Show Buffer	バッファを表示	버퍼 표시	显示缓冲
+Default	デフォルト	기본값	默认
+On	オン	켬	开
+Own Scattering	独自の散乱	자체 산란	自定散射
+Scattering Bias	散乱バイアス	산란 바이어스	散射偏移
+Own Colour	独自の色	자체 색상	自定颜色
+Out of Phase Colour	位相外の色	위상 밖 색상	反相颜色
+Shadows	シャドウ	그림자	阴影
+Shadow and cookie	シャドウとクッキー	그림자 및 쿠키	阴影与遮光片
+Cookie	クッキー	쿠키	遮光片
+Cookie Start	クッキー開始	쿠키 시작	遮光片起始
+Cookie End	クッキー終了	쿠키 끝	遮光片结束
+Cookie Power	クッキーのパワー	쿠키 파워	遮光片幂
+Distance Threshold	距離しきい値	거리 임계값	距离阈值
+Distance Power	距離パワー	거리 파워	距离幂
+Angular Threshold	角度しきい値	각도 임계값	角度阈值
+Angular Power	角度パワー	각도 파워	角度幂
+Aura Lights	Aura ライト	Aura 라이트	Aura 灯光
+Bloom	ブルーム	블룸	泛光
+Engine	エンジン	엔진	引擎
+Standard	標準	표준	标准
+Threshold	しきい値	임계값	阈值
+Soft Knee	ソフトニー	소프트 니	软拐点
+Diffusion	拡散	확산	扩散
+Stretch	ストレッチ	스트레치	拉伸
+Clamp	クランプ	클램프	钳制
+Near Fade	近距離フェード	근거리 페이드	近处淡出
+Antiflicker	アンチフリッカー	플리커 방지	防闪烁
+Customize	カスタマイズ	사용자 지정	自定义
+Weight	ウェイト	가중치	权重
+Boost	ブースト	부스트	增强
+Anamorphic flares	アナモルフィックフレア	아나모픽 플레어	变形镜头光晕
+Spread	広がり	퍼짐	扩散范围
+Vertical	垂直	수직	垂直
+Lens Dirt	レンズの汚れ	렌즈 얼룩	镜头污渍
+Lens dirt	レンズの汚れ	렌즈 얼룩	镜头污渍
+Sun Flare	サンフレア	태양 플레어	太阳光晕
+Sun Glow	サングロー	태양 글로우	太阳辉光
+Disk Size	円盤サイズ	원반 크기	日面大小
+Rays	光条	광선	光芒
+Ray Threshold	光条しきい値	광선 임계값	光芒阈值
+Shimmer	ゆらめき	일렁임	闪动
+Dead Zone	デッドゾーン	데드 존	死区
+Downsampling	ダウンサンプリング	다운샘플링	降采样
+Ray	光条	광선	光芒
+Length	長さ	길이	长度
+Streaks	ストリーク	스트릭	条纹
+Angle	角度	각도	角度
+Ghost	ゴースト	고스트	鬼影
+Size	サイズ	크기	大小
+Offset	オフセット	오프셋	偏移
+Brightness	明るさ	밝기	亮度
+Halo Offset	ハローオフセット	헤일로 오프셋	光环偏移
+Halo Width	ハロー幅	헤일로 너비	光环宽度
+Halo Bright	ハローの明るさ	헤일로 밝기	光环亮度
+Camera	カメラ	카메라	相机
+Game	ゲーム	게임	游戏
+Forward	フォワード	포워드	前向
+Deferred	ディファード	디퍼드	延迟
+Rendering Path	レンダリングパス	렌더링 경로	渲染路径
+Background	背景	배경	背景
+Sky	空	하늘	天空
+Depth	深度	깊이	深度
+Nothing	なし	없음	无
+Set Clip Planes	クリップ面を設定	클립 평면 설정	设置裁剪面
+Clipping	クリッピング	클리핑	裁剪
+Near	ニア	근거리	近
+Far	ファー	원거리	远
+Set Field of View	視野角を設定	시야각 설정	设置视野
+Lens	レンズ	렌즈	镜头
+Field of View	視野角	시야각	视野
+Physical Camera	物理カメラ	물리 카메라	物理相机
+Dynamic Resolution	動的解像度	동적 해상도	动态分辨率
+Occlusion Culling	オクルージョンカリング	오클루전 컬링	遮挡剔除
+Depth Texture	深度テクスチャ	깊이 텍스처	深度纹理
+Rendering	レンダリング	렌더링	渲染
+Pixel Lights	ピクセルライト	픽셀 라이트	像素光
+Anisotropic	異方性	이방성	各向异性
+Per Texture	テクスチャごと	텍스처별	按纹理
+Forced	強制	강제	强制
+Anisotropic Textures	異方性テクスチャ	이방성 텍스처	各向异性纹理
+Linear Light Intensity	リニアライト強度	선형 라이트 강도	线性灯光强度
+Lights	ライト	라이트	灯光
+Color Temperature	色温度	색온도	色温
+Perceptual Grading	知覚グレーディング	지각 그레이딩	感知调色
+Lightness	明度	명도	明度
+Chroma	彩度 (クロマ)	채도 (크로마)	色度
+Contrast	コントラスト	대비	对比度
+Hue Shift	色相シフト	색조 이동	色相偏移
+Show Clipping	クリッピングを表示	클리핑 표시	显示溢出
+Shadow Limit	シャドウ限界	섀도 한계	暗部界限
+Highlights	ハイライト	하이라이트	高光
+Highlight Limit	ハイライト限界	하이라이트 한계	高光界限
+Color Grading	カラーグレーディング	컬러 그레이딩	调色
+Warm	暖色	따뜻하게	暖色
+Cold	寒色	차갑게	冷色
+Dull	くすみ	칙칙하게	暗淡
+Pale	淡い	옅게	浅淡
+Strong	強い	강하게	浓烈
+Deep	深い	깊게	深沉
+Bright	明るい	밝게	明亮
+Sepia	セピア	세피아	棕褐色
+Monochrome	モノクロ	모노크롬	黑白
+Invert	反転	반전	反相
+Posterize	ポスタライズ	포스터라이즈	色调分离
+Greyish	グレー調	회색조 느낌	偏灰
+Art	アート	아트	艺术
+Comic	コミック	코믹	漫画
+Aliens	エイリアン	에일리언	异星
+Desert	砂漠	사막	沙漠
+Base Contrast	基本コントラスト	기본 대비	基础对比度
+Punchy	パンチ	펀치	浓郁
+Medium High Contrast	やや高コントラスト	약간 높은 대비	中高对比度
+Medium Low Contrast	やや低コントラスト	약간 낮은 대비	中低对比度
+High Contrast	高コントラスト	높은 대비	高对比度
+Low Contrast	低コントラスト	낮은 대비	低对比度
+Very High Contrast	超高コントラスト	매우 높은 대비	极高对比度
+Very Low Contrast	超低コントラスト	매우 낮은 대비	极低对比度
+Greyscale	グレースケール	그레이스케일	灰度
+Tonemapper	トーンマッパー	톤 매퍼	色调映射器
+None	なし	없음	无
+Neutral	ニュートラル	뉴트럴	中性
+PBR Neutral	PBR ニュートラル	PBR 뉴트럴	PBR 中性
+Custom	カスタム	사용자 지정	自定义
+LUT Blend	LUT ブレンド	LUT 블렌드	LUT 混合
+Look	ルック	룩	风格
+Grading Passes	グレーディングパス	그레이딩 패스	调色通道
+Exposure	露出	노출	曝光
+Tone	トーン	톤	色调
+Saturation	彩度	채도	饱和度
+Vibrance	自然な彩度	바이브런스	自然饱和度
+Perceptual	知覚的	지각적	感知
+Temperature	色温度	색온도	色温
+White balance	ホワイトバランス	화이트 밸런스	白平衡
+Lift	リフト	리프트	Lift
+Shadows, midtones, highlights	シャドウ・中間調・ハイライト	섀도, 미드톤, 하이라이트	暗部、中间调、高光
+Lift Level	リフトレベル	리프트 레벨	Lift 级别
+Gamma	ガンマ	감마	Gamma
+Gamma Level	ガンマレベル	감마 레벨	Gamma 级别
+Gain	ゲイン	게인	Gain
+Gain Level	ゲインレベル	게인 레벨	Gain 级别
+Color balance (HDR)	カラーバランス (HDR)	컬러 밸런스 (HDR)	色彩平衡 (HDR)
+Offset Level	オフセットレベル	오프셋 레벨	偏移级别
+Power Level	パワーレベル	파워 레벨	幂级别
+Slope	スロープ	슬로프	斜率
+Slope Level	スロープレベル	슬로프 레벨	斜率级别
+Color Filter	カラーフィルター	컬러 필터	颜色滤镜
+Game Tone Curves	ゲームのトーンカーブ	게임 톤 커브	游戏色调曲线
+Red	赤	빨강	红
+Green	緑	초록	绿
+Blue	青	파랑	蓝
+Mixer Output	ミキサー出力	믹서 출력	混合器输出
+Channel mixer	チャンネルミキサー	채널 믹서	通道混合器
+Mixer	ミキサー	믹서	混合器
+Toe Strength	トウの強さ	토 강도	趾部强度
+Custom curve	カスタムカーブ	사용자 지정 커브	自定义曲线
+Toe Length	トウの長さ	토 길이	趾部长度
+Shoulder Strength	ショルダーの強さ	숄더 강도	肩部强度
+Shoulder Length	ショルダーの長さ	숄더 길이	肩部长度
+Shoulder Angle	ショルダーの角度	숄더 각도	肩部角度
+Curve Gamma	カーブガンマ	커브 감마	曲线 Gamma
+Final Colour Pass	最終カラーパス	최종 컬러 패스	最终调色通道
+Final colour	最終カラー	최종 컬러	最终颜色
+Pre-Transform Exposure	変換前の露出	변환 전 노출	变换前曝光
+Background LUT	背景 LUT	배경 LUT	背景 LUT
+Blend Start	ブレンド開始	블렌드 시작	混合起始
+Blend Range	ブレンド範囲	블렌드 범위	混合范围
+Blend	ブレンド	블렌드	混合
+Contact Shadows	コンタクトシャドウ	컨택트 섀도	接触阴影
+Rejection Depth	棄却深度	거부 깊이	剔除深度
+Samples	サンプル数	샘플 수	采样数
+Temporal Filter	テンポラルフィルター	템포럴 필터	时域滤波
+Downsample	ダウンサンプル	다운샘플	降采样
+Half Resolution	半分の解像度	절반 해상도	半分辨率
+Deferred Decals	ディファードデカール	디퍼드 데칼	延迟贴花
+Decals	デカール	데칼	贴花
+Distance Fade	距離フェード	거리 페이드	距离淡出
+Fade Start	フェード開始	페이드 시작	淡出起始
+Fade Length	フェード長	페이드 길이	淡出长度
+Frustum Culling	フラスタムカリング	프러스텀 컬링	视锥剔除
+Exclusion Mask	除外マスク	제외 마스크	排除遮罩
+Excluded Layers	除外レイヤー	제외 레이어	排除图层
+Lock Rebuild	再構築をロック	재구성 잠금	锁定重建
+Depth of Field	被写界深度	피사계 심도	景深
+Advanced	アドバンスド	고급	高级
+Focus	フォーカス	초점	对焦
+Manual	マニュアル	수동	手动
+Target	ターゲット	타깃	目标
+Auto	自動	자동	自动
+Focus Speed	フォーカス速度	초점 속도	对焦速度
+Screen Point	画面上の点	화면 지점	屏幕点
+Ease Focus	フォーカスを滑らかに	초점 부드럽게	平滑对焦
+Time to Near	近くへの時間	근거리까지 시간	拉近时间
+Time to Far	遠くへの時間	원거리까지 시간	拉远时间
+Aperture	絞り	조리개	光圈
+Focal Length	焦点距離	초점 거리	焦距
+Max Blur	最大ブラー	최대 블러	最大模糊
+Bokeh Boost	ボケブースト	보케 부스트	散景增强
+Blur Scale	ブラースケール	블러 스케일	模糊缩放
+Stable Edges	安定したエッジ	안정된 에지	稳定边缘
+Half Res	半解像度	절반 해상도	半分辨率
+Show Focus	フォーカスを表示	초점 표시	显示对焦
+Focus on selected object	選択オブジェクトにフォーカス	선택한 오브젝트에 초점	对焦到所选对象
+Method	方式	방식	方法
+Unsharp	アンシャープ	언샤프	反锐化
+Chromatic Distortion	色収差ディストーション	색수차 왜곡	色差畸变
+Distortion	歪み	왜곡	畸变
+Dispersion	分散	분산	色散
+Fit	フィット	맞춤	适应
+Sun Shafts	サンシャフト	선 샤프트	太阳光束
+Source	ソース	소스	来源
+Sun Light	太陽光	태양광	太阳光
+Position	位置	위치	位置
+Range	範囲	범위	范围
+Screen	スクリーン	스크린	滤色
+Add	加算	더하기	相加
+Mix	ミックス	믹스	混合
+Use Depth Texture	深度テクスチャを使用	깊이 텍스처 사용	使用深度纹理
+Ambient	アンビエント	앰비언트	环境光
+Environment Lighting	環境ライティング	환경 라이팅	环境光照
+Gradient	グラデーション	그라데이션	渐变
+Horizon	地平線	지평선	地平线
+Ground	地面	지면	地面
+Environment Reflections	環境リフレクション	환경 반사	环境反射
+Map Cubemap	マップのキューブマップ	맵 큐브맵	地图立方体贴图
+Bounces	バウンス数	바운스 수	反弹次数
+Resolution	解像度	해상도	分辨率
+Shadow Quality	シャドウ品質	그림자 품질	阴影质量
+Hard Only	ハードのみ	하드만	仅硬阴影
+All	すべて	모두	全部
+Very High	とても高い	매우 높음	很高
+Cascades	カスケード	캐스케이드	级联
+Projection	投影	투영	投影
+Close Fit	クローズフィット	클로즈 핏	紧密适配
+Stable Fit	ステーブルフィット	스테이블 핏	稳定适配
+Near Offset	ニアオフセット	근거리 오프셋	近处偏移
+Shadowmask	シャドウマスク	섀도마스크	阴影遮罩
+Distance Shadowmask	距離シャドウマスク	거리 섀도마스크	距离阴影遮罩
+Frost	霜	서리	霜
+Snow	雪	눈	雪
+Level	レベル	레벨	程度
+Opacity	不透明度	불투명도	不透明度
+Texture	テクスチャ	텍스처	纹理
+RGB Split	RGB スプリット	RGB 분리	RGB 分离
+Stylize	スタイライズ	스타일화	风格化
+Style	スタイル	스타일	样式
+Direction	方向	방향	方向
+Horizontal	水平	수평	水平
+Diagonal	斜め	대각선	对角
+Amplitude	振幅	진폭	振幅
+Speed	速度	속도	速度
+Fading	フェーディング	페이딩	衰减
+Center Fade	中心フェード	중심 페이드	中心衰减
+Interval	間隔	간격	间隔
+Constant	一定	일정	恒定
+Periodic	周期的	주기적	周期
+Random	ランダム	랜덤	随机
+Frequency	周波数	주파수	频率
+Image Block	イメージブロック	이미지 블록	图像块
+Block Size	ブロックサイズ	블록 크기	块大小
+Split X	分割 X	분할 X	分离 X
+Split Y	分割 Y	분할 Y	分离 Y
+Fade	フェード	페이드	淡化
+Layer 1 U	レイヤー 1 U	레이어 1 U	层 1 U
+Layer 1 V	レイヤー 1 V	레이어 1 V	层 1 V
+Layer 2 U	レイヤー 2 U	레이어 2 U	层 2 U
+Layer 2 V	レイヤー 2 V	레이어 2 V	层 2 V
+Debug	デバッグ	디버그	调试
+Show Blocks	ブロックを表示	블록 표시	显示块
+Analog Noise	アナログノイズ	아날로그 노이즈	模拟噪点
+Bright Jitter	輝度ジッター	밝기 지터	亮度抖动
+Scan Line Jitter	スキャンラインジッター	스캔 라인 지터	扫描线抖动
+Global Fog	グローバルフォグ	글로벌 안개	全局雾
+Linear	リニア	선형	线性
+Exp	指数	지수	指数
+Height fog	ハイトフォグ	높이 안개	高度雾
+Height Density	高さ密度	높이 밀도	高度密度
+Distance Fog	距離フォグ	거리 안개	距离雾
+Distance fog	距離フォグ	거리 안개	距离雾
+Start Distance	開始距離	시작 거리	起始距离
+Radial Distance	放射距離	방사 거리	径向距离
+Exclude Sky	空を除外	하늘 제외	排除天空
+Coverage	カバレッジ	커버리지	覆盖
+Min Altitude	最低高度	최소 고도	最低海拔
+Altitude Scatter	高度のばらつき	고도 분산	海拔散布
+Altitude Blending	高度ブレンド	고도 블렌딩	海拔混合
+Ground Coverage	地面カバレッジ	지면 커버리지	地面覆盖
+Slope Threshold	傾斜しきい値	경사 임계값	坡度阈值
+Slope Sharpness	傾斜のシャープさ	경사 선명도	坡度锐度
+Slope Noise	傾斜ノイズ	경사 노이즈	坡度噪点
+Appearance	外観	외관	外观
+Smoothness	滑らかさ	매끄러움	光滑度
+Max Exposure	最大露出	최대 노출	最大曝光
+Glitter	きらめき	반짝임	闪光
+Normals Strength	法線の強さ	노멀 강도	法线强度
+Noise Scale	ノイズスケール	노이즈 스케일	噪点缩放
+Flat	フラット	플랫	平面
+Normal Map	法線マップ	노멀 맵	法线贴图
+Relief	レリーフ	릴리프	浮雕
+Shading	シェーディング	셰이딩	着色
+Relief Amount	レリーフ量	릴리프 양	浮雕量
+Self Occlusion	セルフオクルージョン	셀프 오클루전	自遮蔽
+Occlusion Intensity	オクルージョン強度	오클루전 강도	遮蔽强度
+Every Frame	毎フレーム	매 프레임	每帧
+Discrete	間欠	간헐적	间歇
+Coverage Update	カバレッジ更新	커버리지 갱신	覆盖更新
+Smooth Coverage	滑らかなカバレッジ	부드러운 커버리지	平滑覆盖
+Coverage Extension	カバレッジ拡張	커버리지 확장	覆盖扩展
+Coverage Resolution	カバレッジ解像度	커버리지 해상도	覆盖分辨率
+Wind	風	바람	风
+Lit Particles	ライティングされたパーティクル	조명 받는 파티클	受光粒子
+Receive Shadows	シャドウを受ける	그림자 받기	接收阴影
+Particle Layer	パーティクルレイヤー	파티클 레이어	粒子图层
+Camera Frost	カメラの霜	카메라 서리	镜头结霜
+Camera frost	カメラの霜	카메라 서리	镜头结霜
+Marks	跡	자국	痕迹
+Duration (s)	持続時間 (秒)	지속 시간 (초)	持续时间 (秒)
+Obscurance	陰り	음영	遮暗
+Auto FPS	自動 FPS	자동 FPS	自动 FPS
+Controller	コントローラー	컨트롤러	控制器
+Ground Check	接地判定	지면 판정	地面检测
+Ground Distance	地面までの距離	지면 거리	地面距离
+Mark Duration (s)	跡の持続時間 (秒)	자국 지속 시간 (초)	痕迹持续时间 (秒)
+Mark Size	跡のサイズ	자국 크기	痕迹大小
+Mark View Distance	跡の表示距離	자국 표시 거리	痕迹可见距离
+Roof Min Distance	屋根の最小距離	지붕 최소 거리	屋顶最小距离
+Marks Auto FPS	跡の自動 FPS	자국 자동 FPS	痕迹自动 FPS
+Step Max Distance	歩幅の最大距離	보폭 최대 거리	步幅最大距离
+Rotation Threshold	回転しきい値	회전 임계값	旋转阈值
+Mark Texture	跡のテクスチャ	자국 텍스처	痕迹纹理
+Map	マップ	맵	地图
+Layers	レイヤー	레이어	图层
+Shelter Layers	遮蔽レイヤー	가림 레이어	遮挡图层
+Excluded Cast Shadows	除外物もシャドウを落とす	제외 대상 그림자 드리움	被排除物投射阴影
+Exclusion Layer	除外レイヤー	제외 레이어	排除图层
+Exclusion Double Sided	除外を両面に	제외 양면	排除双面
+Exclusion Cut Off	除外カットオフ	제외 컷오프	排除截止
+Fast Mask Shader	高速マスクシェーダー	고속 마스크 셰이더	快速遮罩着色器
+Before Reflections	リフレクションの前	반사 전	反射之前
+Before Lighting	ライティングの前	라이팅 전	光照之前
+Camera Event	カメライベント	카메라 이벤트	相机事件
+Float Normals Buffer	浮動小数点の法線バッファ	부동소수 노멀 버퍼	浮点法线缓冲
+Debug Coverage Depth	カバレッジ深度をデバッグ	커버리지 깊이 디버그	调试覆盖深度
+Compensation	補正	보정	补偿
+Darkest (EV)	最暗 (EV)	가장 어두움 (EV)	最暗 (EV)
+Brightest (EV)	最明 (EV)	가장 밝음 (EV)	最亮 (EV)
+Adaptation	順応	적응	适应
+Progressive	徐々に	점진적	渐进
+Instant	即時	즉시	即时
+To Bright	明るい方へ	밝은 쪽으로	变亮
+To Dark	暗い方へ	어두운 쪽으로	变暗
+Ignore Darkest %	最暗部を無視 %	가장 어두운 부분 무시 %	忽略最暗 %
+Ignore Above %	これ以上を無視 %	이 이상 무시 %	忽略高于 %
+Chromatic Aberration	色収差	색수차	色差
+Poison	ポイズン	포이즌	毒液
+Skin	肌	피부	皮肤
+Gold	ゴールド	골드	金色
+Spectrum	スペクトル	스펙트럼	光谱
+Fringe Colours	フリンジの色	프린지 색상	色边颜色
+Lens Distortion	レンズディストーション	렌즈 왜곡	镜头畸变
+Center X	中心 X	중심 X	中心 X
+Center Y	中心 Y	중심 Y	中心 Y
+Grain	グレイン	그레인	颗粒
+Film Grain	フィルムグレイン	필름 그레인	胶片颗粒
+Luminance	輝度	휘도	亮度
+In Shadows	シャドウ内	그림자 안	暗部内
+Colored	カラー	컬러	彩色
+Motion Blur	モーションブラー	모션 블러	运动模糊
+Shutter Angle	シャッター角度	셔터 각도	快门角度
+Folder	フォルダー	폴더	文件夹
+Name	名前	이름	名称
+Indirect	間接光	간접광	间接光
+Indirect Multiplier	間接光の倍率	간접광 배율	间接光倍率
+Sun	太陽	태양	太阳
+Sun Source	太陽光源	태양 광원	太阳光源
+Follow Camera	カメラに追従	카메라 따라가기	跟随相机
+Pitch	ピッチ	피치	俯仰
+Vertical Rotation	垂直回転	수직 회전	垂直旋转
+Yaw	ヨー	요	偏航
+Horizontal Rotation	水平回転	수평 회전	水平旋转
+Cone	コーン	원뿔	锥形
+Reach	到達距離	도달 거리	照射距离
+Spot Angle	スポット角度	스폿 각도	聚光角度
+Hard	ハード	하드	硬
+Shadow Type	シャドウの種類	그림자 종류	阴影类型
+Bias	バイアス	바이어스	偏移
+Normal Bias	法線バイアス	노멀 바이어스	法线偏移
+Near Plane	ニア面	근평면	近平面
+Volumetric	ボリュメトリック	볼류메트릭	体积光
+Anisotropy	異方性	이방성	各向异性
+Height Fog	ハイトフォグ	높이 안개	高度雾
+Height Scale	高さスケール	높이 스케일	高度缩放
+Ground Level	地面の高さ	지면 높이	地面高度
+Noise Intensity	ノイズ強度	노이즈 강도	噪点强度
+Noise Offset	ノイズオフセット	노이즈 오프셋	噪点偏移
+Noise Velocity	ノイズ速度	노이즈 속도	噪点速度
+Sky Extinction	空の消散	하늘 소멸	天空消光
+Max Ray Length	レイの最大長	최대 레이 길이	最大光线长度
+Important	重要	중요	重要
+Not Important	重要でない	중요하지 않음	不重要
+Render Mode	レンダーモード	렌더 모드	渲染模式
+Culling Mask	カリングマスク	컬링 마스크	剔除遮罩
+All On	すべてオン	모두 켜기	全部开
+All Off	すべてオフ	모두 끄기	全部关
+Directional	ディレクショナル	디렉셔널	平行光
+Point	ポイント	포인트	点光
+Spot	スポット	스폿	聚光
+Next-Gen Soft Shadows	次世代ソフトシャドウ	차세대 소프트 섀도	次世代软阴影
+Sampling	サンプリング	샘플링	采样
+Filter	フィルター	필터	滤波
+Filter Samples	フィルターサンプル数	필터 샘플 수	滤波采样数
+Sampling Distance	サンプリング距離	샘플링 거리	采样距离
+Softness	柔らかさ	부드러움	柔和度
+Contact Hardening	コンタクトハードニング	컨택트 하드닝	接触硬化
+Contact hardening	コンタクトハードニング	컨택트 하드닝	接触硬化
+Softness Near	近くの柔らかさ	근거리 부드러움	近处柔和度
+Softness Far	遠くの柔らかさ	원거리 부드러움	远处柔和度
+Denoiser	デノイザー	디노이저	降噪器
+Iterations	反復回数	반복 횟수	迭代次数
+Edge Tolerance	エッジ許容値	에지 허용치	边缘容差
+Cascade Blending	カスケードブレンド	캐스케이드 블렌딩	级联混合
+Match Softness	柔らかさを揃える	부드러움 맞춤	匹配柔和度
+Dithering	ディザリング	디더링	抖动
+Receiver Plane Bias	レシーバー面バイアス	리시버 평면 바이어스	接收平面偏移
+Hard Local Shadows	ローカルシャドウをハードに	로컬 그림자 하드	局部硬阴影
+After Lighting	ライティングの後	라이팅 후	光照之后
+Apply	適用	적용	应用
+Normals	法線	노멀	法线
+Cache Aware	キャッシュ考慮	캐시 인식	缓存感知
+Multi Bounce	マルチバウンス	멀티 바운스	多次反弹
+Filtering	フィルタリング	필터링	滤波
+Blur Radius	ブラー半径	블러 반경	模糊半径
+Blur Passes	ブラーパス数	블러 패스 수	模糊次数
+Blur Sharpness	ブラーのシャープさ	블러 선명도	模糊锐度
+Blending	ブレンディング	블렌딩	混合
+Response	応答	응답	响应
+Directions	方向数	방향 수	方向数
+Sharpeness	シャープさ	선명도	锐度
+Temporal Scale	テンポラルスケール	템포럴 스케일	时域缩放
+Temporal Response	テンポラル応答	템포럴 응답	时域响应
+Bent Normal	ベント法線	벤트 노멀	弯曲法线
+Reflection Mask	リフレクションマスク	반사 마스크	反射遮罩
+Reflection Mask 2	リフレクションマスク 2	반사 마스크 2	反射遮罩 2
+Planar Reflection	平面リフレクション	평면 반사	平面反射
+Planar	平面	평면	平面
+Plane	平面	평면	平面
+Second Plane	2 つ目の平面	두 번째 평면	第二平面
+Super Sampling	スーパーサンプリング	슈퍼샘플링	超采样
+Once	一度だけ	한 번	一次
+Refresh	更新	갱신	刷新
+Render	レンダー	렌더	渲染
+Every (s)	間隔 (秒)	간격 (초)	间隔 (秒)
+Camera Path	カメラパス	카메라 경로	相机路径
+Near Clip	ニアクリップ	근거리 클립	近裁剪
+Far Clip	ファークリップ	원거리 클립	远裁剪
+Exact Clip	正確なクリップ	정확한 클립	精确裁剪
+Clip Offset	クリップオフセット	클립 오프셋	裁剪偏移
+Clip Bias	クリップバイアス	클립 바이어스	裁剪偏差
+Surface Blend	表面ブレンド	표면 블렌드	表面混合
+Surface	表面	표면	表面
+Normal Distortion	法線による歪み	노멀 왜곡	法线扭曲
+Fill Edges	エッジを埋める	가장자리 채우기	填充边缘
+Min Blur	最小ブラー	최소 블러	最小模糊
+Blur Bias	ブラーバイアス	블러 바이어스	模糊偏移
+Blur Samples	ブラーサンプル数	블러 샘플 수	模糊采样数
+Replace Item Mirror	アイテムの鏡を置き換え	아이템 거울 대체	替换物品镜子
+Reflection	リフレクション	반사	反射
+Mask	マスク	마스크	遮罩
+Combined	合成	합성	合成
+Composite View	合成ビュー	합성 보기	合成视图
+Use Selected	選択中を使用	선택 항목 사용	使用所选
+Use Selected as Second	選択中を 2 つ目に使用	선택 항목을 두 번째로 사용	将所选用作第二个
+Clear	クリア	지우기	清除
+Lighting	ライティング	라이팅	光照
+GI Intensity	GI 強度	GI 강도	GI 强度
+Source Brightness	光源の明るさ	광원 밝기	光源亮度
+GI Weight	GI ウェイト	GI 가중치	GI 权重
+Brightness Threshold	明るさしきい値	밝기 임계값	亮度阈值
+Brightness Max	明るさの上限	밝기 최대	亮度上限
+Max Source Brightness	光源の明るさ上限	광원 밝기 최대	光源亮度上限
+Distance Attenuation	距離減衰	거리 감쇠	距离衰减
+Specular	スペキュラー	스페큘러	高光反射
+Normal Maps	法線マップ	노멀 맵	法线贴图
+Ray Count	レイ数	레이 수	光线数
+Max Length	最大長	최대 길이	最大长度
+Max Samples	最大サンプル数	최대 샘플 수	最大采样数
+Accuracy	精度	정확도	精度
+Binary Search	二分探索	이진 탐색	二分搜索
+Bounce	バウンス	바운스	反弹
+Temporal	テンポラル	템포럴	时域
+Depth Rejection	深度による棄却	깊이 거부	深度剔除
+Chroma Threshold	クロマしきい値	크로마 임계값	色度阈值
+Reuse Rays	レイを再利用	레이 재사용	复用光线
+Ray Reuse	レイの再利用	레이 재사용	光线复用
+Smoothing	スムージング	스무딩	平滑
+Near Camera Fade	カメラ近くでフェード	카메라 근처 페이드	近相机淡出
+Near field	近接フィールド	근접 필드	近场
+Occluder Distance	遮蔽物の距離	차폐물 거리	遮挡物距离
+Organic Light	オーガニックライト	오가닉 라이트	有机光
+Organic light	オーガニックライト	오가닉 라이트	有机光
+Normal Influence	法線の影響	노멀 영향	法线影响
+Animation	アニメーション	애니메이션	动画
+Distance Scaling	距離スケーリング	거리 스케일링	距离缩放
+Probe Fallback	プローブフォールバック	프로브 폴백	探针回退
+Fallbacks	フォールバック	폴백	回退
+Probe Intensity	プローブ強度	프로브 강도	探针强度
+Shadow Map Fallback	シャドウマップフォールバック	섀도 맵 폴백	阴影贴图回退
+Shadow Map Intensity	シャドウマップ強度	섀도 맵 강도	阴影贴图强度
+Virtual Emitters	仮想エミッター	가상 이미터	虚拟发光体
+Limit To Volume Bounds	ボリューム範囲に制限	볼륨 범위로 제한	限制在体积范围内
+Stencil Check	ステンシルチェック	스텐실 검사	模板检查
+Stencil Value	ステンシル値	스텐실 값	模板值
+Never	しない	안 함	从不
+Less	より小さい	미만	小于
+Equal	等しい	같음	等于
+Less Equal	以下	이하	小于等于
+Greater	より大きい	초과	大于
+Not Equal	等しくない	같지 않음	不等于
+Greater Equal	以上	이상	大于等于
+Always	常に	항상	始终
+Stencil Compare	ステンシル比較	스텐실 비교	模板比较
+Albedo	アルベド	알베도	反照率
+Raycast	レイキャスト	레이캐스트	光线投射
+Half	半分	절반	一半
+Quarter	4 分の 1	4분의 1	四分之一
+Shadow Map	シャドウマップ	섀도 맵	阴影贴图
+Upscaled	アップスケール後	업스케일 후	放大后
+Final GI	最終 GI	최종 GI	最终 GI
+Debug View	デバッグビュー	디버그 보기	调试视图
+Depth Multiplier	深度倍率	깊이 배율	深度倍率
+Rainy	レイニー	레이니	雨天
+Rain	雨	비	雨
+Coverage Area	カバー範囲	커버 영역	覆盖区域
+Rain Area	雨の範囲	비 영역	降雨区域
+Rectangle	矩形	사각형	矩形
+Circle	円	원	圆形
+Emitter Shape	エミッター形状	이미터 모양	发射器形状
+Particle Amount	パーティクル量	파티클 양	粒子数量
+Max Emission	最大放出量	최대 방출량	最大发射量
+Max Particles	最大パーティクル数	최대 파티클 수	最大粒子数
+Drop Size	雨粒のサイズ	빗방울 크기	雨滴大小
+Length Scale	長さスケール	길이 스케일	长度缩放
+Velocity	速度	속도	速度
+Playback Speed	再生速度	재생 속도	播放速度
+Lit Rain	ライティングされた雨	조명 받는 비	受光雨
+Refraction	屈折	굴절	折射
+Lit Colour	ライティング色	조명 색상	受光颜色
+Splash Droplets	しぶきの水滴	튀는 물방울	溅起水滴
+Splashes	しぶき	물 튀김	水花
+Droplet Amount	水滴の量	물방울 양	水滴数量
+Droplet Size	水滴のサイズ	물방울 크기	水滴大小
+Droplet Speed	水滴の速度	물방울 속도	水滴速度
+Splash Probability	しぶきの確率	튀김 확률	水花概率
+Splash Size	しぶきのサイズ	튀김 크기	水花大小
+Wetness	濡れ	젖음	湿润
+Surface wetness	表面の濡れ	표면 젖음	表面湿润
+Height Bias	高さバイアス	높이 바이어스	高度偏移
+Auto (Screen Space)	自動 (スクリーンスペース)	자동 (스크린 스페이스)	自动 (屏幕空间)
+Auto (Transparent)	自動 (透明)	자동 (투명)	自动 (透明)
+Water Smoothness	水の滑らかさ	물 매끄러움	水面光滑度
+Ripple Strength	波紋の強さ	물결 강도	涟漪强度
+Ripple Scale	波紋のスケール	물결 스케일	涟漪缩放
+Ripple Density	波紋の密度	물결 밀도	涟漪密度
+Surface Drops	表面の水滴	표면 물방울	表面水滴
+Raindrop Size	雨粒のサイズ	빗방울 크기	雨滴大小
+Raindrop Strength	雨粒の強さ	빗방울 강도	雨滴强度
+Flip Raindrop Normal	雨粒の法線を反転	빗방울 노멀 반전	翻转雨滴法线
+Impact Ripple Size	着弾波紋のサイズ	충돌 물결 크기	撞击涟漪大小
+Impact Ripple Speed	着弾波紋の速度	충돌 물결 속도	撞击涟漪速度
+Puddle Falloff	水たまりの減衰	웅덩이 감쇠	水洼衰减
+Dry Layers	乾いたレイヤー	마른 레이어	干燥图层
+Flip Cover X	カバーを X 反転	커버 X 반전	翻转遮蔽 X
+Flip Cover Y	カバーを Y 反転	커버 Y 반전	翻转遮蔽 Y
+Cover map	カバーマップ	커버 맵	遮蔽图
+On Move	移動時	이동 시	移动时
+On Demand	要求時	요청 시	按需
+Update	更新	갱신	更新
+Emitter Height	エミッターの高さ	이미터 높이	发射器高度
+Snap Every N Texels	N テクセルごとにスナップ	N 텍셀마다 스냅	每 N 纹素对齐
+Add Wet Surface	濡れ面を追加	젖은 표면 추가	添加湿润表面
+Add Glass	ガラスを追加	유리 추가	添加玻璃
+Clear Targets	ターゲットをクリア	타깃 지우기	清除目标
+Default Reflection Probe	デフォルトリフレクションプローブ	기본 반사 프로브	默认反射探针
+On Change	変更時	변경 시	变化时
+Importance	重要度	중요도	重要性
+Box Projection	ボックスプロジェクション	박스 프로젝션	盒体投影
+Blend Distance	ブレンド距離	블렌드 거리	混合距离
+Capture	キャプチャ	캡처	捕获
+Shadow Distance	シャドウ距離	그림자 거리	阴影距离
+All Faces	全面同時	모든 면	所有面
+Face by Face	1 面ずつ	한 면씩	逐面
+Time Slicing	タイムスライス	타임 슬라이싱	时间分片
+Default Probe	デフォルトプローブ	기본 프로브	默认探针
+Updates	更新	갱신	更新
+Realtime	リアルタイム	실시간	实时
+Realtime Probes	リアルタイムプローブ	실시간 프로브	实时探针
+Pulse	パルス	펄스	脉冲
+Outline	アウトライン	아웃라인	轮廓
+Show Box	ボックスを表示	박스 표시	显示盒体
+Capture Again	再キャプチャ	다시 캡처	重新捕获
+Reflection Probes	リフレクションプローブ	반사 프로브	反射探针
+Probes	プローブ	프로브	探针
+Raindrop	雨滴	빗방울	雨滴
+Screen Raindrops	画面の雨滴	화면 빗방울	屏幕雨滴
+Status	状態	상태	状态
+Raining	降雨中	비 내림	下雨中
+Stopped	停止	멈춤	已停
+Cleared	クリア済み	지워짐	已清除
+Spawn Interval	生成間隔	생성 간격	生成间隔
+Drops per Spawn	1 回の生成数	생성당 방울 수	每次生成滴数
+Max Drops	最大滴数	최대 방울 수	最大滴数
+Size Spread	サイズのばらつき	크기 분산	大小散布
+Gravity	重力	중력	重力
+Motion	動き	움직임	运动
+Friction	摩擦	마찰	摩擦
+Force Interval	力の間隔	힘 간격	受力间隔
+Sideways Drift	横方向のドリフト	옆으로 흐름	横向漂移
+Speed Spread	速度のばらつき	속도 분산	速度散布
+Evaporation	蒸発	증발	蒸发
+Shrink Rate	縮小率	수축률	收缩率
+Trail Size	軌跡のサイズ	자취 크기	拖尾大小
+Trails	軌跡	자취	拖尾
+Trail Density	軌跡の密度	자취 밀도	拖尾密度
+Trail Size Spread	軌跡サイズのばらつき	자취 크기 분산	拖尾大小散布
+Trail Spacing	軌跡の間隔	자취 간격	拖尾间距
+Droplets / s	水滴 / 秒	물방울 / 초	水滴 / 秒
+Droplets	水滴	물방울	水滴
+Wipe Restore	拭き取りの回復	닦임 복구	擦拭恢复
+Background Blur	背景ブラー	배경 블러	背景模糊
+Glass	ガラス	유리	玻璃
+Blur Size	ブラーサイズ	블러 크기	模糊大小
+Blur Downsample	ブラーのダウンサンプル	블러 다운샘플	模糊降采样
+Fog Colour	曇りの色	김 색상	雾气颜色
+Fog Blur	曇りのブラー	김 블러	雾气模糊
+Fog Build-up (s)	曇りの進行 (秒)	김 서림 시간 (초)	起雾时间 (秒)
+Light Direction	光の方向	빛 방향	光照方向
+Drop Tint	雨滴の色合い	방울 틴트	雨滴色调
+Edge Smoothing	エッジスムージング	에지 스무딩	边缘平滑
+Screenshot	スクリーンショット	스크린샷	截图
+Warmup Frames	ウォームアップフレーム数	워밍업 프레임 수	预热帧数
+Open Screenshot Manager	スクリーンショットマネージャーを開く	스크린샷 매니저 열기	打开截图管理器
+Keep	維持	유지	保持
+Two	2	2	2
+Four	4	4	4
+Shadow Cascades	シャドウカスケード	그림자 캐스케이드	阴影级联
+Shadow Resolution	シャドウ解像度	그림자 해상도	阴影分辨率
+Hi-Res GI	高解像度 GI	고해상도 GI	高分辨率 GI
+High-resolution passes	高解像度パス	고해상도 패스	高分辨率通道
+Fullscreen SSS	フルスクリーン SSS	전체 화면 SSS	全屏 SSS
+Hi-Res NGSS	高解像度 NGSS	고해상도 NGSS	高分辨率 NGSS
+Hi-Res Reflection Probes	高解像度リフレクションプローブ	고해상도 반사 프로브	高分辨率反射探针
+Hi-Res SSR	高解像度 SSR	고해상도 SSR	高分辨率 SSR
+Hi-Res Volumetrics	高解像度ボリュメトリック	고해상도 볼류메트릭	高分辨率体积光
+Hi-Res Planar Reflection	高解像度平面リフレクション	고해상도 평면 반사	高分辨率平面反射
+CTAA Supersampling	CTAA スーパーサンプリング	CTAA 슈퍼샘플링	CTAA 超采样
+Video Sub-Passes	動画サブパス数	비디오 서브패스 수	视频子通道数
+Alpha Mask MSAA	アルファマスク MSAA	알파 마스크 MSAA	Alpha 遮罩 MSAA
+Transparency	透明	투명	透明
+Screen Space Reflections	スクリーンスペースリフレクション	스크린 스페이스 반사	屏幕空间反射
+Screen Space	スクリーンスペース	스크린 스페이스	屏幕空间
+Stochastic	ストキャスティック	스토캐스틱	随机
+Preset	プリセット	프리셋	预设
+Lower	低め	더 낮음	较低
+Higher	高め	더 높음	较高
+Overkill	過剰	오버킬	极致
+Full	フル	전체	完整
+Double	2 倍	2배	两倍
+Edge Fade	エッジフェード	에지 페이드	边缘淡出
+Ray Steps	レイステップ数	레이 스텝 수	光线步数
+BRDF Bias	BRDF バイアス	BRDF 바이어스	BRDF 偏移
+Half-Res Rays	半解像度レイ	절반 해상도 레이	半分辨率光线
+Half-Res Resolve	半解像度リゾルブ	절반 해상도 리졸브	半分辨率解析
+Normalization	正規化	정규화	归一化
+Mip Maps	ミップマップ	밉맵	Mip 贴图
+High Quality Blur	高品質ブラー	고품질 블러	高质量模糊
+Multiple Bounces	複数バウンス	다중 바운스	多次反弹
+Response Min	応答の最小	응답 최소	响应最小值
+Response Max	応答の最大	응답 최대	响应最大值
+Fresnel	フレネル	프레넬	菲涅耳
+General	一般	일반	常规
+Smoothness Range	滑らかさの範囲	매끄러움 범위	光滑度范围
+Cubemap	キューブマップ	큐브맵	立方体贴图
+Reflection + Cubemap	リフレクション + キューブマップ	반사 + 큐브맵	反射 + 立方体贴图
+No Cubemap	キューブマップなし	큐브맵 없음	无立方体贴图
+Ray Cast	レイキャスト	레이캐스트	光线投射
+Cost Map	コストマップ	코스트 맵	代价图
+GI Gain	GI ゲイン	GI 게인	GI 增益
+Environment	環境	환경	环境
+Settings	設定	설정	设置
+Anti-Aliasing	アンチエイリアス	안티앨리어싱	抗锯齿
+Global Illum.	GI	GI	全局光照
+Reflections	リフレクション	반사	反射
+Double-click to reset.	ダブルクリックでリセット。	더블 클릭으로 초기화.	双击重置。
+Pick one above to edit it.	上から 1 つ選ぶと編集できます。	위에서 하나를 선택하면 편집할 수 있습니다.	在上方选择一项进行编辑。
+Nothing in the scene.	シーンに何もありません。	씬에 아무것도 없습니다.	场景中没有内容。
+No presets yet. Save the current look above.	プリセットはまだありません。上で現在のルックを保存してください。	프리셋이 아직 없습니다. 위에서 현재 룩을 저장하세요.	还没有预设。请在上方保存当前画面风格。
+Nothing matches.	一致するものがありません。	일치하는 항목이 없습니다.	没有匹配项。
+Near Light Gain	近距離ライトゲイン	근거리 라이트 게인	近处光增益
+Sky Intensity	空の強度	하늘 강도	天空强度
+Sky Colour	空の色	하늘 색상	天空颜色
+Spherical Sky	球状の空	구형 하늘	球形天空
+Soft Sunlight	柔らかい太陽光	부드러운 태양광	柔和阳光
+Infinite Bounces	無限バウンス	무한 바운스	无限反弹
+Bounce Gain	バウンスゲイン	바운스 게인	反弹增益
+Voxel Resolution	ボクセル解像度	복셀 해상도	体素分辨率
+Voxels	ボクセル	복셀	体素
+Voxel AA	ボクセル AA	복셀 AA	体素抗锯齿
+Voxel Space	ボクセル空間	복셀 공간	体素空间
+Shadow Space	シャドウ空間	그림자 공간	阴影空间
+Inner Occlusion Layers	内部オクルージョンレイヤー	내부 오클루전 레이어	内部遮蔽层
+Gaussian Mip Filter	ガウスミップフィルター	가우시안 밉 필터	高斯 Mip 滤波
+Update GI	GI を更新	GI 갱신	更新 GI
+Update Every (frames)	更新間隔 (フレーム)	갱신 간격 (프레임)	更新间隔 (帧)
+Update Rate	更新レート	갱신 주기	更新频率
+Cones	コーン	콘	锥体
+Tracing	トレース	트레이싱	追踪
+Cone Length	コーンの長さ	콘 길이	锥体长度
+Cone Width	コーンの幅	콘 너비	锥体宽度
+Trace Bias	トレースバイアス	트레이스 바이어스	追踪偏移
+Bounce Cones	バウンスコーン	바운스 콘	反弹锥体
+Stochastic Sampling	確率的サンプリング	확률적 샘플링	随机采样
+Bilateral Filter	バイラテラルフィルター	바이래터럴 필터	双边滤波
+Temporal Blend	テンポラルブレンド	템포럴 블렌드	时域混合
+Near Strength	近距離の強さ	근거리 강도	近处强度
+Far Strength	遠距離の強さ	원거리 강도	远处强度
+Farthest Strength	最遠の強さ	최원거리 강도	最远强度
+Bounce Strength	バウンスの強さ	바운스 강도	反弹强度
+Occlusion Power	オクルージョンパワー	오클루전 파워	遮蔽幂
+Sun Depth	太陽の深度	태양 깊이	太阳深度
+Chara	キャラ	캐릭터	角色
+Min Smoothness	最小の滑らかさ	최소 매끄러움	最小光滑度
+Min Intensity	最小強度	최소 강도	最小强度
+Max Intensity	最大強度	최대 강도	最大强度
+Decay	減衰	감쇠	衰减
+Ray Tracing	レイトレーシング	레이 트레이싱	光线追踪
+Refinement	リファイン	정제	精修
+Back Faces	裏面	뒷면	背面
+Min Thickness	最小の厚み	최소 두께	最小厚度
+Refine Thickness	厚みをリファイン	두께 정제	精修厚度
+Fine Thickness	細かい厚み	세밀한 두께	精细厚度
+Animated Jitter	アニメーションジッター	애니메이션 지터	动态抖动
+Response Speed	応答速度	응답 속도	响应速度
+Fuzzyness	ぼやけ具合	흐릿함	模糊度
+Blur Downsampling	ブラーのダウンサンプリング	블러 다운샘플링	模糊降采样
+Specular Control	スペキュラー制御	스페큘러 제어	高光控制
+Soften Power	ソフト化パワー	소프트닝 파워	柔化幂
+Edge Fade Size	エッジフェードのサイズ	에지 페이드 크기	边缘淡出大小
+Edge Fade Power	エッジフェードのパワー	에지 페이드 파워	边缘淡出幂
+Output	出力	출력	输出
+Final	最終	최종	最终
+Compare	比較	비교	对比
+Low Precision	低精度	저정밀도	低精度
+Stop NaN	NaN を止める	NaN 차단	阻止 NaN
+Subsurface Scattering	サブサーフェススキャタリング	서브서피스 스캐터링	次表面散射
+Screen Space Blur	スクリーンスペースブラー	스크린 스페이스 블러	屏幕空间模糊
+Blur Depth Range	ブラー深度範囲	블러 깊이 범위	模糊深度范围
+Blur Iterations	ブラー反復回数	블러 반복 횟수	模糊迭代次数
+Depth Test	深度テスト	깊이 테스트	深度测试
+Normal Test	法線テスト	노멀 테스트	法线测试
+Blur Albedo	アルベドをブラー	알베도 블러	模糊反照率
+Baked Thickness	ベイク済みの厚み	베이크된 두께	烘焙厚度
+Translucency	透過	투과	透射
+Shadow Weight	シャドウウェイト	그림자 가중치	阴影权重
+Falloff	フォールオフ	폴오프	衰减
+Thickness Bias	厚みバイアス	두께 바이어스	厚度偏移
+Absorption	吸収	흡수	吸收
+LUT Profile	LUT プロファイル	LUT 프로파일	LUT 配置
+Skin LUT	肌の LUT	피부 LUT	皮肤 LUT
+Shadow Bias	シャドウバイアス	그림자 바이어스	阴影偏移
+Shadow Scale	シャドウスケール	그림자 스케일	阴影缩放
+Blur Weight	ブラーウェイト	블러 가중치	模糊权重
+Colour Bleed	色のにじみ	색 번짐	色彩溢出
+Profile per Object	オブジェクトごとのプロファイル	오브젝트별 프로파일	按对象配置
+Scattering Colour	散乱の色	산란 색상	散射颜色
+Shader Iterations	シェーダー反復回数	셰이더 반복 횟수	着色器迭代次数
+Downscale	ダウンスケール	다운스케일	缩小
+Dither	ディザ	디더	抖动
+Dither Intensity	ディザ強度	디더 강도	抖动强度
+Dither Scale	ディザスケール	디더 스케일	抖动缩放
+Edge Test	エッジテスト	에지 테스트	边缘测试
+Edge Test on Dither	ディザにエッジテスト	디더에 에지 테스트	对抖动做边缘测试
+Fix Pixel Leaks	ピクセル漏れを修正	픽셀 누출 수정	修复像素泄漏
+Leak Normal Test	漏れの法線テスト	누출 노멀 테스트	泄漏法线测试
+Profile Test	プロファイルテスト	프로파일 테스트	配置测试
+Profile Colour Test	プロファイル色テスト	프로파일 색상 테스트	配置颜色测试
+Profile Radius Test	プロファイル半径テスト	프로파일 반경 테스트	配置半径测试
+Blurred	ブラー済み	블러됨	已模糊
+Profile	プロファイル	프로파일	配置
+View Buffer	バッファ表示	버퍼 보기	查看缓冲
+Debug Distance	距離をデバッグ	거리 디버그	调试距离
+Skin Settings	肌の設定	피부 설정	皮肤设置
+Subsurface Opacity	サブサーフェスの不透明度	서브서피스 불투명도	次表面不透明度
+Subsurface Saturation	サブサーフェスの彩度	서브서피스 채도	次表面饱和度
+Skin Intensity	肌の強度	피부 강도	皮肤强度
+Ambient Translucency	アンビエントの透過	앰비언트 투과	环境光透射
+Direct Translucency	直接光の透過	직접광 투과	直接光透射
+Scattering Scale	散乱スケール	산란 스케일	散射缩放
+Rotation	回転	회전	旋转
+Ground Projection	地面投影	지면 투영	地面投影
+Ground projection	地面投影	지면 투영	地面投影
+Rotation Z	Z 回転	Z 회전	Z 旋转
+Sky colour	空の色	하늘 색상	天空颜色
+Hue	色相	색조	色相
+Simple	シンプル	단순	简单
+High Quality	高品質	고품질	高质量
+Procedural sky	プロシージャルスカイ	프로시저럴 하늘	程序化天空
+Sun Size	太陽のサイズ	태양 크기	太阳大小
+Sun Convergence	太陽の収束	태양 수렴	太阳收敛
+Atmosphere	大気	대기	大气
+Sky Tint	空の色合い	하늘 틴트	天空色调
+Colour A	色 A	색상 A	颜色 A
+Two colours	2 色	두 가지 색	双色
+Intensity A	強度 A	강도 A	强度 A
+Direction A	方向 A	방향 A	方向 A
+Colour B	色 B	색상 B	颜色 B
+Intensity B	強度 B	강도 B	强度 B
+Direction B	方向 B	방향 B	方向 B
+Four-point gradient	4 点グラデーション	4점 그라데이션	四点渐变
+Exponent	指数	지수	指数
+Top	上	위	顶部
+North Pole	北極	북극	北极
+Hemisphere	半球	반구	半球
+Middle	中間	중간	中部
+Equator	赤道	적도	赤道
+Bottom	下	아래	底部
+South Pole	南極	남극	南极
+Sun Colour	太陽の色	태양 색상	太阳颜色
+Sun Min	太陽の最小	태양 최소	太阳最小
+Sun Max	太陽の最大	태양 최대	太阳最大
+Atmosphere Start	大気の開始	대기 시작	大气起始
+Atmosphere End	大気の終了	대기 끝	大气结束
+Day Sky	昼の空	낮 하늘	白天天空
+Day Atmosphere	昼の大気	낮 대기	白天大气
+Day Range	昼の範囲	낮 범위	白天范围
+Sunset Sky	夕焼けの空	노을 하늘	日落天空
+Sunset Range	夕焼けの範囲	노을 범위	日落范围
+Night Sky	夜の空	밤 하늘	夜晚天空
+Night Atmosphere	夜の大気	밤 대기	夜晚大气
+Night Range	夜の範囲	밤 범위	夜晚范围
+Density at Edge	端の密度	가장자리 밀도	边缘密度
+Clouds	雲	구름	云
+Dome Curve	ドームの曲率	돔 곡률	穹顶曲率
+Detail Scale 1	ディテールスケール 1	디테일 스케일 1	细节缩放 1
+Detail Scale 2	ディテールスケール 2	디테일 스케일 2	细节缩放 2
+Detail Scale 3	ディテールスケール 3	디테일 스케일 3	细节缩放 3
+Sun Light Power	太陽光のパワー	태양광 파워	阳光强度
+Day clouds	昼の雲	낮 구름	白天云
+Transmission Colour	透過色	투과 색상	透射颜色
+Transmission	透過	투과	透射
+Ambient Light	アンビエントライト	앰비언트 라이트	环境光
+Moon Light	月光	달빛	月光
+Night clouds	夜の雲	밤 구름	夜晚云
+Moon Light Power	月光のパワー	달빛 파워	月光强度
+Sun Z Offset	太陽の Z オフセット	태양 Z 오프셋	太阳 Z 偏移
+Pan	パン	팬	平移
+Clouds animation	雲のアニメーション	구름 애니메이션	云动画
+Time Scale	時間スケール	시간 스케일	时间缩放
+Distortion Time	歪みの時間	왜곡 시간	扭曲时间
+Star Scale	星のスケール	별 스케일	星星缩放
+Stars and moon	星と月	별과 달	星星与月亮
+Star Rotation	星の回転	별 회전	星星旋转
+Moon Scale	月のスケール	달 스케일	月亮缩放
+Moon Position	月の位置	달 위치	月亮位置
+Fog Level	フォグの高さ	안개 높이	雾高度
+Ground Colour	地面の色	지면 색상	地面颜色
+Tilt Shift	ティルトシフト	틸트 시프트	移轴
+Band Position	帯の位置	띠 위치	带位置
+Area	エリア	영역	区域
+Band Size	帯のサイズ	띠 크기	带大小
+Preview	プレビュー	미리보기	预览
+Show Band	帯を表示	띠 표시	显示带
+Cubic	キュービック	큐빅	三次
+Pixelize	ピクセル化	픽셀화	像素化
+Shape	形状	모양	形状
+Square	四角	사각형	方形
+Hexagon	六角形	육각형	六边形
+LED Radius	LED 半径	LED 반경	LED 半径
+Square Pixels	正方形ピクセル	정사각 픽셀	方形像素
+Ratio	比率	비율	比例
+Scale X	スケール X	스케일 X	缩放 X
+Scale Y	スケール Y	스케일 Y	缩放 Y
+CRT Tube	CRT 管	CRT 브라운관	CRT 显像管
+Bleeding	にじみ	번짐	渗色
+Fringing	フリンジ	프린지	色边
+Scanline	スキャンライン	스캔라인	扫描线
+Scanlines	スキャンライン	스캔라인	扫描线
+Edge Detection	エッジ検出	에지 검출	边缘检测
+Algorithm	アルゴリズム	알고리즘	算法
+Neon	ネオン	네온	霓虹
+Width	幅	너비	宽度
+Edge	エッジ	에지	边缘
+Stage	ステージ	단계	阶段
+After Grading	グレーディングの後	그레이딩 후	调色之后
+Before Grading	グレーディングの前	그레이딩 전	调色之前
+Char Size	文字サイズ	문자 크기	字符大小
+Light Leaks	ライトリーク	라이트 리크	漏光
+Colours	色	색상	颜色
+Yellow	黄	노랑	黄
+Screen Blend	スクリーンブレンド	스크린 블렌드	滤色混合
+Underwater	水中	수중	水下
+Water	水	물	水
+Deep Water Lighting	深水ライティング	심해 라이팅	深水光照
+Surface Height	水面の高さ	수면 높이	水面高度
+Light Fade Range	ライトのフェード範囲	라이트 페이드 범위	灯光淡出范围
+Fog Fade Range	フォグのフェード範囲	안개 페이드 범위	雾淡出范围
+Advanced Deferred Fog	高度なディファードフォグ	고급 디퍼드 안개	高级延迟雾
+Fog Depth Shift	フォグ深度シフト	안개 깊이 시프트	雾深度偏移
+Fog Edge Blending	フォグのエッジブレンド	안개 에지 블렌딩	雾边缘混合
+Volume Trigger	ボリュームトリガー	볼륨 트리거	体积触发器
+Use the Sun	太陽を使用	태양 사용	使用太阳
+Vignette	ビネット	비네트	暗角
+Classic	クラシック	클래식	经典
+Masked	マスク	마스크	遮罩
+Roundness	丸み	둥글기	圆度
+Rounded	丸める	둥글게	圆形
+Volumetric Lights	ボリュメトリックライト	볼류메트릭 라이트	体积光
+Bilateral Blur	バイラテラルブラー	바이래터럴 블러	双边模糊
+Visualize	可視化	시각화	可视化
+Show Light Only	ライトのみ表示	라이트만 표시	仅显示光
+Volumetric Lights 2	ボリュメトリックライト 2	볼류메트릭 라이트 2	体积光 2
+Downscaling	ダウンスケーリング	다운스케일링	降分辨率
+Blur Downscaling	ブラーのダウンスケーリング	블러 다운스케일링	模糊降分辨率
+Blur Spread	ブラーの広がり	블러 퍼짐	模糊扩散
+Additive	加算	가산	相加
+Premultiply	乗算済み	프리멀티플라이	预乘
+Subtract	減算	감산	相减
+Blend Mode	ブレンドモード	블렌드 모드	混合模式
+Before Transparents	透明の前	투명 전	透明物之前
+HDR Blur	HDR ブラー	HDR 블러	HDR 模糊
+Edge Preserving Blur	エッジ保持ブラー	에지 보존 블러	保边模糊
+Edge Threshold	エッジしきい値	에지 임계값	边缘阈值
+Rebake Shadows	シャドウを再ベイク	그림자 다시 베이크	重新烘焙阴影
+Glass: Add Selected	ガラス: 選択中を追加	유리: 선택 항목 추가	玻璃: 添加所选
+Glass: Find All	ガラス: すべて検出	유리: 모두 찾기	玻璃: 查找全部
+Glass: Clear	ガラス: クリア	유리: 지우기	玻璃: 清除
+Beam Colour	ビームの色	빔 색상	光束颜色
+Beam	ビーム	빔	光束
+Beam Intensity	ビーム強度	빔 강도	光束强度
+Shaft Width	シャフト幅	샤프트 너비	光柱宽度
+Shaft Height	シャフト高さ	샤프트 높이	光柱高度
+Custom Size	カスタムサイズ	사용자 지정 크기	自定义大小
+Medium Colour	媒質の色	매질 색상	介质颜色
+Penumbra	半影	반그림자	半影
+Edge Softness	エッジの柔らかさ	에지 부드러움	边缘柔和度
+Range Falloff	範囲フォールオフ	범위 폴오프	范围衰减
+Tip Radius	先端半径	끝 반경	尖端半径
+Quadratic	二次	2차	二次
+Attenuation	減衰	감쇠	衰减
+Multiplier	倍率	배율	倍率
+Shadow occlusion	シャドウオクルージョン	그림자 오클루전	阴影遮蔽
+Bake	ベイク	베이크	烘焙
+Half Sphere	半球	반구	半球
+Cube (1 face/frame)	キューブ (1 面/フレーム)	큐브 (1면/프레임)	立方体 (每帧 1 面)
+Cube (6 faces)	キューブ (6 面)	큐브 (6면)	立方体 (6 面)
+Bake Mode	ベイクモード	베이크 모드	烘焙模式
+To Camera	カメラへ	카메라 방향	朝向相机
+Fixed	固定	고정	固定
+Orientation	向き	방향	朝向
+Near Distance	近距離	근거리	近距离
+Shadow Layers	シャドウレイヤー	그림자 레이어	阴影图层
+Optimize Casters	キャスターを最適化	캐스터 최적화	优化投影物
+Coloured Glass	色付きガラス	색유리	彩色玻璃
+Glass Intensity	ガラス強度	유리 강도	玻璃强度
+Glass Blend	ガラスブレンド	유리 블렌드	玻璃混合
+Dust Particles	ダストパーティクル	먼지 파티클	尘埃粒子
+Dust	ダスト	먼지	尘埃
+Min Size	最小サイズ	최소 크기	最小大小
+Max Size	最大サイズ	최대 크기	最大大小
+Wind Speed	風速	풍속	风速
+Prewarm	プリウォーム	프리웜	预热
+Faster	高速	빠르게	更快
+Even Faster	さらに高速	더 빠르게	再快
+Light Speed	光速	광속	光速
+Raymarch Preset	レイマーチプリセット	레이마치 프리셋	光线步进预设
+Min Step	最小ステップ	최소 스텝	最小步长
+Max Steps	最大ステップ数	최대 스텝 수	最大步数
+Jittering	ジッタリング	지터링	抖动
+Blue Noise	ブルーノイズ	블루 노이즈	蓝噪声
+Animated Blue Noise	アニメーションブルーノイズ	애니메이션 블루 노이즈	动态蓝噪声
+Always On	常にオン	항상 켬	始终开启
+Cast Direct Light	直接光を放つ	직접광 방출	投射直接光
+Direct Multiplier	直接光の倍率	직접광 배율	直接光倍率
+Direct Samples	直接光サンプル数	직접광 샘플 수	直接光采样数
+Direct Radius	直接光の半径	직접광 반경	直接光半径
+Direct Blend	直接光ブレンド	직접광 블렌드	直接光混合
+Area Volume	エリアボリューム	영역 볼륨	区域体积
+Rebake	再ベイク	다시 베이크	重新烘焙
+Volumes (VL2)	ボリューム (VL2)	볼륨 (VL2)	体积 (VL2)
+Window	ウィンドウ	창	窗口
+Language	言語	언어	语言
+UI Scale	UI スケール	UI 스케일	界面缩放
+Pixel Perfect	ピクセルパーフェクト	픽셀 퍼펙트	像素对齐
+Animations	アニメーション	애니메이션	动画
+Tuck Sub-tabs Away	サブタブを収納	하위 탭 넣어두기	收起子标签
+Theme	テーマ	테마	主题
+Amber	アンバー	앰버	琥珀
+Ocean	オーシャン	오션	海洋
+Moss	モス	모스	苔绿
+Rose	ローズ	로즈	玫瑰
+Graphite	グラファイト	그래파이트	石墨
+Accent	アクセント	강조색	强调色
+Text	テキスト	텍스트	文字
+Presets	プリセット	프리셋	预设
+Find a setting	設定を検索	설정 찾기	查找设置
+Find a setting by name	名前で設定を検索	이름으로 설정 찾기	按名称查找设置
+Close (F5 opens it again)	閉じる (F5 で再表示)	닫기 (F5로 다시 열기)	关闭 (按 F5 重新打开)
+No preset	プリセットなし	프리셋 없음	无预设
+Name of the sub-tab	サブタブの名前	하위 탭 이름	子标签名称
+More settings	その他の設定	추가 설정	更多设置
+Show the lights in this folder	このフォルダーのライトを表示	이 폴더의 라이트 표시	显示此文件夹中的灯光
+Hide the lights in this folder	このフォルダーのライトを隠す	이 폴더의 라이트 숨기기	隐藏此文件夹中的灯光
+Switch it on or off	オン / オフを切り替え	켜기 / 끄기	开关
+Everything	すべて	모두	全部
+Save current look	現在のルックを保存	현재 룩 저장	保存当前画面风格
+Preset name	プリセット名	프리셋 이름	预设名称
+Save	保存	저장	保存
+Filter presets…	プリセットを絞り込み…	프리셋 필터…	筛选预设…
+Reset to defaults	デフォルトに戻す	기본값으로 초기화	重置为默认
+Open folder	フォルダーを開く	폴더 열기	打开文件夹
+Preset filters	プリセットフィルター	프리셋 필터	预设过滤
+Map lights	マップのライト	맵 라이트	地图灯光
+Load	読み込み	불러오기	加载
+Reset	リセット	초기화	重置
+Hide the presets in this folder	このフォルダーのプリセットを隠す	이 폴더의 프리셋 숨기기	隐藏此文件夹中的预设
+Show the presets in this folder	このフォルダーのプリセットを表示	이 폴더의 프리셋 표시	显示此文件夹中的预设
+Make this the default	これをデフォルトにする	기본값으로 설정	设为默认
+Delete	削除	삭제	删除
+Back to the default	デフォルトに戻る	기본값으로 돌아가기	恢复默认
+Global Illumination	グローバルイルミネーション	글로벌 일루미네이션	全局光照
+Post Processing	ポストプロセス	포스트 프로세싱	后期处理
+Preparing	準備中	준비 중	准备中
+Turn {0} on or off	{0} をオン / オフ	{0} 켜기 / 끄기	开启或关闭 {0}
+Reset {0} to its defaults	{0} をデフォルトに戻す	{0} 기본값으로 초기화	将 {0} 重置为默认值
+Go to {0}	{0} へ移動	{0} 항목으로 이동	前往 {0}
+Load {0}	{0} を読み込み	{0} 불러오기	加载 {0}
+Click again to delete {0}	もう一度クリックすると {0} を削除	다시 클릭하면 {0} 삭제	再次点击以删除 {0}
+Warmup	ウォームアップ	워밍업	预热
+Hanmen	Hanmen	Hanmen	Hanmen
+Multi-Scale is better on characters. Scalable is cheaper and has a radius.	Multi-Scale はキャラクター向き。Scalable は軽く、半径を指定できます。	Multi-Scale은 캐릭터에 더 적합합니다. Scalable은 더 가볍고 반경이 있습니다.	Multi-Scale 更适合角色。Scalable 更省资源，并可设置半径。
+How deep occluders are assumed to be. Higher darkens creases further from the edge.	遮蔽物の想定される奥行き。高いほど、エッジから離れた溝まで暗くなります。	차폐물의 가정 깊이. 높을수록 가장자리에서 먼 틈까지 어두워집니다.	假定遮挡物的深度。越高，离边缘越远的缝隙也会变暗。
+Samples per pixel.	ピクセルあたりのサンプル数。	픽셀당 샘플 수.	每像素采样数。
+How much the occlusion also darkens directly lit surfaces.	直接光が当たる面をオクルージョンでどれだけ暗くするか。	직접광을 받는 표면을 오클루전으로 얼마나 어둡게 할지.	遮蔽对直接受光表面变暗的程度。
+The colour occlusion darkens towards.	オクルージョンで暗くなる先の色。	오클루전이 어두워지는 방향의 색상.	遮蔽变暗时趋向的颜色。
+Darken only ambient light, not direct light. Needs Deferred and HDR.	直接光ではなくアンビエント光だけを暗くします。Deferred と HDR が必要です。	직접광이 아닌 앰비언트 광만 어둡게 합니다. Deferred와 HDR이 필요합니다.	只压暗环境光，不影响直接光。需要 Deferred 和 HDR。
+Lower filters noise more, at the cost of detail.	低いほどノイズを強く除去しますが、ディテールが減ります。	낮을수록 노이즈를 더 많이 걸러내지만 디테일이 줄어듭니다.	越低降噪越强，但会损失细节。
+How much depth differences keep the blur from crossing edges.	深度差によってブラーがエッジを越えないようにする度合い。	깊이 차이로 블러가 가장자리를 넘지 않게 하는 정도.	深度差阻止模糊越过边缘的程度。
+How much depth differences keep the upsampling from crossing edges.	深度差によってアップサンプルがエッジを越えないようにする度合い。	깊이 차이로 업샘플링이 가장자리를 넘지 않게 하는 정도.	深度差阻止上采样越过边缘的程度。
+TAA, FSR3 and CTAA are the smoothest but need motion vectors.\nFSR3 also renders at a lower resolution and reconstructs full size, which is faster.\nCTAA is Graphics' cinematic temporal AA, with optional supersampling.	TAA・FSR3・CTAA は最も滑らかですが、モーションベクターが必要です。\nFSR3 は低い解像度で描画してフルサイズに再構成するので高速です。\nCTAA は Graphics のシネマティックなテンポラル AA で、スーパーサンプリングも選べます。	TAA, FSR3, CTAA가 가장 부드럽지만 모션 벡터가 필요합니다.\nFSR3는 낮은 해상도로 렌더링한 뒤 전체 크기로 재구성하므로 더 빠릅니다.\nCTAA는 Graphics의 시네마틱 템포럴 AA이며 슈퍼샘플링을 선택할 수 있습니다.	TAA、FSR3 和 CTAA 最平滑，但需要运动矢量。\nFSR3 以较低分辨率渲染后重建为完整尺寸，因此更快。\nCTAA 是 Graphics 的电影级时域抗锯齿，可选超采样。
+Cheaper and a little blurrier.	軽く、少しぼやけます。	더 가볍고 약간 흐려집니다.	更省资源，画面略糊。
+Keep the alpha channel, for transparent screenshots.	透過スクリーンショット用にアルファチャンネルを保持します。	투명 스크린샷을 위해 알파 채널을 유지합니다.	保留 Alpha 通道，用于透明截图。
+Counters the softening TAA brings.	TAA による甘さを打ち消します。	TAA로 인한 부드러워짐을 상쇄합니다.	抵消 TAA 带来的画面变软。
+History kept on moving things. Lower to 0.1-0.3 if they leave trails.	動くものに残す履歴。尾を引く場合は 0.1〜0.3 に下げてください。	움직이는 대상에 유지되는 히스토리. 잔상이 남으면 0.1~0.3으로 낮추세요.	运动物体保留的历史量。若出现拖影，请降到 0.1-0.3。
+Lower it if pantyhose or tight clothes shimmer.	パンストやタイトな服がちらつく場合は下げてください。	스타킹이나 꽉 끼는 옷이 반짝거리면 낮추세요.	如果丝袜或紧身衣闪烁，请调低。
+History kept on still things.	静止しているものに残す履歴。	정지한 대상에 유지되는 히스토리.	静止物体保留的历史量。
+How much smaller FSR3 renders before reconstructing full size:\n1.0x Native AA, 1.3x Ultra Quality, 1.5x Quality, 1.7x Balanced, 2x Performance, 3x Ultra Performance.	FSR3 がフルサイズに再構成する前にどれだけ小さく描画するか:\n1.0x Native AA、1.3x Ultra Quality、1.5x Quality、1.7x Balanced、2x Performance、3x Ultra Performance。	FSR3가 전체 크기로 재구성하기 전에 얼마나 작게 렌더링할지:\n1.0x Native AA, 1.3x Ultra Quality, 1.5x Quality, 1.7x Balanced, 2x Performance, 3x Ultra Performance.	FSR3 在重建为完整尺寸前缩小渲染的倍数:\n1.0x Native AA、1.3x Ultra Quality、1.5x Quality、1.7x Balanced、2x Performance、3x Ultra Performance。
+Sharpen the image after upscaling (RCAS).	アップスケール後に画像をシャープにします (RCAS)。	업스케일 후 이미지를 선명하게 합니다 (RCAS).	放大后锐化图像 (RCAS)。
+Compare the opaque-only image with the final one to find transparent effects (hair cards, particles)\nand blend them faster, so they do not smear.	不透明のみの画像と最終画像を比べて透明エフェクト (髪のカード、パーティクル) を見つけ、\nにじまないように速くブレンドします。	불투명만 있는 이미지와 최종 이미지를 비교해 투명 효과(헤어 카드, 파티클)를 찾아\n번지지 않도록 더 빠르게 블렌드합니다.	比较仅不透明物的图像与最终图像来找出透明效果 (发片、粒子)，\n并更快地混合它们，避免拖影。
+Builds a transparency and composition mask as well, for glass and see-through effects.	ガラスや透けるエフェクト用に、透明度と合成のマスクも作ります。	유리와 비쳐 보이는 효과를 위해 투명도 및 합성 마스크도 만듭니다.	同时生成透明与合成遮罩，用于玻璃和透视效果。
+How much moving pixels lose their history. Lower keeps more detail on slow motion.	動くピクセルが履歴を失う度合い。低いほどゆっくりした動きでディテールが残ります。	움직이는 픽셀이 히스토리를 잃는 정도. 낮을수록 느린 움직임에서 디테일이 유지됩니다.	运动像素丢失历史的程度。越低，慢速运动时保留的细节越多。
+FSR3 works out the exposure itself.	露出を FSR3 が自分で求めます。	FSR3가 노출을 스스로 계산합니다.	由 FSR3 自行计算曝光。
+The exposure the image arrives with. Graphics used 0.475 unless set.	画像が届く時点の露出。Graphics は未設定なら 0.475 を使いました。	이미지가 들어올 때의 노출. Graphics는 설정하지 않으면 0.475를 사용했습니다.	图像输入时的曝光。Graphics 未设置时使用 0.475。
+Animates the dithering of hair and cutout shaders under TAA, FSR3 and CTAA, so the AA smooths it.	TAA・FSR3・CTAA の下で髪やカットアウトシェーダーのディザをアニメーションさせ、AA で滑らかにします。	TAA, FSR3, CTAA에서 머리카락과 컷아웃 셰이더의 디더링을 애니메이션해 AA가 부드럽게 만듭니다.	在 TAA、FSR3 和 CTAA 下让头发和镂空着色器的抖动动起来，由抗锯齿将其抹平。
+How many frames are blended.	ブレンドするフレーム数。	블렌드하는 프레임 수.	混合的帧数。
+Anti-aliasing strength on bright pixels.	明るいピクセルに対するアンチエイリアスの強さ。	밝은 픽셀에 대한 안티앨리어싱 강도.	亮像素上的抗锯齿强度。
+Blur on geometric edges.	ジオメトリのエッジにかけるブラー。	지오메트리 가장자리의 블러.	几何边缘上的模糊。
+Sharpening added with motion.	動きに応じて加えるシャープ。	움직임에 따라 추가되는 샤픈.	随运动增加的锐化。
+Soft, Ultra: the viewport renders at twice the size and is scaled back down, for a finer picture.\nSoft resolves at the screen's size, Ultra at twice it. Both cost four times the pixels per frame.	Soft・Ultra: ビューポートを 2 倍のサイズで描画して縮小し、より細かい絵にします。\nSoft は画面サイズで、Ultra はその 2 倍で解決します。どちらも 1 フレームあたり 4 倍のピクセルが必要です。	Soft, Ultra: 뷰포트를 두 배 크기로 렌더링한 뒤 축소해 더 정교한 화면을 만듭니다.\nSoft는 화면 크기에서, Ultra는 그 두 배에서 리졸브합니다. 둘 다 프레임당 픽셀이 4배 듭니다.	Soft、Ultra: 视口以两倍尺寸渲染再缩小，画面更精细。\nSoft 在屏幕尺寸下解析，Ultra 在两倍尺寸下解析。两者每帧都要渲染四倍像素。
+Screenshots and recordings only: renders the capture at twice the size and lets CTAA resolve there.\nThe viewport does not change.	スクリーンショットと録画のみ: キャプチャを 2 倍のサイズで描画し、そこで CTAA を解決します。\nビューポートは変わりません。	스크린샷과 녹화 전용: 캡처를 두 배 크기로 렌더링하고 그 크기에서 CTAA를 리졸브합니다.\n뷰포트는 바뀌지 않습니다.	仅用于截图和录制: 以两倍尺寸渲染并让 CTAA 在该尺寸下解析。\n视口不变。
+After Effects: as Graphics did, once grading, bloom and depth of field are done.\nBefore Effects: ahead of them, so they work on a frame that is already anti-aliased.	エフェクトの後: Graphics と同じく、グレーディング・ブルーム・被写界深度の後。\nエフェクトの前: それらより前に行い、アンチエイリアス済みのフレームに対して効果がかかります。	이펙트 후: Graphics처럼 그레이딩, 블룸, 피사계 심도가 끝난 뒤.\n이펙트 전: 그보다 앞서 수행해, 이미 안티앨리어싱된 프레임에 효과가 적용됩니다.	效果之后: 与 Graphics 相同，在调色、泛光和景深完成之后。\n效果之前: 在它们之前进行，使这些效果作用于已抗锯齿的画面。
+Hardware multisampling. Works with Forward only, and together with any mode above.	ハードウェアマルチサンプリング。Forward のみで動作し、上のどのモードとも併用できます。	하드웨어 멀티샘플링. Forward에서만 동작하며 위의 어떤 모드와도 함께 쓸 수 있습니다.	硬件多重采样。仅在 Forward 下有效，可与上面任意模式同时使用。
+MSAA only works with Forward rendering, so it is off while the camera renders Deferred.	MSAA は Forward レンダリングでのみ動作するため、カメラが Deferred の間はオフです。	MSAA는 Forward 렌더링에서만 동작하므로 카메라가 Deferred인 동안은 꺼집니다.	MSAA 只在 Forward 渲染下有效，相机使用 Deferred 时处于关闭状态。
+Distance from the camera where the fog begins.	フォグが始まるカメラからの距離。	안개가 시작되는 카메라로부터의 거리.	雾开始处距相机的距离。
+How far the fog takes to reach full density after its start.	開始位置からフォグが最大密度になるまでの距離。	시작 지점부터 안개가 최대 밀도에 이르기까지의 거리.	雾从起始处到达最大密度所需的距离。
+How much the scene's ambient light colours the fog.	シーンのアンビエント光がフォグを色付けする度合い。	씬의 앰비언트 광이 안개에 색을 입히는 정도.	场景环境光为雾着色的程度。
+How brightly the fog glows towards the sun.	太陽方向でフォグがどれだけ明るく光るか。	태양 방향으로 안개가 얼마나 밝게 빛나는지.	雾朝向太阳方向的发光亮度。
+Tint Sun multiplies the sun's own colour; Replace uses the colour below instead.	「太陽を着色」は太陽自身の色に掛け合わせ、「置き換え」は下の色を代わりに使います。	'태양 색조'는 태양 자체의 색에 곱하고, '대체'는 아래 색상을 대신 사용합니다.	“太阳着色”与太阳自身颜色相乘；“替换”则改用下面的颜色。
+Height over which the fog thins out above its base.	ベースより上でフォグが薄くなっていく高さ。	베이스 위에서 안개가 옅어지는 높이.	雾在基础高度以上逐渐变薄的高度范围。
+Above 0 the fog glows more looking into the sun.	0 より大きいと、太陽の方を見たときフォグがより光ります。	0보다 크면 태양 쪽을 볼 때 안개가 더 빛납니다.	大于 0 时，朝太阳看去雾会更亮。
+Drifting patches of fog. Slow.	漂うフォグのむら。重いです。	떠다니는 안개 얼룩. 느립니다.	飘动的雾团。较慢。
+Lights the fog with the scene's ambient light.	シーンのアンビエント光でフォグを照らします。	씬의 앰비언트 광으로 안개를 비춥니다.	用场景的环境光照亮雾。
+Fog that glows by itself, in this colour.	この色で自ら光るフォグ。	이 색으로 스스로 빛나는 안개.	以此颜色自发光的雾。
+Tints the light passing through the fog.	フォグを通る光に色を付けます。	안개를 통과하는 빛에 색을 입힙니다.	为穿过雾的光着色。
+How quickly light dies out in the fog.	フォグの中で光がどれだけ早く消えるか。	안개 속에서 빛이 얼마나 빨리 사라지는지.	光在雾中衰减的快慢。
+How far the volume reaches.	ボリュームが届く距離。	볼륨이 닿는 거리.	体积延伸的距离。
+Shows Aura's lighting buffer, to tune it.	調整用に Aura のライティングバッファを表示します。	조정을 위해 Aura의 라이팅 버퍼를 표시합니다.	显示 Aura 的光照缓冲，便于调节。
+Aura 2 has not put its camera component on the main camera yet.	Aura 2 がまだメインカメラにカメラコンポーネントを付けていません。	Aura 2가 아직 메인 카메라에 카메라 컴포넌트를 붙이지 않았습니다.	Aura 2 尚未在主相机上添加其相机组件。
+A second colour for light scattered away from the camera.	カメラから遠ざかる方向へ散乱する光の 2 つ目の色。	카메라에서 멀어지는 방향으로 산란되는 빛의 두 번째 색상.	背离相机方向散射光的第二种颜色。
+Standard is PPv2's bloom. Beautify adds per-layer control and anamorphic flares.	Standard は PPv2 のブルーム。Beautify はレイヤーごとの制御とアナモルフィックフレアが加わります。	Standard는 PPv2의 블룸입니다. Beautify는 레이어별 제어와 아나모픽 플레어가 추가됩니다.	Standard 是 PPv2 的泛光。Beautify 增加了逐层控制和变形镜头光晕。
+Brightness (gamma space) above which pixels bloom.	これを超える明るさ (ガンマ空間) のピクセルがブルームします。	이 밝기(감마 공간)를 넘는 픽셀이 블룸됩니다.	亮度 (Gamma 空间) 高于此值的像素会产生泛光。
+Makes the transition at the threshold gradual.	しきい値での切り替わりを緩やかにします。	임계값에서의 전환을 완만하게 합니다.	让阈值处的过渡更平缓。
+How far the glow spreads.	グローが広がる範囲。	글로우가 퍼지는 범위.	辉光扩散的范围。
+Tints the glow.	グローに色を付けます。	글로우에 색을 입힙니다.	为辉光着色。
+Below 0 stretches the glow sideways, above 0 upwards, like an anamorphic lens.	0 未満でグローが横に、0 より上で縦に伸びます。アナモルフィックレンズのように。	0 미만이면 글로우가 옆으로, 0 초과면 위아래로 늘어납니다. 아나모픽 렌즈처럼.	小于 0 时辉光横向拉伸，大于 0 时纵向拉伸，类似变形镜头。
+Caps the brightest pixels, to stop fireflies.	最も明るいピクセルに上限を設け、ファイアフライを防ぎます。	가장 밝은 픽셀에 상한을 두어 파이어플라이를 막습니다.	限制最亮像素，防止出现萤火虫噪点。
+Fewer samples, for slower GPUs.	サンプル数を減らします。低速な GPU 向け。	샘플 수를 줄입니다. 느린 GPU용.	减少采样数，适合较慢的显卡。
+Less bloom on things close to the camera.	カメラに近いもののブルームを弱めます。	카메라에 가까운 대상의 블룸을 줄입니다.	减弱靠近相机物体的泛光。
+Steadies small bright spots that flicker as they move.	動くとちらつく小さな明るい点を安定させます。	움직일 때 깜빡이는 작은 밝은 점을 안정시킵니다.	稳定移动时闪烁的小亮点。
+Works at a quarter of the screen size instead of 512 pixels: finer, slower.	512 ピクセルではなく画面サイズの 4 分の 1 で処理します。より細かく、より重くなります。	512픽셀 대신 화면 크기의 4분의 1에서 처리합니다. 더 정교하지만 더 느립니다.	以屏幕尺寸的四分之一而非 512 像素处理: 更精细，但更慢。
+Weigh each of the six bloom layers yourself.	6 つのブルームレイヤーそれぞれのウェイトを自分で決めます。	여섯 개의 블룸 레이어 가중치를 직접 정합니다.	自行设定六个泛光层各自的权重。
+Textures in the lens dirt folder (Settings > Folders).	レンズの汚れフォルダー内のテクスチャ (設定 > フォルダー)。	렌즈 얼룩 폴더의 텍스처 (설정 > 폴더).	镜头污渍文件夹中的纹理 (设置 > 文件夹)。
+Stops the flare spinning when the sun is near the centre.	太陽が中心付近にあるときフレアが回転するのを止めます。	태양이 중심 근처에 있을 때 플레어가 도는 것을 막습니다.	太阳靠近画面中心时阻止光晕旋转。
+The scene has no sun light, so there is no flare.	シーンに太陽光源がないため、フレアは出ません。	씬에 태양 광원이 없어 플레어가 나타나지 않습니다.	场景中没有太阳光源，因此没有光晕。
+Game keeps what the scene set up. Deferred is needed by screen-space effects that read the G-buffer;\nForward allows MSAA and suits scenes with few lights.	Game はシーンの設定をそのまま使います。Deferred は G バッファを読むスクリーンスペース効果に必要です。\nForward は MSAA が使え、ライトの少ないシーンに向きます。	Game은 씬이 설정한 값을 유지합니다. Deferred는 G-버퍼를 읽는 스크린 스페이스 효과에 필요합니다.\nForward는 MSAA를 쓸 수 있고 라이트가 적은 씬에 적합합니다.	Game 保持场景原有设置。读取 G 缓冲的屏幕空间效果需要 Deferred；\nForward 可使用 MSAA，适合灯光较少的场景。
+High dynamic range. Bloom, tonemapping and exposure need it to work properly.	ハイダイナミックレンジ。ブルーム・トーンマッピング・露出が正しく働くために必要です。	하이 다이내믹 레인지. 블룸, 톤 매핑, 노출이 제대로 동작하려면 필요합니다.	高动态范围。泛光、色调映射和曝光都需要它才能正常工作。
+What the camera shows where there is nothing. Game keeps the scene's own.\nDepth and Nothing leave the previous picture behind, for layered cameras.	何もない部分にカメラが表示するもの。Game はシーンのものを保ちます。\nDepth と Nothing は前の絵を残します。重ねたカメラ向けです。	아무것도 없는 곳에 카메라가 보여 주는 것. Game은 씬의 것을 유지합니다.\nDepth와 Nothing은 이전 화면을 남깁니다. 겹쳐 쓰는 카메라용입니다.	相机在空白处显示的内容。Game 保持场景自身的设置。\nDepth 和 Nothing 会保留上一帧画面，用于叠加相机。
+Off keeps the game's. A larger near plane gives depth effects (fog, AO, DoF) more precision.	オフならゲームの値を使います。ニア面を大きくすると深度系の効果 (フォグ、AO、DoF) の精度が上がります。	끄면 게임의 값을 유지합니다. 근평면을 크게 하면 깊이 기반 효과(안개, AO, DoF)의 정밀도가 높아집니다.	关闭则保持游戏的设置。增大近裁剪面可提高深度类效果 (雾、AO、景深) 的精度。
+Nothing closer to the camera than this is drawn.	これよりカメラに近いものは描画されません。	이보다 카메라에 가까운 것은 그려지지 않습니다.	比此距离更靠近相机的物体不会被绘制。
+Nothing farther than this is drawn.	これより遠いものは描画されません。	이보다 먼 것은 그려지지 않습니다.	比此距离更远的物体不会被绘制。
+Off keeps the camera's. Set once when changed or loaded; Studio's camera can change it afterwards.	オフならカメラの値を使います。変更時または読み込み時に 1 度だけ設定され、その後は Studio のカメラが変更できます。	끄면 카메라의 값을 유지합니다. 변경하거나 불러올 때 한 번 설정되며, 이후 Studio 카메라가 바꿀 수 있습니다.	关闭则保持相机的设置。更改或加载时设置一次；之后 Studio 的相机仍可改变它。
+Vertical, in degrees.	垂直方向、度単位。	수직 방향, 도 단위.	垂直方向，单位为度。
+The camera's physical properties (sensor size, lens shift) shape its projection.	カメラの物理特性 (センサーサイズ、レンズシフト) で投影が決まります。	카메라의 물리 속성(센서 크기, 렌즈 시프트)이 투영을 결정합니다.	由相机的物理属性 (传感器尺寸、镜头偏移) 决定投影。
+Lets the camera render at a scaled resolution when Unity's dynamic resolution is in use.	Unity の動的解像度を使用中、カメラをスケールした解像度で描画できるようにします。	Unity의 동적 해상도 사용 시 카메라가 스케일된 해상도로 렌더링할 수 있게 합니다.	使用 Unity 动态分辨率时，允许相机以缩放后的分辨率渲染。
+Skips what is hidden behind baked occluders, on maps that have them.	ベイクされた遮蔽物の後ろに隠れたものを描画しません (対応するマップのみ)。	베이크된 차폐물 뒤에 가려진 것을 건너뜁니다 (지원하는 맵에서만).	跳过被烘焙遮挡物挡住的物体 (仅限带有该数据的地图)。
+Always render the camera's depth, for shaders that read it (soft particles, water edges).	カメラの深度を常に描画します。深度を読むシェーダー (ソフトパーティクル、水際) 向け。	카메라의 깊이를 항상 렌더링합니다. 깊이를 읽는 셰이더(소프트 파티클, 물 가장자리)용.	始终渲染相机深度，供读取深度的着色器使用 (软粒子、水边缘)。
+How many lights light each object per pixel in Forward rendering; the rest are cheaper per-vertex. Deferred lights everything per pixel.	Forward レンダリングで各オブジェクトをピクセル単位で照らすライトの数。残りは軽い頂点単位になります。Deferred はすべてピクセル単位です。	Forward 렌더링에서 각 오브젝트를 픽셀 단위로 비추는 라이트 수. 나머지는 더 가벼운 버텍스 단위입니다. Deferred는 모두 픽셀 단위로 비춥니다.	Forward 渲染下逐像素照亮每个物体的灯光数量；其余灯光使用更省的逐顶点光照。Deferred 下全部为逐像素。
+Keeps textures sharp at grazing angles. Forced applies it to every texture.	浅い角度でもテクスチャをシャープに保ちます。Forced はすべてのテクスチャに適用します。	비스듬한 각도에서도 텍스처를 선명하게 유지합니다. Forced는 모든 텍스처에 적용합니다.	在掠射角度下保持纹理清晰。Forced 对所有纹理生效。
+Light colours are made linear before the intensity multiplies them. Off, a bright coloured light comes out stronger and more saturated.	ライトの色を、強度を掛ける前にリニアにします。オフでは、明るい色付きライトがより強く、より鮮やかになります。	강도를 곱하기 전에 라이트 색상을 선형으로 만듭니다. 끄면 밝은 색 라이트가 더 강하고 더 진하게 나옵니다.	在乘以强度之前先把灯光颜色转为线性。关闭时，明亮的彩色灯光会更强、更饱和。
+Lights are tinted by their colour temperature as well as their colour.	ライトは色に加えて色温度でも色付けされます。	라이트가 색상뿐 아니라 색온도로도 물듭니다.	灯光除自身颜色外还按色温着色。
+Perceived lightness, without moving hue or chroma.	色相や彩度を動かさずに、知覚上の明るさを変えます。	색조나 채도를 건드리지 않고 지각되는 밝기를 바꿉니다.	调整感知亮度，不改变色相和色度。
+Saturation that holds hue as it pushes.	色相を保ったまま彩度を押し上げます。	색조를 유지한 채 채도를 끌어올립니다.	提升饱和度的同时保持色相。
+An S-curve on perceived lightness.	知覚上の明るさにかける S 字カーブ。	지각되는 밝기에 적용하는 S 커브.	作用于感知亮度的 S 曲线。
+Turns every hue without touching chroma or lightness.	彩度や明度に触れずに、すべての色相を回します。	채도나 명도를 건드리지 않고 모든 색조를 돌립니다.	旋转所有色相，不改变色度和明度。
+Paint crushed shadows blue.	つぶれたシャドウを青で塗ります。	뭉개진 섀도를 파랗게 칠합니다.	把死黑的暗部标成蓝色。
+Paint blown highlights red.	飛んだハイライトを赤で塗ります。	날아간 하이라이트를 빨갛게 칠합니다.	把过曝的高光标成红色。
+HDR grades the full light range and tone maps it. LDR grades into one of the game's LUTs.	HDR は光の全レンジをグレーディングしてトーンマップします。LDR はゲームの LUT のいずれかへグレーディングします。	HDR은 빛의 전체 범위를 그레이딩하고 톤 매핑합니다. LDR은 게임의 LUT 중 하나로 그레이딩합니다.	HDR 对完整亮度范围调色并做色调映射。LDR 则调色到游戏自带的某个 LUT。
+How bright HDR light is squeezed into the screen. PBR Neutral keeps colours as authored up to the highlights.\nAgX is Blender's view transform: bright colours fade to white instead of clipping.	HDR の光を画面にどう収めるか。PBR Neutral はハイライトまで色を作成時のまま保ちます。\nAgX は Blender のビュー変換で、明るい色は白飛びせず白へと抜けていきます。	HDR의 빛을 화면에 어떻게 담을지. PBR Neutral은 하이라이트까지 색을 제작된 그대로 유지합니다.\nAgX는 Blender의 뷰 변환으로, 밝은 색이 잘리지 않고 흰색으로 자연스럽게 빠집니다.	HDR 亮度如何压缩到屏幕上。PBR Neutral 在高光之前保持颜色原样。\nAgX 是 Blender 的视图变换：高亮颜色会过渡到白色，而不是被截断。
+One of the game's colour looks.	ゲームのカラールックの 1 つ。	게임의 컬러 룩 중 하나.	游戏自带的色彩风格之一。
+How much of the LUT's look is applied.	LUT のルックをどれだけ適用するか。	LUT의 룩을 얼마나 적용할지.	LUT 风格的应用程度。
+The AgX view transform's contrast.	AgX ビュー変換のコントラスト。	AgX 뷰 변환의 대비.	AgX 视图变换的对比度。
+The grading before and after the AgX transform. Off leaves only the transform, as a Graphics scene with its AgX layers off had.	AgX 変換の前後のグレーディング。オフでは変換だけが残ります (AgX レイヤーをオフにした Graphics シーンと同じ)。	AgX 변환 전후의 그레이딩. 끄면 변환만 남습니다 (AgX 레이어를 끈 Graphics 씬과 동일).	AgX 变换前后的调色。关闭后只保留变换本身，与关闭 AgX 层的 Graphics 场景一致。
+In EV, applied before the view transform.	EV 単位。ビュー変換の前に適用されます。	EV 단위. 뷰 변환 전에 적용됩니다.	单位为 EV，在视图变换之前应用。
+Saturates the dull colours more than the vivid ones.	鮮やかな色より、くすんだ色の彩度を強く上げます。	선명한 색보다 칙칙한 색의 채도를 더 많이 올립니다.	对暗淡颜色的饱和度提升多于鲜艳颜色。
+Grades in a perceptual colour space rather than linear RGB.	リニア RGB ではなく知覚的な色空間でグレーディングします。	선형 RGB가 아닌 지각적 색 공간에서 그레이딩합니다.	在感知色彩空间而非线性 RGB 中调色。
+The colour tints that range; white leaves it alone. The level below brightens or darkens it.	色はその範囲に色合いを付けます (白なら変化なし)。下のレベルで明るく、または暗くします。	색상은 해당 범위에 색조를 입힙니다 (흰색이면 변화 없음). 아래 레벨로 밝게 또는 어둡게 합니다.	颜色为该范围着色，白色表示不改变。下方的级别用于提亮或压暗。
+ASC CDL, before the view transform: the colour tints, the value scales it.	ASC CDL、ビュー変換の前: 色で色合いを付け、値でスケールします。	ASC CDL, 뷰 변환 전: 색상으로 색조를 입히고 값으로 스케일합니다.	ASC CDL，在视图变换之前: 颜色负责着色，数值负责缩放。
+Lifts the darkest parts.	最も暗い部分を持ち上げます。	가장 어두운 부분을 들어 올립니다.	抬高最暗的部分。
+Bends the midtones.	中間調を曲げます。	미드톤을 휘게 합니다.	弯曲中间调。
+Scales the whole range, the highlights most.	全レンジをスケールします。ハイライトが最も変わります。	전체 범위를 스케일합니다. 하이라이트가 가장 크게 변합니다.	缩放整个范围，高光变化最大。
+Multiplies the whole image.	画像全体に掛け合わせます。	이미지 전체에 곱합니다.	与整幅图像相乘。
+The curves of the game's own grading (in Studio, luminance vs saturation), which Graphics carried into every look.	ゲーム自身のグレーディングのカーブ (Studio では輝度対彩度)。Graphics はこれをすべてのルックに引き継いでいました。	게임 자체 그레이딩의 커브 (Studio에서는 휘도 대 채도). Graphics는 이를 모든 룩에 가져왔습니다.	游戏自身调色的曲线 (Studio 中为亮度对饱和度)，Graphics 会把它带进每个画面风格。
+The output channel the three values below make up.	下の 3 つの値で構成される出力チャンネル。	아래 세 값이 구성하는 출력 채널.	由下面三个数值组成的输出通道。
+How the curve bends in the shadows.	シャドウ側でのカーブの曲がり方。	섀도에서 커브가 휘는 방식.	曲线在暗部的弯曲方式。
+How far into the range the toe reaches.	トウがレンジのどこまで及ぶか。	토가 범위의 어디까지 미치는지.	趾部延伸到范围中的位置。
+How the curve bends in the highlights.	ハイライト側でのカーブの曲がり方。	하이라이트에서 커브가 휘는 방식.	曲线在高光处的弯曲方式。
+How many F-stops above the middle grey the shoulder spans.	ショルダーが中間グレーより何段分上まで及ぶか。	숄더가 중간 회색보다 몇 스톱 위까지 걸치는지.	肩部在中灰以上跨越的光圈级数。
+How much overshoot the shoulder adds.	ショルダーが加えるオーバーシュートの量。	숄더가 더하는 오버슈트의 양.	肩部增加的过冲量。
+Graphics' extra colour pass after the tonemapping, as it ran in HDR and LDR when switched on.	トーンマッピング後の Graphics の追加カラーパス。オンにすると HDR・LDR の両方で動作します。	톤 매핑 후 Graphics의 추가 컬러 패스. 켜면 HDR과 LDR 모두에서 동작합니다.	Graphics 在色调映射之后的额外调色通道，开启后在 HDR 和 LDR 下都会运行。
+Blends one of the game's LUTs into the distance.	ゲームの LUT の 1 つを遠景にブレンドします。	게임의 LUT 중 하나를 원경에 블렌드합니다.	将游戏的某个 LUT 混合到远景中。
+The game's LUT for the background.	背景用のゲームの LUT。	배경용 게임 LUT.	用于背景的游戏 LUT。
+Where the background LUT starts, in metres.	背景 LUT が始まる位置 (メートル)。	배경 LUT가 시작되는 지점 (미터).	背景 LUT 开始生效的距离 (米)。
+Over how many metres it takes over.	完全に切り替わるまでの距離 (メートル)。	완전히 넘어가기까지의 거리 (미터).	完全过渡所需的距离 (米)。
+The AgX looks could not be loaded from the plugin.	AgX のルックをプラグインから読み込めませんでした。	플러그인에서 AgX 룩을 불러오지 못했습니다.	无法从插件加载 AgX 风格。
+The light whose contact shadows are drawn. None uses the sun, or the first directional light.	コンタクトシャドウを描くライト。None は太陽、または最初のディレクショナルライトを使います。	컨택트 섀도를 그릴 라이트. None은 태양 또는 첫 번째 디렉셔널 라이트를 사용합니다.	绘制接触阴影的灯光。None 使用太阳，或第一盏平行光。
+How thick objects are assumed to be.	オブジェクトの想定される厚み。	오브젝트의 가정 두께.	假定的物体厚度。
+Blends with past frames to hide noise.	ノイズを隠すため過去のフレームとブレンドします。	노이즈를 숨기기 위해 이전 프레임과 블렌드합니다.	与过去的帧混合以掩盖噪点。
+Fades decals out with distance.	距離に応じてデカールをフェードアウトします。	거리에 따라 데칼을 페이드 아웃합니다.	让贴花随距离淡出。
+Where decals begin to fade, in metres.	デカールがフェードし始める位置 (メートル)。	데칼이 페이드하기 시작하는 지점 (미터).	贴花开始淡出的距离 (米)。
+Skips decals out of view.	視界外のデカールを処理しません。	시야 밖 데칼을 건너뜁니다.	跳过视野外的贴花。
+Keeps decals off the layers below.	下のレイヤーにデカールを付けません。	아래 레이어에는 데칼이 붙지 않게 합니다.	不让贴花出现在下面的图层上。
+Stops rebuilding the decal list each frame.	デカールリストを毎フレーム再構築するのを止めます。	매 프레임 데칼 목록을 재구성하지 않습니다.	停止每帧重建贴花列表。
+Standard is PPv2's depth of field, sized the same at any resolution.\nAdvanced adds bokeh boost, a stability filter and screen-point autofocus.	Standard は PPv2 の被写界深度で、どの解像度でも同じ大きさになります。\nAdvanced はボケブースト、安定化フィルター、画面上の点へのオートフォーカスが加わります。	Standard는 PPv2의 피사계 심도로, 어떤 해상도에서도 같은 크기입니다.\nAdvanced는 보케 부스트, 안정화 필터, 화면 지점 자동 초점이 추가됩니다.	Standard 是 PPv2 的景深，在任何分辨率下大小一致。\nAdvanced 增加了散景增强、稳定滤波和屏幕点自动对焦。
+Manual: a fixed distance. Target: keeps the "DOF Target" object in focus as it or the camera moves.\nAuto: focuses on whatever is under a point of the screen (Advanced engine).	Manual: 固定距離。Target: 「DOF Target」オブジェクトやカメラが動いてもピントを保ちます。\nAuto: 画面上の点の下にあるものにピントを合わせます (Advanced エンジン)。	Manual: 고정 거리. Target: "DOF Target" 오브젝트나 카메라가 움직여도 초점을 유지합니다.\nAuto: 화면의 한 지점 아래에 있는 대상에 초점을 맞춥니다 (Advanced 엔진).	Manual: 固定距离。Target: 无论“DOF Target”对象或相机如何移动都保持其对焦。\nAuto: 对焦到屏幕某点下方的物体 (Advanced 引擎)。
+Distance from the camera that is in focus.	ピントが合うカメラからの距離。	초점이 맞는 카메라로부터의 거리.	合焦处距相机的距离。
+How quickly the focus catches up with the target.	フォーカスがターゲットに追いつく速さ。	초점이 타깃을 따라잡는 속도.	对焦跟上目标的速度。
+Where on the screen to focus, 0 to 1 from the bottom left.	画面上でピントを合わせる位置。左下から 0〜1。	화면에서 초점을 맞출 위치. 왼쪽 아래부터 0~1.	屏幕上的对焦位置，从左下角起 0 到 1。
+Moves the focus over time instead of jumping.	フォーカスを瞬時に切り替えず、時間をかけて動かします。	초점을 즉시 바꾸지 않고 시간을 두고 이동합니다.	让对焦随时间移动，而不是瞬间跳变。
+f-stop. Lower is a shallower depth of field.	F 値。低いほど被写界深度が浅くなります。	조리개 값. 낮을수록 피사계 심도가 얕아집니다.	光圈值。越低景深越浅。
+In mm. Longer is a shallower depth of field.	mm 単位。長いほど被写界深度が浅くなります。	mm 단위. 길수록 피사계 심도가 얕아집니다.	单位为毫米。越长景深越浅。
+The largest blur radius.	最大のブラー半径。	최대 블러 반경.	最大模糊半径。
+Bokeh taps per pixel. More removes the dotted look of a large blur, at a GPU cost. Advanced stops at 512.	ピクセルあたりのボケのタップ数。多いほど大きなブラーの点々が消えますが GPU 負荷が増えます。Advanced は 512 まで。	픽셀당 보케 탭 수. 많을수록 큰 블러의 점박이가 사라지지만 GPU 부하가 커집니다. Advanced는 512까지.	每像素的散景采样数。越多越能消除大模糊的点状感，但更耗显卡。Advanced 上限为 512。
+Brightens highlights in the blur so they become discs.	ブラー内のハイライトを明るくして円盤状にします。	블러 속 하이라이트를 밝게 해 원반 모양으로 만듭니다.	提亮模糊中的高光，使其变成光斑。
+Blurs the background more than the foreground.	前景より背景を強くぼかします。	전경보다 배경을 더 많이 흐리게 합니다.	背景模糊强于前景。
+A median filter first, so fine bright detail does not sparkle in the blur.	先にメディアンフィルターをかけ、細かい明るいディテールがブラー内でちらつかないようにします。	먼저 미디언 필터를 적용해, 작고 밝은 디테일이 블러 속에서 반짝이지 않게 합니다.	先做中值滤波，使细小的亮部细节不在模糊中闪烁。
+Blurs at half resolution: faster, softer.	半分の解像度でぼかします。速く、柔らかくなります。	절반 해상도로 블러합니다. 더 빠르고 부드럽습니다.	以半分辨率模糊: 更快，更柔。
+Shows the circle of confusion: white is fully blurred, black is sharp.	錯乱円を表示します。白は完全にぼけ、黒はシャープです。	착란원을 표시합니다. 흰색은 완전히 흐림, 검정은 선명함입니다.	显示弥散圆: 白色为完全模糊，黑色为清晰。
+Makes the object selected in the Workspace the focus target.	ワークスペースで選択中のオブジェクトをフォーカスターゲットにします。	워크스페이스에서 선택한 오브젝트를 초점 타깃으로 만듭니다.	将工作区中选中的对象设为对焦目标。
+Auto focus needs the Advanced engine; Standard keeps the distance below.	Auto フォーカスには Advanced エンジンが必要です。Standard は下の距離を使います。	Auto 초점에는 Advanced 엔진이 필요합니다. Standard는 아래 거리를 유지합니다.	Auto 对焦需要 Advanced 引擎；Standard 使用下方的距离。
+Target focus needs Studio; the main game uses Manual.	Target フォーカスには Studio が必要です。本編では Manual を使います。	Target 초점에는 Studio가 필요합니다. 본편에서는 Manual을 사용합니다.	Target 对焦需要 Studio；游戏本体使用 Manual。
+No focus target yet. Select an object in the Workspace and press the button below.	フォーカスターゲットがまだありません。ワークスペースでオブジェクトを選び、下のボタンを押してください。	아직 초점 타깃이 없습니다. 워크스페이스에서 오브젝트를 선택하고 아래 버튼을 누르세요.	还没有对焦目标。请在工作区选择一个对象，然后按下方按钮。
+Threshold sharpens only edges above a contrast. Unsharp and Strong are plain kernels of two strengths.	Threshold は一定のコントラストを超えるエッジだけをシャープにします。Unsharp と Strong は強さの違う単純なカーネルです。	Threshold는 일정 대비를 넘는 가장자리만 선명하게 합니다. Unsharp와 Strong은 강도가 다른 단순 커널입니다.	Threshold 只锐化对比度高于阈值的边缘。Unsharp 和 Strong 是两种强度的普通卷积核。
+Above 0 bulges like a wide lens, below 0 pinches.	0 より上で広角レンズのように膨らみ、0 未満でつまんだようになります。	0 초과면 광각 렌즈처럼 볼록해지고, 0 미만이면 오목해집니다.	大于 0 时像广角镜头一样外凸，小于 0 时内缩。
+Splits the colours towards the edges.	端に向かって色を分離します。	가장자리로 갈수록 색을 분리합니다.	越靠近边缘颜色分离越明显。
+Zooms in so the warped edges stay off screen.	歪んだ端が画面外に収まるようにズームします。	뒤틀린 가장자리가 화면 밖에 머물도록 확대합니다.	放大画面，使扭曲的边缘留在屏幕之外。
+Sun Light follows the scene's sun. Position is a point in the world.	Sun Light はシーンの太陽に追従します。Position はワールド上の点です。	Sun Light는 씬의 태양을 따라갑니다. Position은 월드상의 한 점입니다.	Sun Light 跟随场景的太阳。Position 是世界中的一个点。
+The world point the shafts come from.	シャフトが出るワールド上の点。	샤프트가 나오는 월드상의 점.	光束发出的世界坐标点。
+Only sky brighter than this casts shafts.	これより明るい空だけがシャフトを出します。	이보다 밝은 하늘만 샤프트를 만듭니다.	只有亮度高于此值的天空才会产生光束。
+Finds the sky from depth. Off compares the picture with the skybox instead, for scenes whose sky writes depth.	深度から空を判定します。オフでは代わりに絵とスカイボックスを比較します (空が深度を書くシーン向け)。	깊이로 하늘을 찾습니다. 끄면 대신 화면과 스카이박스를 비교합니다 (하늘이 깊이를 기록하는 씬용).	通过深度判断天空。关闭则改为把画面与天空盒比较，适用于天空会写入深度的场景。
+The scene has no sun light; set one in Lights, or use Position.	シーンに太陽光源がありません。ライトで設定するか、Position を使ってください。	씬에 태양 광원이 없습니다. 라이트에서 설정하거나 Position을 사용하세요.	场景中没有太阳光源；请在灯光中设置，或使用 Position。
+Where the light that fills shadows comes from.	シャドウを埋める光の出どころ。	그림자를 채우는 빛의 출처.	填充阴影的光线来源。
+How strongly the ambient lights. The map sets this too, and sets it differently on a reload, so the look carries its own.	アンビエントが照らす強さ。マップもこれを設定し、再読み込み時には違う値にするため、ルック自身が値を持ちます。	앰비언트가 비추는 세기. 맵도 이 값을 설정하며 다시 불러올 때 다르게 설정하므로, 룩이 자체 값을 가집니다.	环境光的照明强度。地图也会设置它，而且重新加载时设置得不同，所以画面风格自带该值。
+Sky reflects the skybox. Map Cubemap keeps the map's own reflection cubemap.	Sky はスカイボックスを反射します。Map Cubemap はマップ自身の反射キューブマップを使います。	Sky는 스카이박스를 반사합니다. Map Cubemap은 맵 자체의 반사 큐브맵을 유지합니다.	Sky 反射天空盒。Map Cubemap 保留地图自带的反射立方体贴图。
+How strongly the default reflection shows on surfaces with no reflection probe.	リフレクションプローブのない面にデフォルトの反射がどれだけ強く出るか。	반사 프로브가 없는 표면에 기본 반사가 얼마나 강하게 나타나는지.	默认反射在没有反射探针的表面上的显示强度。
+How many times reflections reflect each other.	反射同士が互いに反射する回数。	반사가 서로를 반사하는 횟수.	反射相互反射的次数。
+The size of the sky's reflection cubemap.	空の反射キューブマップのサイズ。	하늘 반사 큐브맵의 크기.	天空反射立方体贴图的尺寸。
+How far from the camera shadows are drawn. Shorter is sharper.	カメラからシャドウを描く距離。短いほどシャープになります。	카메라로부터 그림자를 그리는 거리. 짧을수록 선명합니다.	阴影绘制的最远距离。越短越清晰。
+More cascades keep near shadows sharp over a long distance.	カスケードが多いほど、長い距離でも近くのシャドウがシャープに保たれます。	캐스케이드가 많을수록 먼 거리에서도 가까운 그림자가 선명하게 유지됩니다.	级联越多，在长距离下近处阴影越清晰。
+Stable Fit stops shadow edges crawling when the camera moves.	Stable Fit はカメラが動いたときシャドウの縁がちらつくのを防ぎます。	Stable Fit은 카메라가 움직일 때 그림자 가장자리가 꿈틀거리는 것을 막습니다.	Stable Fit 可防止相机移动时阴影边缘爬动。
+How baked shadows of mixed lights are used: Distance Shadowmask draws real-time shadows up to the shadow distance.	ミックスライトのベイク済みシャドウの使い方: Distance Shadowmask はシャドウ距離までリアルタイムシャドウを描きます。	믹스드 라이트의 베이크된 그림자 사용 방식: Distance Shadowmask는 그림자 거리까지 실시간 그림자를 그립니다.	混合灯光烘焙阴影的使用方式: Distance Shadowmask 在阴影距离内绘制实时阴影。
+How far the frost reaches in from the edges.	霜が端からどこまで入り込むか。	서리가 가장자리에서 얼마나 안쪽까지 들어오는지.	霜从边缘向内延伸的程度。
+How much the frost bends what is seen through it.	霜越しに見えるものがどれだけ歪むか。	서리를 통해 보이는 것이 얼마나 휘는지.	透过霜看到的画面被扭曲的程度。
+Pictures in the frost folder (Settings > Folders); None is the shader's own.	霜フォルダー内の画像 (設定 > フォルダー)。None はシェーダー自身のものです。	서리 폴더의 이미지 (설정 > 폴더). None은 셰이더 자체의 것입니다.	霜文件夹中的图片 (设置 > 文件夹)；None 使用着色器自带的。
+The five RGB split shaders of X-PostProcessing.	X-PostProcessing の 5 種類の RGB スプリットシェーダー。	X-PostProcessing의 RGB 분리 셰이더 다섯 가지.	X-PostProcessing 的五种 RGB 分离着色器。
+1 and 2 are a grid of blocks; 3 and 4 layer two grids with colour splitting.	1 と 2 はブロックのグリッド。3 と 4 は 2 つのグリッドを色分離付きで重ねます。	1과 2는 블록 그리드입니다. 3과 4는 두 그리드를 색 분리와 함께 겹칩니다.	1 和 2 是一层块网格；3 和 4 叠加两层网格并带颜色分离。
+Layer 1 Str.	レイヤー 1 の強さ	레이어 1 강도	层 1 强度
+Layer 2 Str.	レイヤー 2 の強さ	레이어 2 강도	层 2 强度
+Above this brightness, pixels jitter as well.	この明るさを超えるピクセルもジッターします。	이 밝기를 넘는 픽셀도 지터가 걸립니다.	亮度高于此值的像素也会抖动。
+Flickers with FSR3: the upscaler treats the noise as detail to reconstruct.	FSR3 ではちらつきます。アップスケーラーがノイズを再構成すべきディテールとして扱うためです。	FSR3에서는 깜빡입니다. 업스케일러가 노이즈를 재구성할 디테일로 취급하기 때문입니다.	与 FSR3 一起使用会闪烁: 放大器会把噪点当作需要重建的细节。
+The fog's colour (RenderSettings, so the map's own fog takes it too).	フォグの色 (RenderSettings のため、マップ自身のフォグにも適用されます)。	안개 색상 (RenderSettings이므로 맵 자체의 안개에도 적용됩니다).	雾的颜色 (属于 RenderSettings，因此地图自带的雾也会使用)。
+How the fog thickens with distance.	距離に応じたフォグの濃くなり方。	거리에 따라 안개가 짙어지는 방식.	雾随距离变浓的方式。
+The height the fog reaches up to.	フォグが届く高さ。	안개가 닿는 높이.	雾到达的高度。
+How quickly the fog thins out above the ground.	地面より上でフォグが薄くなる速さ。	지면 위에서 안개가 옅어지는 속도.	雾在地面以上变薄的快慢。
+Also fogs by distance from the camera.	カメラからの距離でもフォグをかけます。	카메라로부터의 거리로도 안개를 적용합니다.	同时按距相机的距离起雾。
+Where the distance fog begins.	距離フォグが始まる位置。	거리 안개가 시작되는 지점.	距离雾开始的位置。
+Measures distance from the camera rather than from its plane, so the edges of the frame are not fogged less.	カメラの平面ではなくカメラ自体からの距離を測るので、画面端でフォグが薄くなりません。	카메라 평면이 아닌 카메라 자체로부터 거리를 재므로 화면 가장자리의 안개가 옅어지지 않습니다.	按距相机本身而非相机平面的距离计算，使画面边缘的雾不会更淡。
+Leaves the sky (the far plane) unfogged.	空 (ファー面) にはフォグをかけません。	하늘(원평면)에는 안개를 적용하지 않습니다.	不对天空 (远平面) 起雾。
+The game's fog shader (Hidden/GlobalFog) was not found.	ゲームのフォグシェーダー (Hidden/GlobalFog) が見つかりません。	게임의 안개 셰이더(Hidden/GlobalFog)를 찾지 못했습니다.	未找到游戏的雾着色器 (Hidden/GlobalFog)。
+The brightness the eye adapts to. 1 is middle grey.	目が順応する明るさ。1 は中間グレーです。	눈이 적응하는 밝기. 1은 중간 회색입니다.	眼睛适应到的亮度。1 为中灰。
+Exposure never goes below this.	露出はこれより下がりません。	노출이 이보다 낮아지지 않습니다.	曝光不会低于此值。
+Exposure never goes above this.	露出はこれより上がりません。	노출이 이보다 높아지지 않습니다.	曝光不会高于此值。
+Progressive adapts over time; Instant jumps at once.	Progressive は時間をかけて順応し、Instant は即座に切り替わります。	Progressive는 시간을 두고 적응하고, Instant는 즉시 바뀝니다.	Progressive 随时间逐渐适应；Instant 立即切换。
+The darkest share of the picture left out of the average.	平均から除外する、絵の最も暗い部分の割合。	평균에서 제외할 화면의 가장 어두운 부분 비율.	计算平均值时排除的画面最暗部分的比例。
+The brightest share above this percentile left out of the average.	平均から除外する、このパーセンタイルより明るい部分。	평균에서 제외할, 이 백분위보다 밝은 부분.	计算平均值时排除的高于此百分位的最亮部分。
+Colour fringes towards the edges, like a cheap lens.	安いレンズのように、端に向かって色のフリンジが出ます。	값싼 렌즈처럼 가장자리로 갈수록 색 번짐이 생깁니다.	越靠近边缘色边越明显，就像廉价镜头。
+The colours the fringes split into: Default is the rainbow; Graphics' spectral LUTs give other pairs.	フリンジが分かれる色: Default は虹色。Graphics のスペクトル LUT は別の組み合わせになります。	프린지가 갈라지는 색: Default는 무지개색이며, Graphics의 스펙트럼 LUT은 다른 조합을 냅니다.	色边分离出的颜色: Default 为彩虹色；Graphics 的光谱 LUT 提供其他配色。
+Zooms in to hide the edges the distortion pulls in.	歪みで引き込まれた端を隠すようにズームします。	왜곡으로 끌려 들어온 가장자리를 가리도록 확대합니다.	放大画面以隐藏被畸变拉进来的边缘。
+Less grain in bright areas, like film.	フィルムのように、明るい部分のグレインを減らします。	필름처럼 밝은 부분의 그레인을 줄입니다.	亮部颗粒更少，类似胶片。
+180 is a film camera. Higher smears more.	180 がフィルムカメラ相当。高いほどブレが大きくなります。	180이 필름 카메라에 해당합니다. 높을수록 더 많이 번집니다.	180 相当于胶片摄影机。越高拖影越重。
+The light's name in Studio's workspace.	Studio のワークスペースでのライト名。	Studio 워크스페이스에서의 라이트 이름.	灯光在 Studio 工作区中的名称。
+How much this light bounces in global illumination.	このライトがグローバルイルミネーションでどれだけバウンスするか。	이 라이트가 글로벌 일루미네이션에서 얼마나 반사되는지.	此灯光在全局光照中的反弹强度。
+The sun of procedural and AIO skies, of sun shafts and of fog.	プロシージャルスカイ・AIO スカイ、サンシャフト、フォグが使う太陽。	프로시저럴 및 AIO 하늘, 선 샤프트, 안개가 쓰는 태양.	程序化天空、AIO 天空、太阳光束和雾所使用的太阳。
+Turns with the camera, keeping its angle to it (Graphics' additional camera light).	カメラと一緒に回り、カメラに対する角度を保ちます (Graphics の追加カメラライト)。	카메라와 함께 돌면서 카메라에 대한 각도를 유지합니다 (Graphics의 추가 카메라 라이트).	随相机转动并保持与相机的夹角 (Graphics 的附加相机灯)。
+How dark the shadows are.	シャドウの暗さ。	그림자의 어두운 정도.	阴影的深浅。
+The shadow map's size; Default follows Shadow Quality.	シャドウマップのサイズ。Default は「シャドウ品質」に従います。	섀도 맵 크기. Default는 '그림자 품질'을 따릅니다.	阴影贴图的尺寸；Default 跟随“阴影质量”。
+A pattern the light projects all around: a picture, or a strip of six cube faces.	ライトが全方向に投影するパターン: 画像、または 6 面キューブのストリップ。	라이트가 사방으로 투영하는 패턴: 이미지 또는 큐브 6면 스트립.	灯光向四周投射的图案: 一张图片，或六个立方体面的长条图。
+A pattern the light projects, like a gobo: brightness (or transparency) is how much light passes.	ライトが投影するパターン (ゴボのように)。明るさ (または透明度) が通す光の量になります。	라이트가 투영하는 패턴 (고보처럼). 밝기(또는 투명도)가 통과하는 빛의 양입니다.	灯光投射的图案，类似遮光片: 亮度 (或透明度) 决定透过多少光。
+Scatters this light in the air. Needs Volumetric Lights on.	このライトを空気中で散乱させます。「ボリュメトリックライト」をオンにする必要があります。	이 라이트를 공기 중에 산란시킵니다. '볼류메트릭 라이트'가 켜져 있어야 합니다.	让此灯光在空气中散射。需要开启“体积光”。
+Ray marching steps; more is smoother and slower.	レイマーチングのステップ数。多いほど滑らかで重くなります。	레이 마칭 스텝 수. 많을수록 부드럽고 느립니다.	光线步进的步数；越多越平滑，也越慢。
+How much light the air scatters towards the camera.	空気がカメラ方向に散乱させる光の量。	공기가 카메라 쪽으로 산란시키는 빛의 양.	空气向相机方向散射的光量。
+How much the air absorbs over distance.	距離に応じて空気が吸収する量。	거리에 따라 공기가 흡수하는 양.	空气随距离吸收的光量。
+Mie G: how strongly the light scatters forward, towards the camera when you look into it.	Mie G: 光が前方へ散乱する強さ。光源の方を見たときカメラ側に強く出ます。	Mie G: 빛이 앞쪽으로 산란되는 세기. 광원을 바라볼 때 카메라 쪽으로 강하게 나타납니다.	Mie G: 光向前散射的强度，即朝光源看时射向相机的程度。
+Thins the scattering out with height.	高さに応じて散乱を薄くします。	높이에 따라 산란을 옅게 합니다.	让散射随高度变薄。
+Breaks the scattering up with drifting noise.	漂うノイズで散乱にむらを付けます。	떠다니는 노이즈로 산란에 얼룩을 만듭니다.	用飘动的噪点打散散射。
+How much the sky behind is dimmed.	背後の空がどれだけ暗くなるか。	뒤쪽 하늘이 얼마나 어두워지는지.	后方天空被压暗的程度。
+Important lights are always per pixel, in forward rendering.	Important のライトは Forward レンダリングで常にピクセル単位になります。	Important 라이트는 Forward 렌더링에서 항상 픽셀 단위입니다.	Important 灯光在前向渲染中始终为逐像素。
+The layers this light lights.	このライトが照らすレイヤー。	이 라이트가 비추는 레이어.	此灯光照亮的图层。
+Switches every light in the list on.	リスト内のすべてのライトをオンにします。	목록의 모든 라이트를 켭니다.	打开列表中的所有灯光。
+Switches every light in the list off.	リスト内のすべてのライトをオフにします。	목록의 모든 라이트를 끕니다.	关闭列表中的所有灯光。
+Blocker search samples. Too low gives noise.	遮蔽物探索のサンプル数。少なすぎるとノイズが出ます。	차폐물 탐색 샘플 수. 너무 낮으면 노이즈가 생깁니다.	遮挡物搜索的采样数。过低会产生噪点。
+Samples per pixel for the soft shadow filter.	ソフトシャドウフィルターのピクセルあたりサンプル数。	소프트 섀도 필터의 픽셀당 샘플 수.	软阴影滤波的每像素采样数。
+Sampling is reduced towards this distance, to save time far away.	この距離に向かってサンプル数を減らし、遠くでの負荷を抑えます。	이 거리로 갈수록 샘플링을 줄여 먼 곳의 부하를 아낍니다.	朝此距离逐渐减少采样，以节省远处的开销。
+How soft directional light shadows are.	ディレクショナルライトのシャドウの柔らかさ。	디렉셔널 라이트 그림자의 부드러움.	平行光阴影的柔和程度。
+How dark point and spot light shadows are.	ポイントライトとスポットライトのシャドウの暗さ。	포인트 및 스폿 라이트 그림자의 어두운 정도.	点光和聚光灯阴影的深浅。
+PCSS: shadows sharp near the caster and softer away from it, as from an area light.	PCSS: エリアライトのように、落とす物の近くではシャープに、離れるほど柔らかくなるシャドウ。	PCSS: 영역 라이트처럼, 드리우는 물체 가까이는 선명하고 멀어질수록 부드러워지는 그림자.	PCSS: 阴影在投影物附近清晰、远离后变柔，类似面光源。
+Smooths noise in directional light shadows. Needs cascaded shadows.	ディレクショナルライトのシャドウのノイズを滑らかにします。カスケードシャドウが必要です。	디렉셔널 라이트 그림자의 노이즈를 부드럽게 합니다. 캐스케이드 그림자가 필요합니다.	平滑平行光阴影中的噪点。需要级联阴影。
+Blends shadow cascades where they meet.	シャドウカスケードの境目をブレンドします。	그림자 캐스케이드가 만나는 곳을 블렌드합니다.	在阴影级联的交界处混合。
+Keeps shadows equally soft across cascades.	カスケード間でシャドウの柔らかさを揃えます。	캐스케이드 간 그림자의 부드러움을 동일하게 유지합니다.	让各级联的阴影保持同样柔和。
+0 is noise, 1 is dithering; dithering can help with banding.	0 はノイズ、1 はディザリング。ディザリングはバンディングに効くことがあります。	0은 노이즈, 1은 디더링입니다. 디더링은 밴딩에 도움이 될 수 있습니다.	0 为噪点，1 为抖动；抖动有助于减轻色带。
+Tilts the filter along the receiving surface. Can help on slopes, and can cost acne.	フィルターを受け側の面に沿って傾けます。斜面で有効な場合がありますが、アクネが出ることもあります。	필터를 받는 표면을 따라 기울입니다. 경사면에서 도움이 될 수 있지만 아크네가 생길 수 있습니다.	让滤波沿接收表面倾斜。对斜面可能有帮助，但可能产生阴影痤疮。
+Point and spot lights cast hard shadows.	ポイントライトとスポットライトはハードシャドウを落とします。	포인트 및 스폿 라이트가 하드 섀도를 드리웁니다.	点光和聚光灯投射硬阴影。
+NGSS' shaders could not be loaded.	NGSS のシェーダーを読み込めませんでした。	NGSS 셰이더를 불러오지 못했습니다.	无法加载 NGSS 的着色器。
+Point and spot light shadows are only softened in deferred rendering.	ポイントライトとスポットライトのシャドウは Deferred レンダリングでのみ柔らかくなります。	포인트 및 스폿 라이트 그림자는 Deferred 렌더링에서만 부드러워집니다.	点光和聚光灯阴影只在延迟渲染下才会被柔化。
+Before Lighting darkens only ambient light and reflections (Deferred only); After Lighting lays the occlusion over the picture.	Before Lighting はアンビエント光と反射だけを暗くします (Deferred のみ)。After Lighting は絵の上にオクルージョンを重ねます。	Before Lighting은 앰비언트 광과 반사만 어둡게 합니다 (Deferred 전용). After Lighting은 화면 위에 오클루전을 덮습니다.	Before Lighting 只压暗环境光和反射 (仅 Deferred)；After Lighting 把遮蔽叠加在画面上。
+Where per-pixel normals come from: G-Buffer needs Deferred.	ピクセル単位の法線の取得元: G-Buffer は Deferred が必要です。	픽셀 단위 노멀의 출처: G-Buffer는 Deferred가 필요합니다.	逐像素法线的来源: G-Buffer 需要 Deferred。
+Computes at half resolution.	半分の解像度で計算します。	절반 해상도로 계산합니다.	以半分辨率计算。
+Lightens occlusion on bright surfaces, as light bounces between them.	明るい面では、面同士で光がバウンスする分だけオクルージョンを明るくします。	밝은 표면에서는 표면 사이에서 빛이 반사되는 만큼 오클루전을 밝게 합니다.	在亮表面上减轻遮蔽，模拟光在它们之间反弹。
+Changes the occlusion with distance.	距離に応じてオクルージョンを変化させます。	거리에 따라 오클루전을 변화시킵니다.	让遮蔽随距离变化。
+Smooths the occlusion over frames. Off while the anti-aliasing is temporal, which does the same.	フレームをまたいでオクルージョンを滑らかにします。アンチエイリアスがテンポラルの場合は同じ働きをするためオフになります。	프레임에 걸쳐 오클루전을 부드럽게 합니다. 안티앨리어싱이 템포럴이면 같은 역할을 하므로 꺼집니다.	跨帧平滑遮蔽。抗锯齿为时域类型时会关闭，因为它起同样的作用。
+Directions sampled around each pixel.	各ピクセルの周囲でサンプルする方向数。	각 픽셀 주변에서 샘플링하는 방향 수.	每个像素周围采样的方向数。
+Steps along each direction.	各方向に沿ったステップ数。	각 방향을 따라가는 스텝 수.	沿每个方向的步数。
+Shows the occlusion, the reflection occlusion or the bent normals.	オクルージョン、リフレクションオクルージョン、またはベント法線を表示します。	오클루전, 반사 오클루전 또는 벤트 노멀을 표시합니다.	显示遮蔽、反射遮蔽或弯曲法线。
+GTAO needs the Deferred rendering path (Settings tab).	GTAO には Deferred レンダリングパスが必要です (設定タブ)。	GTAO에는 Deferred 렌더링 경로가 필요합니다 (설정 탭).	GTAO 需要 Deferred 渲染路径 (设置标签页)。
+The item that reflects, by its place in the scene. Select it in Studio's workspace and press Use Selected.	反射するアイテム (シーン内の場所で指定)。Studio のワークスペースで選択し、「選択中を使用」を押してください。	반사하는 아이템 (씬 내 위치로 지정). Studio 워크스페이스에서 선택하고 '선택 항목 사용'을 누르세요.	产生反射的物品，按其在场景中的位置记录。在 Studio 工作区中选中它，然后按“使用所选”。
+A second item that reflects: a second full render of the scene.	反射する 2 つ目のアイテム: シーン全体をもう 1 回描画します。	반사하는 두 번째 아이템: 씬 전체를 한 번 더 렌더링합니다.	第二个产生反射的物品: 需要再完整渲染一次场景。
+The second item that reflects.	反射する 2 つ目のアイテム。	반사하는 두 번째 아이템.	第二个产生反射的物品。
+Renders the second reflection at a fraction of the screen's size.	2 つ目の反射を画面サイズの何分の 1 かで描画します。	두 번째 반사를 화면 크기의 일부 비율로 렌더링합니다.	以屏幕尺寸的若干分之一渲染第二个反射。
+Renders the second reflection above the screen's size.	2 つ目の反射を画面サイズより大きく描画します。	두 번째 반사를 화면 크기보다 크게 렌더링합니다.	以高于屏幕尺寸的分辨率渲染第二个反射。
+How often the reflection is rendered.	反射を描画する頻度。	반사를 렌더링하는 빈도.	反射的渲染频率。
+Deferred shades skin in the reflection as in the picture; Forward is cheaper and allows MSAA, but skin looks flat.	Deferred は反射の中の肌も絵と同じように描きます。Forward は軽く MSAA も使えますが、肌が平坦に見えます。	Deferred는 반사 속 피부도 화면과 같게 셰이딩합니다. Forward는 더 가볍고 MSAA를 쓸 수 있지만 피부가 밋밋해 보입니다.	Deferred 让反射中的皮肤与画面中一样着色；Forward 更省并支持 MSAA，但皮肤显得平。
+Renders the reflection at a fraction of the screen's size.	反射を画面サイズの何分の 1 かで描画します。	반사를 화면 크기의 일부 비율로 렌더링합니다.	以屏幕尺寸的若干分之一渲染反射。
+Renders the reflection above the screen's size. Expensive.	反射を画面サイズより大きく描画します。重いです。	반사를 화면 크기보다 크게 렌더링합니다. 무겁습니다.	以高于屏幕尺寸的分辨率渲染反射。开销大。
+Clips the reflection exactly at the plane. Renders the reflection forward, so skin in it looks paler.	反射を平面ぴったりでクリップします。反射は Forward で描画されるため、中の肌は薄く見えます。	반사를 평면에서 정확히 클립합니다. 반사를 Forward로 렌더링하므로 그 안의 피부가 더 창백해 보입니다.	在平面处精确裁剪反射。反射改用 Forward 渲染，因此其中的皮肤会显得偏淡。
+How far in front of the plane the exact clip sits: more keeps the plane's own surface out, less keeps things touching it.	正確なクリップを平面のどれだけ手前に置くか: 大きいほど平面自身の面が入りにくく、小さいほど接しているものが残ります。	정확한 클립이 평면 앞 얼마나 떨어져 있는지: 클수록 평면 자체의 표면이 제외되고, 작을수록 맞닿은 것이 유지됩니다.	精确裁剪面位于平面前方多远: 越大越能排除平面自身表面，越小越能保留贴着它的物体。
+Moves where the reflection is cut, in metres: less keeps more of it, more cuts away the wall behind the plane.	反射を切る位置を動かします (メートル): 小さいほど多く残り、大きいほど平面の後ろの壁が切り取られます。	반사가 잘리는 위치를 옮깁니다 (미터): 작을수록 더 많이 남고, 클수록 평면 뒤의 벽이 잘려 나갑니다.	移动反射被裁剪的位置 (米): 越小保留越多，越大则切掉平面后面的墙。
+Blurs the reflection by how far the reflected things are, with the picture's depth of field.	絵の被写界深度を使い、反射されたものの距離に応じて反射をぼかします。	화면의 피사계 심도를 사용해, 반사된 대상의 거리에 따라 반사를 흐리게 합니다.	按被反射物体的距离、使用画面的景深来模糊反射。
+What the reflection shows where there is nothing, when the camera clears to a colour.	カメラが単色でクリアするとき、反射の何もない部分に表示されるもの。	카메라가 단색으로 지울 때, 반사의 빈 곳에 보이는 것.	相机以纯色清屏时，反射中空白处显示的内容。
+0 is a mirror: the reflection replaces the surface. 1 lights the surface with it, as its material would.	0 は鏡: 反射が表面を置き換えます。1 はマテリアルと同じように、反射で表面を照らします。	0은 거울: 반사가 표면을 대체합니다. 1은 머티리얼처럼 반사로 표면을 비춥니다.	0 为镜面: 反射取代表面。1 则像材质那样用反射照亮表面。
+How strongly bumps in the surface bend the reflection.	表面の凹凸が反射を歪める強さ。	표면의 요철이 반사를 휘게 하는 세기.	表面凹凸扭曲反射的强度。
+Spreads the reflection past the plane's edges, so a blurred reflection does not darken there.	反射を平面の縁の外まで広げ、ぼかした反射が縁で暗くならないようにします。	반사를 평면 가장자리 밖으로 넓혀, 흐린 반사가 그곳에서 어두워지지 않게 합니다.	把反射扩展到平面边缘之外，使模糊后的反射不会在边缘变暗。
+How blurred even the smoothest surface reflects.	最も滑らかな表面でも反射がどれだけぼけるか。	가장 매끄러운 표면에서도 반사가 얼마나 흐려지는지.	即使最光滑的表面，反射的模糊程度。
+How quickly roughness blurs the reflection.	粗さが反射をぼかす速さ。	거칠기가 반사를 흐리게 하는 속도.	粗糙度使反射变模糊的快慢。
+Antialiases a forward reflection.	Forward の反射にアンチエイリアスをかけます。	Forward 반사에 안티앨리어싱을 적용합니다.	对前向渲染的反射做抗锯齿。
+Switches off the picked item's own mirror script, so only this reflection shows on it.	選んだアイテム自身の鏡スクリプトをオフにし、この反射だけが表示されるようにします。	선택한 아이템 자체의 거울 스크립트를 꺼서 이 반사만 보이게 합니다.	关闭所选物品自带的镜子脚本，使其只显示这个反射。
+Shows what the reflection is made of.	反射を構成する要素を表示します。	반사를 구성하는 요소를 표시합니다.	显示反射的各组成部分。
+0 off; 1 world position, 2 reflection UV, 3 raw reflection, 4 mask, 5 hit validity, 6 depth.	0 オフ、1 ワールド位置、2 反射 UV、3 生の反射、4 マスク、5 ヒットの有効性、6 深度。	0 끔, 1 월드 위치, 2 반사 UV, 3 원본 반사, 4 마스크, 5 히트 유효성, 6 깊이.	0 关闭；1 世界位置，2 反射 UV，3 原始反射，4 遮罩，5 命中有效性，6 深度。
+Makes the item selected in Studio's workspace the reflecting plane.	Studio のワークスペースで選択中のアイテムを反射平面にします。	Studio 워크스페이스에서 선택한 아이템을 반사 평면으로 만듭니다.	将 Studio 工作区中选中的物品设为反射平面。
+Makes the item selected in Studio's workspace the second plane.	Studio のワークスペースで選択中のアイテムを 2 つ目の平面にします。	Studio 워크스페이스에서 선택한 아이템을 두 번째 평면으로 만듭니다.	将 Studio 工作区中选中的物品设为第二平面。
+Forgets the planes.	平面の指定を解除します。	평면 지정을 해제합니다.	清除已指定的平面。
+Select the item that reflects in Studio's workspace, then press Use Selected.	Studio のワークスペースで反射するアイテムを選び、「選択中を使用」を押してください。	Studio 워크스페이스에서 반사할 아이템을 선택한 뒤 '선택 항목 사용'을 누르세요.	在 Studio 工作区中选择产生反射的物品，然后按“使用所选”。
+Traces at a fraction of the screen's size.	画面サイズの何分の 1 かでトレースします。	화면 크기의 일부 비율로 트레이싱합니다.	以屏幕尺寸的若干分之一进行追踪。
+Light bounces more than once, built up over frames.	光が複数回バウンスします。フレームをまたいで蓄積されます。	빛이 여러 번 반사됩니다. 프레임에 걸쳐 누적됩니다.	光线多次反弹，跨帧逐步累积。
+Smooths the noise over frames.	フレームをまたいでノイズを滑らかにします。	프레임에 걸쳐 노이즈를 부드럽게 합니다.	跨帧平滑噪点。
+Darkens creases close to what occludes them.	遮蔽物に近い溝を暗くします。	차폐물에 가까운 틈을 어둡게 합니다.	压暗靠近遮挡物的缝隙。
+Adds soft, drifting light variation.	柔らかく漂う光の変化を加えます。	부드럽게 떠다니는 빛의 변화를 더합니다.	添加柔和飘动的光照变化。
+Uses the reflection probes' light where rays leave the screen.	レイが画面外に出た部分ではリフレクションプローブの光を使います。	레이가 화면을 벗어나는 곳에서는 반사 프로브의 빛을 사용합니다.	光线离开屏幕的地方使用反射探针的光。
+Bounces the sun's light from its shadow map.	太陽の光をシャドウマップからバウンスさせます。	태양빛을 섀도 맵에서 반사시킵니다.	根据阴影贴图反弹太阳光。
+Applies GI only inside the effect's volume.	エフェクトのボリューム内にのみ GI を適用します。	이펙트 볼륨 안에서만 GI를 적용합니다.	只在效果的体积范围内应用 GI。
+Keeps GI off objects whose stencil matches, for shaders that write one.	ステンシルが一致するオブジェクトには GI をかけません (ステンシルを書くシェーダー向け)。	스텐실이 일치하는 오브젝트에는 GI를 적용하지 않습니다 (스텐실을 기록하는 셰이더용).	不对模板值匹配的物体应用 GI，用于会写入模板的着色器。
+Radiant GI needs the Deferred rendering path (Settings tab).	Radiant GI には Deferred レンダリングパスが必要です (設定タブ)。	Radiant GI에는 Deferred 렌더링 경로가 필요합니다 (설정 탭).	Radiant GI 需要 Deferred 渲染路径 (设置标签页)。
+How much of the map is checked for cover and wetted, in metres.	雨よけの判定と濡れの対象になるマップの範囲 (メートル)。	가림 판정과 젖음이 적용되는 맵의 범위 (미터).	检测遮蔽并变湿的地图范围 (米)。
+Where the drops fall, around the camera.	カメラの周囲で雨粒が降る範囲。	카메라 주변에서 빗방울이 떨어지는 범위.	相机周围雨滴落下的范围。
+Everything at once: rain, splashes and wetness.	すべてをまとめて調整: 雨、しぶき、濡れ。	전부 한꺼번에: 비, 물 튀김, 젖음.	一次调节全部: 雨、水花和湿润。
+0 lets the prefab decide.	0 ならプレハブに任せます。	0이면 프리팹이 결정합니다.	0 表示由预制体决定。
+Wind and fall speed.	風と落下の速度。	바람과 낙하 속도.	风速与下落速度。
+Rain lit by the scene's lights.	シーンのライトで照らされる雨。	씬의 라이트로 비춰지는 비.	被场景灯光照亮的雨。
+How far above the cover map a surface still counts as sheltered.	カバーマップよりどれだけ上の面までを雨よけ内とみなすか。	커버 맵보다 얼마나 위의 표면까지 가려진 것으로 볼지.	高出遮蔽图多少的表面仍算作被遮蔽。
+Wets everything opaque the rain reaches.	雨が届く不透明なものをすべて濡らします。	비가 닿는 불투명한 것을 모두 적십니다.	打湿雨能淋到的所有不透明物体。
+Wets transparent surfaces too.	透明な面も濡らします。	투명한 표면도 적십니다.	透明表面也会被打湿。
+0 wets every surface equally, walls included; higher keeps water to flat ground.	0 は壁を含むすべての面を同じように濡らします。高いほど水は平らな地面だけに残ります。	0은 벽을 포함한 모든 표면을 똑같이 적십니다. 높을수록 물이 평평한 지면에만 남습니다.	0 表示所有表面同样湿润，包括墙面；越高则水只留在平坦地面上。
+Layers kept dry.	乾いたままにするレイヤー。	마른 상태로 유지할 레이어.	保持干燥的图层。
+Flip until a dry patch lands under what shelters it.	乾いた部分が雨よけの下に来るまで反転してください。	마른 부분이 가림막 아래에 오도록 반전하세요.	翻转到干燥区域正好落在遮蔽物下方为止。
+Of the top-down map that decides what is sheltered.	何が雨よけになるかを決める、上から見たマップの解像度。	무엇이 가려지는지 결정하는 위에서 본 맵의 해상도.	决定哪些地方被遮蔽的俯视图的分辨率。
+Wets the item selected in Studio's workspace directly (for what the screen-space pass cannot reach).	Studio のワークスペースで選択中のアイテムを直接濡らします (スクリーンスペースのパスが届かないもの向け)。	Studio 워크스페이스에서 선택한 아이템을 직접 적십니다 (스크린 스페이스 패스가 닿지 못하는 대상용).	直接打湿 Studio 工作区中选中的物品 (用于屏幕空间通道无法覆盖的物体)。
+Runs raindrops down the item selected in Studio's workspace, as on a window.	Studio のワークスペースで選択中のアイテムに、窓のように雨滴を流します。	Studio 워크스페이스에서 선택한 아이템에 창문처럼 빗방울이 흘러내리게 합니다.	让雨滴像在窗户上一样沿 Studio 工作区中选中的物品流下。
+Forgets the picked wet surfaces and glass.	選んだ濡れ面とガラスの指定を解除します。	선택한 젖은 표면과 유리 지정을 해제합니다.	清除已选的湿润表面和玻璃。
+When the probe captures the scene again: once when it starts, every frame, or only when something here changes.	プローブがシーンを再キャプチャするタイミング: 開始時に 1 度、毎フレーム、またはここで何かが変わったときだけ。	프로브가 씬을 다시 캡처하는 시점: 시작할 때 한 번, 매 프레임, 또는 여기서 무언가 바뀔 때만.	探针何时重新捕获场景: 启动时一次、每帧，或仅在此处有改动时。
+Where probes overlap, the more important one wins.	プローブが重なる場所では、重要度の高い方が優先されます。	프로브가 겹치는 곳에서는 중요도가 높은 쪽이 우선합니다.	探针重叠处，重要性更高的优先。
+Reflects as if the scene were the probe's box, so reflections in a room line up with its walls.	シーンをプローブのボックスとみなして反射するので、室内の反射が壁と合います。	씬을 프로브의 박스로 간주해 반사하므로 실내 반사가 벽과 맞아떨어집니다.	把场景当作探针的盒体来反射，使室内反射与墙面对齐。
+How far outside its box the probe fades into its neighbours.	ボックスの外側でプローブが隣のプローブへフェードする距離。	박스 바깥에서 프로브가 이웃 프로브로 페이드되는 거리.	探针在盒体之外向相邻探针过渡的距离。
+The box's centre, from the probe.	プローブから見たボックスの中心。	프로브 기준 박스의 중심.	盒体相对探针的中心。
+The size of each face of the captured cubemap.	キャプチャするキューブマップの各面のサイズ。	캡처되는 큐브맵 각 면의 크기.	所捕获立方体贴图每个面的尺寸。
+Keeps lights brighter than white bright in reflections.	白より明るいライトを反射の中でも明るいまま保ちます。	흰색보다 밝은 라이트를 반사에서도 밝게 유지합니다.	让比白色更亮的灯光在反射中保持明亮。
+What the probe sees where there is nothing.	何もない部分でプローブが見るもの。	아무것도 없는 곳에서 프로브가 보는 것.	探针在空白处看到的内容。
+How far shadows are drawn into the capture.	キャプチャにシャドウを描く距離。	캡처에 그림자를 그리는 거리.	捕获时绘制阴影的距离。
+The layers the probe captures.	プローブがキャプチャするレイヤー。	프로브가 캡처하는 레이어.	探针捕获的图层。
+Spreads a capture over several frames: all faces at once and then their blur, one face a frame, or everything in one frame.	キャプチャを複数フレームに分散します: 全面同時のあとブラー、1 フレームに 1 面、またはすべてを 1 フレームで。	캡처를 여러 프레임에 나눕니다: 모든 면을 한 번에 한 뒤 블러, 프레임당 한 면, 또는 전부 한 프레임에.	把一次捕获分摊到多帧: 先一次捕获所有面再做模糊、每帧一个面，或全部在一帧内完成。
+A realtime probe at the centre of the scene that reflects the sky. Auto adds it when the map has no baked probe of its own.	シーン中心に置かれ、空を反射するリアルタイムプローブ。Auto はマップにベイク済みプローブがないときに追加します。	씬 중앙에서 하늘을 반사하는 실시간 프로브. Auto는 맵에 베이크된 프로브가 없을 때 추가합니다.	位于场景中心、反射天空的实时探针。Auto 在地图没有自带烘焙探针时添加它。
+Lets realtime probes capture the scene. Off, they keep what they have.	リアルタイムプローブがシーンをキャプチャできるようにします。オフでは今あるものを保ちます。	실시간 프로브가 씬을 캡처하도록 합니다. 끄면 현재 가진 것을 유지합니다.	允许实时探针捕获场景。关闭时它们保留现有内容。
+Lets realtime probes capture only every few seconds, for probes that refresh every frame.	リアルタイムプローブのキャプチャを数秒おきに限定します。毎フレーム更新するプローブ向け。	실시간 프로브가 몇 초마다만 캡처하게 합니다. 매 프레임 갱신하는 프로브용.	让实时探针每隔几秒才捕获一次，用于每帧刷新的探针。
+Outlines the selected probe's box in the scene.	選択中のプローブのボックスをシーン内に輪郭表示します。	선택한 프로브의 박스를 씬에 윤곽으로 표시합니다.	在场景中描出所选探针的盒体轮廓。
+Switches every probe in the list on.	リスト内のすべてのプローブをオンにします。	목록의 모든 프로브를 켭니다.	打开列表中的所有探针。
+Switches every probe in the list off.	リスト内のすべてのプローブをオフにします。	목록의 모든 프로브를 끕니다.	关闭列表中的所有探针。
+Captures every realtime probe again, now.	すべてのリアルタイムプローブを今すぐ再キャプチャします。	모든 실시간 프로브를 지금 다시 캡처합니다.	立即重新捕获所有实时探针。
+No reflection probes in the scene.	シーンにリフレクションプローブがありません。	씬에 반사 프로브가 없습니다.	场景中没有反射探针。
+Raining spawns drops; Stopped lets the drops on screen run off; Cleared wipes them.	「降雨中」は雨滴を生成、「停止」は画面上の雨滴が流れ落ちるに任せ、「クリア済み」は拭き取ります。	'비 내림'은 물방울을 생성하고, '멈춤'은 화면의 물방울이 흘러내리게 두며, '지워짐'은 닦아 냅니다.	“下雨中”会生成雨滴；“已停”让屏幕上的雨滴流走；“已清除”则擦掉它们。
+Seconds between drops, at least and at most.	雨滴の間隔 (秒)。最小と最大。	물방울 사이의 간격 (초). 최소와 최대.	雨滴之间的间隔秒数，最小值和最大值。
+Which way the drops run, in degrees.	雨滴が流れる方向 (度)。	물방울이 흐르는 방향 (도).	雨滴流动的方向，单位为度。
+Small droplets spawned per second.	1 秒あたりに生成される小さな水滴。	초당 생성되는 작은 물방울.	每秒生成的小水滴数。
+Blurs what is seen behind the glass.	ガラス越しに見えるものをぼかします。	유리 뒤로 보이는 것을 흐리게 합니다.	模糊玻璃后面的画面。
+Mist builds up on the glass between the drops.	雨滴の間のガラスに曇りが広がります。	물방울 사이의 유리에 김이 서립니다.	雨滴之间的玻璃上逐渐起雾。
+Frames rendered before the shot when the anti-aliasing builds the picture over frames (TAA, FSR3, CTAA).	アンチエイリアスが複数フレームで絵を作る場合 (TAA、FSR3、CTAA) に、撮影前に描画するフレーム数。	안티앨리어싱이 여러 프레임에 걸쳐 화면을 만드는 경우(TAA, FSR3, CTAA) 촬영 전에 렌더링하는 프레임 수.	当抗锯齿需要多帧累积画面时 (TAA、FSR3、CTAA)，截图前预先渲染的帧数。
+Screencap's window, where the size, supersampling and alpha are set.	Screencap のウィンドウ。サイズ、スーパーサンプリング、アルファを設定します。	Screencap의 창. 크기, 슈퍼샘플링, 알파를 설정합니다.	Screencap 的窗口，在其中设置尺寸、超采样和 Alpha。
+Shadow cascades while capturing.	キャプチャ中のシャドウカスケード数。	캡처 중의 그림자 캐스케이드.	截图时使用的阴影级联数。
+Every light's shadow map size while capturing. Above 4096 it can be slow, or crash, with many shadowed lights.	キャプチャ中の各ライトのシャドウマップサイズ。4096 を超えると、シャドウ付きライトが多い場合に遅くなったりクラッシュすることがあります。	캡처 중 모든 라이트의 섀도 맵 크기. 4096을 넘으면 그림자 라이트가 많을 때 느려지거나 충돌할 수 있습니다.	截图时每盏灯的阴影贴图尺寸。超过 4096 时，若带阴影的灯光很多，可能变慢甚至崩溃。
+SEGI at full resolution; Radiant GI at full size with more rays.	SEGI をフル解像度で、Radiant GI をフルサイズかつレイ数を増やして描画します。	SEGI는 전체 해상도로, Radiant GI는 전체 크기에 더 많은 레이로 렌더링합니다.	SEGI 使用全分辨率；Radiant GI 使用全尺寸并增加光线数。
+Screen-space skin scattering blurred at full size.	スクリーンスペースの肌の散乱をフルサイズでぼかします。	스크린 스페이스 피부 산란을 전체 크기로 블러합니다.	屏幕空间皮肤散射以全尺寸模糊。
+The most NGSS shadow samples.	NGSS のシャドウサンプル数を最大にします。	NGSS 그림자 샘플 수를 최대로 합니다.	使用最多的 NGSS 阴影采样数。
+Realtime reflection probes re-rendered at 2048.	リアルタイムリフレクションプローブを 2048 で再描画します。	실시간 반사 프로브를 2048로 다시 렌더링합니다.	以 2048 重新渲染实时反射探针。
+Screen-space reflections at full resolution.	スクリーンスペースリフレクションをフル解像度で描画します。	스크린 스페이스 반사를 전체 해상도로 렌더링합니다.	屏幕空间反射使用全分辨率。
+Volumetric lights at full resolution, 32 samples each.	ボリュメトリックライトをフル解像度、各 32 サンプルで描画します。	볼류메트릭 라이트를 전체 해상도, 각 32샘플로 렌더링합니다.	体积光使用全分辨率，每盏 32 次采样。
+The planar reflection scaled up to the capture's size.	平面リフレクションをキャプチャのサイズに合わせて拡大します。	평면 반사를 캡처 크기에 맞게 키웁니다.	把平面反射放大到截图尺寸。
+Render the capture at twice the size and let CTAA resolve there, as Graphics' switch did (its CINA modes).\nNothing in the stack can change the camera's size, so this asks the screenshot engine for it - and the look's own Supersampling mode asks for the same thing, which is why this is 2x and not the 4x Screencap's Downscaling Rate reaches.	キャプチャを 2 倍のサイズで描画し、そこで CTAA を解決します (Graphics のスイッチと同じ、CINA モード)。\nスタック内からはカメラのサイズを変えられないため、スクリーンショットエンジンに依頼します。ルック側の「スーパーサンプリングモード」も同じことを依頼するので、ここは 2 倍であり、Screencap の Downscaling Rate が届く 4 倍ではありません。	캡처를 두 배 크기로 렌더링하고 그 크기에서 CTAA를 리졸브합니다 (Graphics의 스위치와 동일, CINA 모드).\n스택 안에서는 카메라 크기를 바꿀 수 없으므로 스크린샷 엔진에 요청합니다. 룩의 '슈퍼샘플링 모드'도 같은 것을 요청하므로, 이것은 2배이며 Screencap의 Downscaling Rate가 도달하는 4배가 아닙니다.	以两倍尺寸渲染截图并让 CTAA 在该尺寸下解析，与 Graphics 的开关 (其 CINA 模式) 相同。\n后期栈内部无法改变相机尺寸，因此由截图引擎来完成；画面风格自身的“超采样模式”请求的也是同一件事，所以这里是 2 倍，而不是 Screencap 的 Downscaling Rate 能达到的 4 倍。
+Renders each VideoExport frame this many times at the same pose, so CTAA smooths it without ghosting from the frame before.	VideoExport の各フレームを同じポーズでこの回数描画し、前のフレームのゴーストなしで CTAA が滑らかにします。	VideoExport의 각 프레임을 같은 포즈로 이 횟수만큼 렌더링해, 이전 프레임의 고스팅 없이 CTAA가 부드럽게 만듭니다.	把 VideoExport 的每一帧在同一姿态下渲染这么多次，使 CTAA 在不带上一帧拖影的情况下将其抹平。
+Smoother edges in the alpha of transparent screenshots.	透過スクリーンショットのアルファの縁を滑らかにします。	투명 스크린샷의 알파 가장자리를 더 부드럽게 합니다.	让透明截图的 Alpha 边缘更平滑。
+Screencap (BepisPlugins' Screenshot Manager) is not installed: captures are not taken over.	Screencap (BepisPlugins の Screenshot Manager) がインストールされていないため、キャプチャは引き継がれません。	Screencap (BepisPlugins의 Screenshot Manager)이 설치되어 있지 않아 캡처를 넘겨받지 않습니다.	未安装 Screencap (BepisPlugins 的 Screenshot Manager): 不会接管截图。
+Transparent shots: the mask comes right with Hanmen / NEXT-GEN body, face, hair and clothing shaders.	透過ショット: Hanmen / NEXT-GEN の体・顔・髪・服のシェーダーならマスクが正しく出ます。	투명 촬영: Hanmen / NEXT-GEN의 몸, 얼굴, 머리카락, 옷 셰이더에서 마스크가 올바르게 나옵니다.	透明截图: 使用 Hanmen / NEXT-GEN 的身体、脸部、头发和服装着色器时遮罩才正确。
+Standard is PPv2's. Stochastic follows each surface's roughness, sharp on polished surfaces and blurred on rough ones.	Standard は PPv2 のもの。Stochastic は各表面の粗さに従い、磨かれた面ではシャープに、粗い面ではぼけます。	Standard는 PPv2의 것입니다. Stochastic은 각 표면의 거칠기를 따라, 매끈한 표면은 선명하고 거친 표면은 흐립니다.	Standard 是 PPv2 自带的。Stochastic 按每个表面的粗糙度处理，光滑表面清晰，粗糙表面模糊。
+How far reflections are traced, in metres.	反射をトレースする距離 (メートル)。	반사를 트레이싱하는 거리 (미터).	反射追踪的距离 (米)。
+Fades reflections near the screen's edges, where they run out of picture.	絵が足りなくなる画面端付近で反射をフェードします。	화면이 모자라는 가장자리 근처에서 반사를 페이드합니다.	在屏幕边缘附近淡出反射，因为那里画面信息不足。
+How far each ray marches, in steps.	各レイが進む距離 (ステップ数)。	각 레이가 나아가는 거리 (스텝 수).	每条光线步进的步数。
+How thick surfaces are taken to be, so rays behind them do not hit.	表面の想定される厚み。背後のレイが当たらないようにします。	표면의 가정 두께. 뒤쪽의 레이가 맞지 않게 합니다.	假定的表面厚度，使其后方的光线不会命中。
+Narrows the spread of rays a rough surface sends: less noise, less blur.	粗い表面が飛ばすレイの広がりを狭めます。ノイズもブラーも減ります。	거친 표면이 보내는 레이의 퍼짐을 좁힙니다. 노이즈와 블러가 모두 줄어듭니다.	收窄粗糙表面发出光线的散布: 噪点更少，模糊也更少。
+Blurs reflections on rough surfaces with smaller copies of the picture.	絵の縮小コピーを使って、粗い表面の反射をぼかします。	화면의 축소본으로 거친 표면의 반사를 흐리게 합니다.	用画面的缩小副本模糊粗糙表面上的反射。
+A median blur over the result.	結果にメディアンブラーをかけます。	결과에 미디언 블러를 적용합니다.	对结果做中值模糊。
+Reflections show other reflections, built up over frames.	反射が他の反射も映します。フレームをまたいで蓄積されます。	반사가 다른 반사도 비춥니다. 프레임에 걸쳐 누적됩니다.	反射中也显示其他反射，跨帧逐步累积。
+How much of the previous frames is kept: more is smoother, and smears more in motion.	前のフレームをどれだけ残すか: 多いほど滑らかですが、動きでにじみます。	이전 프레임을 얼마나 유지할지: 많을수록 부드럽지만 움직일 때 더 번집니다.	保留多少先前帧: 越多越平滑，运动时拖影也越重。
+Stronger reflections at grazing angles.	浅い角度で反射を強くします。	비스듬한 각도에서 반사를 강하게 합니다.	掠射角度下反射更强。
+Fades reflections near the screen's edges.	画面端付近で反射をフェードします。	화면 가장자리 근처에서 반사를 페이드합니다.	在屏幕边缘附近淡出反射。
+How rough a surface may be and still reflect.	反射する表面の粗さの上限。	반사가 가능한 표면 거칠기의 한계.	表面仍能产生反射的最大粗糙度。
+Shows one stage of the reflection.	反射の 1 段階を表示します。	반사의 한 단계를 표시합니다.	显示反射的某一阶段。
+Screen space reflections need the Deferred rendering path (Settings tab).	スクリーンスペースリフレクションには Deferred レンダリングパスが必要です (設定タブ)。	스크린 스페이스 반사에는 Deferred 렌더링 경로가 필요합니다 (설정 탭).	屏幕空间反射需要 Deferred 渲染路径 (设置标签页)。
+How bright the bounced light is.	バウンスした光の明るさ。	반사된 빛의 밝기.	反弹光的亮度。
+Sky light from all around, not just from above.	上からだけでなく全方向からの空の光。	위에서뿐 아니라 사방에서 오는 하늘빛.	来自四面八方而不只是上方的天空光。
+How far around the camera is voxelised, in metres.	カメラの周囲をボクセル化する範囲 (メートル)。	카메라 주변을 복셀화하는 범위 (미터).	相机周围体素化的范围 (米)。
+What is voxelised.	ボクセル化する対象。	복셀화되는 대상.	被体素化的对象。
+Voxelises the scene again as it changes.	シーンが変わるたびに再びボクセル化します。	씬이 바뀔 때마다 다시 복셀화합니다.	场景变化时重新体素化。
+Cones traced per pixel.	ピクセルあたりにトレースするコーン数。	픽셀당 트레이싱하는 콘 수.	每像素追踪的锥体数。
+Traced reflections, added in the deferred reflections pass.	トレースした反射。Deferred のリフレクションパスで加算されます。	트레이싱된 반사. 디퍼드 반사 패스에서 더해집니다.	追踪得到的反射，在延迟反射通道中叠加。
+SEGI needs the Deferred rendering path (Settings tab).	SEGI には Deferred レンダリングパスが必要です (設定タブ)。	SEGI에는 Deferred 렌더링 경로가 필요합니다 (설정 탭).	SEGI 需要 Deferred 渲染路径 (设置标签页)。
+How smooth a surface must be to reflect.	反射するために必要な表面の滑らかさ。	반사하려면 필요한 표면의 매끄러움.	表面产生反射所需的光滑度。
+Weakens reflections seen head-on.	正面から見た反射を弱めます。	정면에서 본 반사를 약하게 합니다.	减弱正面观看时的反射。
+Fades reflections with the distance to what they show.	映っているものまでの距離に応じて反射をフェードします。	비치는 대상까지의 거리에 따라 반사를 페이드합니다.	按与被反射物体的距离淡出反射。
+Steps along each ray.	各レイに沿ったステップ数。	각 레이를 따라가는 스텝 수.	沿每条光线的步数。
+How far reflections reach, in metres.	反射が届く距離 (メートル)。	반사가 닿는 거리 (미터).	反射所能到达的距离 (米)。
+Steps that sharpen where a ray hits.	レイが当たる位置を精密にするステップ数。	레이가 맞는 위치를 더 정밀하게 하는 스텝 수.	用于精修光线命中位置的步数。
+How thick surfaces are taken to be.	表面の想定される厚み。	표면의 가정 두께.	假定的表面厚度。
+Measures how thick things really are from their back faces: an extra render.	裏面から実際の厚みを測ります。描画が 1 回増えます。	뒷면에서 실제 두께를 측정합니다. 렌더링이 한 번 더 듭니다.	通过背面测量物体的真实厚度: 需要额外渲染一次。
+Breaks up banding along the rays.	レイに沿ったバンディングを崩します。	레이를 따라 생기는 밴딩을 흩뜨립니다.	打散沿光线方向的色带。
+Smooths flicker over frames.	フレームをまたいでちらつきを滑らかにします。	프레임에 걸쳐 깜빡임을 부드럽게 합니다.	跨帧平滑闪烁。
+How quickly the history is replaced.	履歴が置き換わる速さ。	히스토리가 교체되는 속도.	历史被替换的快慢。
+How much rays spread with distance.	距離に応じてレイがどれだけ広がるか。	거리에 따라 레이가 얼마나 퍼지는지.	光线随距离散开的程度。
+Sharpens reflections close to what casts them.	映し出す物の近くで反射をシャープにします。	비추는 물체 가까이에서 반사를 선명하게 합니다.	在靠近投射物的地方让反射更清晰。
+Softens reflections of very bright highlights.	非常に明るいハイライトの反射を和らげます。	매우 밝은 하이라이트의 반사를 부드럽게 합니다.	柔化极亮高光的反射。
+The picture, only the reflections, or half and half.	絵、反射のみ、または半々。	화면, 반사만, 또는 반반.	完整画面、仅反射，或各占一半。
+8-bit reflection buffers: faster, with banding.	8 ビットの反射バッファ: 速いですが、バンディングが出ます。	8비트 반사 버퍼: 더 빠르지만 밴딩이 생깁니다.	8 位反射缓冲: 更快，但有色带。
+Clears invalid pixels some shaders leave, which would spread as black squares.	一部のシェーダーが残す無効なピクセルを消します。放置すると黒い四角として広がります。	일부 셰이더가 남기는 유효하지 않은 픽셀을 지웁니다. 그대로 두면 검은 사각형으로 퍼집니다.	清除某些着色器留下的无效像素，否则它们会扩散成黑色方块。
+Keeps reflections off objects whose stencil matches.	ステンシルが一致するオブジェクトには反射をかけません。	스텐실이 일치하는 오브젝트에는 반사를 적용하지 않습니다.	不对模板值匹配的物体应用反射。
+Shiny SSRR needs the Deferred rendering path (Settings tab).	Shiny SSRR には Deferred レンダリングパスが必要です (設定タブ)。	Shiny SSRR에는 Deferred 렌더링 경로가 필요합니다 (설정 탭).	Shiny SSRR 需要 Deferred 渲染路径 (设置标签页)。
+HSSSS lights skin in its own deferred pass, with translucency. Screen Space renders the skin's lighting again and blurs it.	HSSSS は独自の Deferred パスで肌を照らし、透過も行います。Screen Space は肌のライティングをもう一度描画してぼかします。	HSSSS는 자체 디퍼드 패스에서 투과와 함께 피부를 비춥니다. Screen Space는 피부 라이팅을 다시 렌더링해 블러합니다.	HSSSS 在自己的延迟通道中为皮肤打光并带透射。Screen Space 则重新渲染皮肤光照再做模糊。
+Blurs the skin's diffuse light across the screen.	肌の拡散光を画面上でぼかします。	피부의 디퓨즈 광을 화면에서 블러합니다.	在屏幕空间中模糊皮肤的漫反射光。
+Uses the thickness the skin's textures carry.	肌のテクスチャが持つ厚みを使います。	피부 텍스처에 담긴 두께를 사용합니다.	使用皮肤纹理中自带的厚度。
+How strongly red, green and blue are absorbed through thin skin.	薄い肌を通るとき赤・緑・青がどれだけ吸収されるか。	얇은 피부를 통과할 때 빨강, 초록, 파랑이 얼마나 흡수되는지.	红、绿、蓝光穿过薄皮肤时被吸收的强度。
+The pre-integrated skin lookup: NVIDIA FaceWorks' diffuse, or diffuse and shadow.	事前積分された肌のルックアップ: NVIDIA FaceWorks のディフューズ、またはディフューズとシャドウ。	사전 적분된 피부 룩업: NVIDIA FaceWorks의 디퓨즈, 또는 디퓨즈와 섀도.	预积分皮肤查找表: NVIDIA FaceWorks 的漫反射，或漫反射加阴影。
+Colour bleeding into occlusion.	オクルージョンへの色のにじみ。	오클루전으로 번지는 색.	渗入遮蔽区域的颜色。
+Each object's own scattering colour, from its material.	各オブジェクト固有の散乱色 (マテリアルから)。	각 오브젝트 고유의 산란 색상 (머티리얼에서).	每个物体自己的散射颜色，取自其材质。
+What the scattering is rendered for.	散乱を描画する対象。	산란을 렌더링할 대상.	为哪些对象渲染散射。
+HSSSS needs the Deferred rendering path (Settings tab).	HSSSS には Deferred レンダリングパスが必要です (設定タブ)。	HSSSS에는 Deferred 렌더링 경로가 필요합니다 (설정 탭).	HSSSS 需要 Deferred 渲染路径 (设置标签页)。
+A sky from the cubemaps folder; None keeps the map's own.	キューブマップフォルダーの空。None はマップ自身のものを使います。	큐브맵 폴더의 하늘. None은 맵 자체의 것을 유지합니다.	立方体贴图文件夹中的天空；None 保留地图自带的。
+How bright the sky is, and the light it gives.	空の明るさと、空が与える光。	하늘의 밝기와 하늘이 주는 빛.	天空的亮度及其提供的光照。
+Turns the sky around the vertical axis.	空を垂直軸まわりに回します。	하늘을 수직축을 중심으로 돌립니다.	绕垂直轴旋转天空。
+Multiplies the sky; mid grey leaves it as it is.	空に掛け合わせます。中間グレーなら変化しません。	하늘에 곱합니다. 중간 회색이면 그대로입니다.	与天空相乘；中灰表示不改变。
+Projects the lower half of the sky onto a floor around the scene.	空の下半分をシーン周囲の床に投影します。	하늘의 아래쪽 절반을 씬 주변의 바닥에 투영합니다.	把天空的下半部分投影到场景周围的地面上。
+Moves the sharp band up or down.	シャープな帯を上下に動かします。	선명한 띠를 위아래로 옮깁니다.	上下移动清晰带。
+How quickly the blur grows away from the band.	帯から離れるにつれてブラーが強くなる速さ。	띠에서 멀어질수록 블러가 커지는 속도.	离开清晰带后模糊增强的快慢。
+Paints the sharp band, to place it.	配置しやすいよう、シャープな帯を塗って表示します。	배치하기 쉽게 선명한 띠를 칠해서 보여 줍니다.	给清晰带上色，便于摆放。
+Bends the image towards the edges, like a lens.	レンズのように、端に向かって画像を曲げます。	렌즈처럼 가장자리로 갈수록 이미지를 휘게 합니다.	像镜头一样让图像向边缘弯曲。
+Between the LEDs.	LED の間の色。	LED 사이의 색.	LED 之间的颜色。
+Pixels follow the screen's shape so they stay square.	ピクセルが画面の形に従い、正方形を保ちます。	픽셀이 화면 비율을 따라 정사각형을 유지합니다.	像素随屏幕比例变化以保持方形。
+Edges glow in the image's own colours.	エッジが画像自身の色で光ります。	가장자리가 이미지 자체의 색으로 빛납니다.	边缘以图像自身的颜色发光。
+How much the background colour covers the image. 0 keeps the image under the edges.	背景色が画像を覆う度合い。0 ではエッジの下に画像が残ります。	배경색이 이미지를 덮는 정도. 0이면 가장자리 아래에 이미지가 남습니다.	背景色覆盖图像的程度。0 时边缘下方保留原图。
+Before grading lets bloom and the grading colour the characters.	グレーディングの前にすると、ブルームとグレーディングが文字に色を付けます。	그레이딩 전으로 하면 블룸과 그레이딩이 문자에 색을 입힙니다.	放在调色之前时，泛光和调色会为字符着色。
+Blends like light (screen) rather than adding.	加算ではなく、光のように (スクリーン) ブレンドします。	더하기가 아니라 빛처럼 (스크린) 블렌드합니다.	像光一样 (滤色) 混合，而不是相加。
+Darkens light with depth below the surface.	水面下の深さに応じて光を暗くします。	수면 아래 깊이에 따라 빛을 어둡게 합니다.	光随水面以下的深度变暗。
+Blurs the picture while the camera is under water.	カメラが水中にある間、絵をぼかします。	카메라가 물속에 있는 동안 화면을 흐리게 합니다.	相机在水下时模糊画面。
+Lets LuxWater's water volumes tell when the camera goes under.	カメラが水中に入ったことを LuxWater の水ボリュームが検知できるようにします。	카메라가 물속으로 들어갔는지 LuxWater의 물 볼륨이 알 수 있게 합니다.	让 LuxWater 的水体积能判断相机何时进入水下。
+Lights the water with the scene's sun light (the Sun Source of the lights).	シーンの太陽光 (ライトの「太陽光源」) で水を照らします。	씬의 태양광(라이트의 '태양 광원')으로 물을 비춥니다.	用场景的太阳光 (灯光中的“太阳光源”) 照亮水体。
+A circle whatever the screen shape.	画面の形に関係なく円形にします。	화면 비율과 상관없이 원형으로 만듭니다.	无论屏幕比例如何都保持圆形。
+The size the light in the air is rendered at; Half and Quarter are blurred back up.	空気中の光を描画するサイズ。Half と Quarter はぼかして拡大されます。	공기 중의 빛을 렌더링하는 크기. Half와 Quarter는 블러와 함께 다시 키웁니다.	空气中光线的渲染尺寸；Half 和 Quarter 会经模糊后放大。
+Smooths the scattered light without bleeding over edges.	エッジを越えてにじませずに、散乱光を滑らかにします。	가장자리를 넘어 번지지 않게 산란광을 부드럽게 합니다.	平滑散射光且不越过边缘溢出。
+Shows only the scattered light, to tune it.	調整用に散乱光だけを表示します。	조정을 위해 산란광만 표시합니다.	只显示散射光，便于调节。
+No light scatters yet: switch Volumetric on for a light in its list.	まだどのライトも散乱していません。リストでライトの「ボリュメトリック」をオンにしてください。	아직 산란하는 라이트가 없습니다. 목록에서 라이트의 '볼류메트릭'을 켜세요.	还没有灯光产生散射: 请在灯光列表中为某盏灯开启“体积光”。
+Renders the volumes smaller, then scales them up. Faster, softer.	ボリュームを小さく描画してから拡大します。速く、柔らかくなります。	볼륨을 작게 렌더링한 뒤 키웁니다. 더 빠르고 부드럽습니다.	先以较小尺寸渲染体积再放大。更快，更柔。
+Breaks up banding in the volumes.	ボリューム内のバンディングを崩します。	볼륨의 밴딩을 흩뜨립니다.	打散体积中的色带。
+Composes the volumes before transparent objects, so glass and hair draw over them.	透明オブジェクトの前にボリュームを合成し、ガラスや髪がその上に描かれるようにします。	투명 오브젝트보다 먼저 볼륨을 합성해 유리와 머리카락이 그 위에 그려지게 합니다.	在透明物体之前合成体积，使玻璃和头发绘制在其上方。
+Keeps the blur from bleeding over depth edges.	深度のエッジを越えてブラーがにじまないようにします。	블러가 깊이 가장자리를 넘어 번지지 않게 합니다.	防止模糊越过深度边缘溢出。
+Captures every volume's shadow and glass again, after the scene changed.	シーンが変わった後、すべてのボリュームのシャドウとガラスを再キャプチャします。	씬이 바뀐 뒤 모든 볼륨의 그림자와 유리를 다시 캡처합니다.	场景变化后，重新捕获所有体积的阴影和玻璃。
+Registers the objects selected in Studio's workspace as glass that tints the volumes' shadows.	Studio のワークスペースで選択中のオブジェクトを、ボリュームのシャドウに色を付けるガラスとして登録します。	Studio 워크스페이스에서 선택한 오브젝트를 볼륨의 그림자에 색을 입히는 유리로 등록합니다.	把 Studio 工作区中选中的对象登记为玻璃，为体积的阴影着色。
+Registers every transparent object of the scene as glass.	シーン内のすべての透明オブジェクトをガラスとして登録します。	씬의 모든 투명 오브젝트를 유리로 등록합니다.	把场景中所有透明对象登记为玻璃。
+Forgets every glass object.	すべてのガラスの登録を解除します。	모든 유리 등록을 해제합니다.	清除所有已登记的玻璃。
+The volume's reach, when it does not follow the light's range.	ライトの範囲に従わない場合の、ボリュームの届く距離。	라이트의 범위를 따르지 않을 때 볼륨이 닿는 거리.	体积不跟随灯光范围时的延伸距离。
+Sizes the volume here instead of from the light's range.	ライトの範囲からではなく、ここでボリュームのサイズを決めます。	라이트의 범위 대신 여기서 볼륨 크기를 정합니다.	在这里设定体积大小，而不是取自灯光范围。
+The colour of the air the light travels through.	光が通る空気の色。	빛이 지나가는 공기의 색상.	光线穿过的空气的颜色。
+A soft glow around the light source.	光源の周りの柔らかいグロー。	광원 주변의 부드러운 글로우.	光源周围的柔和辉光。
+Breaks the volume up with drifting noise.	漂うノイズでボリュームにむらを付けます。	떠다니는 노이즈로 볼륨에 얼룩을 만듭니다.	用飘动的噪点打散体积。
+Occludes the volume behind objects, from a shadow map of its own.	専用のシャドウマップを使い、オブジェクトの後ろでボリュームを遮ります。	자체 섀도 맵으로 오브젝트 뒤의 볼륨을 가립니다.	用它自己的阴影贴图让物体后方的体积被遮挡。
+Once is fast; Rebake after the scene changes.	「一度だけ」は高速です。シーンが変わったら再ベイクしてください。	'한 번'은 빠릅니다. 씬이 바뀌면 다시 베이크하세요.	“一次”速度快；场景变化后请重新烘焙。
+The layers that cast shadows into the volume.	ボリュームにシャドウを落とすレイヤー。	볼륨에 그림자를 드리우는 레이어.	向体积内投射阴影的图层。
+Glass registered in Volumetric Lights 2 tints the light passing through it.	ボリュメトリックライト 2 に登録したガラスが、通過する光に色を付けます。	볼류메트릭 라이트 2에 등록된 유리가 통과하는 빛에 색을 입힙니다.	在体积光 2 中登记的玻璃会为穿过它的光着色。
+Specks of dust floating in the light.	光の中を漂う塵の粒。	빛 속을 떠다니는 먼지 입자.	在光中漂浮的尘粒。
+Shows the volume even while its light is off.	ライトがオフの間もボリュームを表示します。	라이트가 꺼져 있어도 볼륨을 표시합니다.	灯光关闭时也显示体积。
+Also lights the surfaces inside the volume.	ボリューム内の表面も照らします。	볼륨 안의 표면도 비춥니다.	同时照亮体积内的表面。
+Adds a box of light shafts under the selected light.	選択中のライトの下に、光のシャフトのボックスを追加します。	선택한 라이트 아래에 빛줄기 박스를 추가합니다.	在所选灯光下添加一个光束盒体。
+Captures every volume's shadow again.	すべてのボリュームのシャドウを再キャプチャします。	모든 볼륨의 그림자를 다시 캡처합니다.	重新捕获所有体积的阴影。
+No lights in the scene.	シーンにライトがありません。	씬에 라이트가 없습니다.	场景中没有灯光。
+The window's language. Auto follows the system's; what has no translation yet stays English.	ウィンドウの言語。Auto はシステムの言語に従います。まだ翻訳のないものは英語のままです。	창의 언어. Auto는 시스템 언어를 따릅니다. 아직 번역이 없는 것은 영어로 남습니다.	窗口的语言。Auto 跟随系统语言；尚未翻译的内容保持英文。
+Size of the window. It also grows with the screen above 1080p, so it stays the same share of it.	ウィンドウのサイズ。1080p を超える画面では画面に合わせて大きくなり、占める割合が保たれます。	창의 크기. 1080p를 넘는 화면에서는 함께 커져 화면에서 차지하는 비율이 유지됩니다.	窗口的大小。屏幕高于 1080p 时也会随之放大，占屏比例保持不变。
+The window's width in interface pixels; the page reflows to fill it.	インターフェースピクセル単位のウィンドウ幅。ページはそれに合わせて折り返します。	인터페이스 픽셀 단위의 창 너비. 페이지가 그에 맞게 다시 배치됩니다.	窗口宽度，单位为界面像素；页面会重新排版以填满。
+The window's height in interface pixels; the page scrolls inside it. Drag the window's bottom edge to change it.	インターフェースピクセル単位のウィンドウ高さ。ページはその中でスクロールします。ウィンドウの下端をドラッグして変更できます。	인터페이스 픽셀 단위의 창 높이. 페이지는 그 안에서 스크롤됩니다. 창의 아래쪽 가장자리를 드래그해 바꿀 수 있습니다.	窗口高度，单位为界面像素；页面在其中滚动。拖动窗口下边缘可调整。
+Snaps the window to whole screen pixels: sharpest, but Unity re-lays the whole window whenever any of it changes,\nwhich can cost frames while it is open. Off is a little softer and cheaper.	ウィンドウを画面のピクセルに合わせます。最もシャープですが、どこかが変わるたびに Unity がウィンドウ全体を再レイアウトするため、\n開いている間はフレームが落ちることがあります。オフは少し柔らかく、軽くなります。	창을 화면 픽셀에 정확히 맞춥니다. 가장 선명하지만, 일부가 바뀔 때마다 Unity가 창 전체를 다시 배치하므로\n열려 있는 동안 프레임이 떨어질 수 있습니다. 끄면 조금 부드럽고 가볍습니다.	把窗口对齐到整数屏幕像素: 最清晰，但只要窗口有任何变化 Unity 就会重排整个窗口，\n打开期间可能掉帧。关闭后略柔，开销也更小。
+The window fades in and out, cards open and close, switches slide. Off, everything changes at once.	ウィンドウのフェードイン・アウト、カードの開閉、スイッチのスライド。オフではすべてが即座に切り替わります。	창이 페이드 인/아웃하고, 카드가 열리고 닫히며, 스위치가 미끄러집니다. 끄면 모든 것이 즉시 바뀝니다.	窗口淡入淡出、卡片展开收起、开关滑动。关闭后一切立即切换。
+The sub-tabs beside the window slide under its edge, a third of them left showing; a click brings them out.	ウィンドウ横のサブタブが縁の下に滑り込み、3 分の 1 だけ見えた状態になります。クリックすると出てきます。	창 옆의 하위 탭이 가장자리 아래로 들어가 3분의 1만 보입니다. 클릭하면 나옵니다.	窗口旁的子标签滑入窗口边缘下方，只露出三分之一；点击后弹出。
+Fills the three colours below. Changing one of them by hand makes the theme Custom.	下の 3 色を設定します。手動でどれかを変えるとテーマは Custom になります。	아래 세 가지 색을 채웁니다. 그중 하나를 직접 바꾸면 테마가 Custom이 됩니다.	填充下面三种颜色。手动更改其中之一会使主题变为 Custom。
+Switches, sliders and the selected tab.	スイッチ、スライダー、選択中のタブ。	스위치, 슬라이더, 선택된 탭.	开关、滑块和选中的标签。
+The window's base colour; every panel is derived from it.	ウィンドウの基本色。すべてのパネルはここから派生します。	창의 기본 색상. 모든 패널이 여기서 파생됩니다.	窗口的基础颜色；所有面板都由它衍生。
+Top left corner of the window, in interface pixels from the top left of the screen.	ウィンドウの左上隅。画面左上からのインターフェースピクセル。	창의 왼쪽 위 모서리. 화면 왼쪽 위로부터의 인터페이스 픽셀.	窗口左上角的位置，从屏幕左上角起算的界面像素。
+The sub-tabs added in the window and the cards moved onto them. The window writes this.	ウィンドウで追加したサブタブと、そこに移したカード。ウィンドウが書き込みます。	창에서 추가한 하위 탭과 그곳으로 옮긴 카드. 창이 기록합니다.	在窗口中添加的子标签以及移到其上的卡片。由窗口写入。
+Drag to change the window's height.	ドラッグしてウィンドウの高さを変更します。	드래그해 창의 높이를 바꿉니다.	拖动以调整窗口高度。
+The preset in use. Click to load another.	使用中のプリセット。クリックで別のものを読み込みます。	사용 중인 프리셋. 클릭해 다른 것을 불러옵니다.	当前使用的预设。点击可加载其他预设。
+A sub-tab of your own. Right click to remove it.	自作のサブタブ。右クリックで削除します。	직접 만든 하위 탭. 우클릭으로 제거합니다.	你自己添加的子标签。右键可删除。
+Add a sub-tab of your own.\nCards are moved onto it with a right click on their title.	自作のサブタブを追加します。\nカードのタイトルを右クリックすると、そこへ移動できます。	직접 만든 하위 탭을 추가합니다.\n카드 제목을 우클릭해 그곳으로 옮길 수 있습니다.	添加你自己的子标签。\n右键点击卡片标题即可将其移到该标签。
+The sub-tabs are tucked under the window's edge. Click to keep them out.	サブタブはウィンドウの縁の下に収納されています。クリックすると出したままにします。	하위 탭이 창 가장자리 아래에 들어가 있습니다. 클릭하면 꺼내 둡니다.	子标签已收在窗口边缘下方。点击可保持展开。
+Tuck the sub-tabs under the window's edge; a click on them brings them out.	サブタブをウィンドウの縁の下に収納します。クリックすると出てきます。	하위 탭을 창 가장자리 아래로 넣습니다. 클릭하면 나옵니다.	把子标签收到窗口边缘下方；点击它们即可弹出。
+Shrink the slider's maximum.	スライダーの最大値を縮めます。	슬라이더의 최댓값을 줄입니다.	缩小滑块的最大值。
+Grow the slider's maximum.	スライダーの最大値を広げます。	슬라이더의 최댓값을 늘립니다.	增大滑块的最大值。
+Type two letters or more. Every tab is searched; click a heading to go there.	2 文字以上入力してください。すべてのタブを検索します。見出しをクリックするとそこへ移動します。	두 글자 이상 입력하세요. 모든 탭을 검색합니다. 제목을 클릭하면 그곳으로 이동합니다.	请输入两个或更多字符。会搜索所有标签页；点击标题可跳转。
+Save the current look under this name. An existing preset of that name is replaced.	現在のルックをこの名前で保存します。同名のプリセットは置き換えられます。	현재 룩을 이 이름으로 저장합니다. 같은 이름의 프리셋은 대체됩니다.	以此名称保存当前画面风格。同名的已有预设会被替换。
+None: the built-in values load at startup and for scenes without a look of their own. Tick a preset above to make it the default.	なし: 起動時と、独自のルックを持たないシーンでは組み込みの値が読み込まれます。上のプリセットにチェックを付けるとデフォルトになります。	없음: 시작할 때와 자체 룩이 없는 씬에서는 내장 값이 불러와집니다. 위의 프리셋에 체크하면 기본값이 됩니다.	无: 启动时以及没有自带画面风格的场景会加载内置数值。勾选上方某个预设可将其设为默认。
+Set every value back to the plugin's built-in default.	すべての値をプラグインの組み込みデフォルトに戻します。	모든 값을 플러그인의 내장 기본값으로 되돌립니다.	把所有数值恢复为插件的内置默认值。
+In Studio the look is also saved with the scene, and scenes saved by Graphics load their look too.	Studio ではルックはシーンにも保存され、Graphics で保存されたシーンのルックも読み込まれます。	Studio에서는 룩이 씬에도 저장되며, Graphics로 저장한 씬의 룩도 불러옵니다.	在 Studio 中画面风格也会随场景保存，由 Graphics 保存的场景同样会加载其画面风格。
+What loading a preset loads. Unticked keeps the current value (sky, GI, shadows…) instead of the preset's.	プリセットの読み込みで何を読み込むか。チェックを外すと、プリセットの値ではなく現在の値 (空、GI、シャドウ…) を保ちます。	프리셋을 불러올 때 무엇을 불러올지. 체크를 해제하면 프리셋의 값 대신 현재 값(하늘, GI, 그림자…)을 유지합니다.	加载预设时加载哪些内容。取消勾选则保留当前数值 (天空、GI、阴影…) 而不使用预设的。
+Load the map's saved lights.	保存したマップのライトを読み込みます。	저장한 맵 라이트를 불러옵니다.	加载已保存的地图灯光。
+Back to the map's own lights, as first loaded (-original).	最初に読み込まれた状態 (-original) のマップ自身のライトに戻します。	처음 불러왔을 때(-original)의 맵 자체 라이트로 되돌립니다.	恢复为地图自带的灯光，即首次加载时的状态 (-original)。
+The default. Click to go back to the built-in values.	デフォルトです。クリックすると組み込みの値に戻ります。	기본값입니다. 클릭하면 내장 값으로 돌아갑니다.	这是默认预设。点击可恢复为内置数值。
+Thumbnails	サムネイル	썸네일	缩略图
+Scene Thumbnail	シーンサムネイル	씬 썸네일	场景缩略图
+Game's own	ゲーム標準	게임 기본	游戏默认
+Maker Card	メーカーカード	메이커 카드	角色卡
+The picture of a saved Studio scene. Rendered at twice its size over several frames and brought down.\nA larger one makes a larger scene file.	保存した Studio シーンの画像です。2 倍のサイズで数フレームかけて描画し、縮小します。\n大きくするとシーンファイルも大きくなります。	저장된 스튜디오 씬의 이미지입니다. 두 배 크기로 여러 프레임에 걸쳐 렌더링한 뒤 축소합니다.\n크게 할수록 씬 파일도 커집니다.	已保存的 Studio 场景的图片。以两倍尺寸渲染多帧后再缩小。\n尺寸越大，场景文件也越大。
+Character cards in the Maker rendered at twice the size and brought down, at 504 x 704, with the look on screen.	メーカーのキャラクターカードを 2 倍のサイズで描画して縮小し、画面と同じ見た目の 504 x 704 で保存します。	메이커의 캐릭터 카드를 두 배 크기로 렌더링한 뒤 축소하여, 화면과 같은 모습의 504 x 704로 저장합니다.	角色编辑中的角色卡以两倍尺寸渲染后缩小，保存为 504 x 704，效果与屏幕画面一致。
+After tone mapping	トーンマッピング後	톤 매핑 이후	色调映射之后
+Scales the finished picture.	仕上がった画像全体を明るく、または暗くします。	완성된 화면 전체를 밝게 또는 어둡게 합니다.	整体调亮或调暗最终画面。
+Contrast around the screen's mid grey.	画面の中間グレーを軸にしたコントラストです。	화면의 중간 회색을 기준으로 한 대비입니다.	以屏幕中灰为中心的对比度。
+Color balance	カラーバランス	색 균형	色彩平衡
+Color Balance	カラーバランス	색 균형	色彩平衡
+Lift / Gamma / Gain	リフト / ガンマ / ゲイン	리프트 / 감마 / 게인	提升 / 伽马 / 增益
+ASC-CDL	ASC-CDL	ASC-CDL	ASC-CDL
+How shadows, midtones and highlights are balanced before the tone mapping: with the three wheels, or as offset, power and slope.	トーンマッピング前にシャドウ・中間調・ハイライトのバランスを取る方法です。3 つのホイール、またはオフセット・パワー・スロープのどちらかを使います。	톤 매핑 전에 섀도, 미드톤, 하이라이트의 균형을 잡는 방식입니다. 세 개의 휠 또는 오프셋·파워·슬로프 중 하나를 사용합니다.	色调映射之前如何平衡暗部、中间调和高光：使用三个色轮，或使用偏移、幂和斜率。
+What vibrance holds on to: at 1 a colour keeps its brightness, at 0 its brightest channel.	自然な彩度が何を保つかを決めます。1 では色の明るさを、0 では最も明るいチャンネルを保ちます。	바이브런스가 무엇을 유지할지 정합니다. 1이면 색의 밝기를, 0이면 가장 밝은 채널을 유지합니다.	决定自然饱和度保持什么：为 1 时保持颜色的亮度，为 0 时保持最亮的通道。
+Sub-tabs	サブタブ	하위 탭	子标签
+Beside the window	ウィンドウの横	창 옆	窗口旁边
+Under their tab	タブの下	탭 아래	标签下方
+Where a tab's sub-tabs are: a column beside the window, or a list under their tab on the left, as Graphics had them.	タブのサブタブの場所：ウィンドウ横の列、または Graphics と同じく左側のタブの下に並ぶリスト。	탭의 하위 탭 위치: 창 옆의 열, 또는 Graphics처럼 왼쪽 탭 아래의 목록.	标签的子标签位置：窗口旁的一列，或像 Graphics 那样列在左侧标签下方。
+Background Opacity	背景の不透明度	배경 불투명도	背景不透明度
+How solid the window's panels are: lower lets the scene show through them. Text and controls stay solid.	ウィンドウのパネルの不透明度。下げるとシーンが透けて見えます。文字とコントロールは不透明のままです。	창 패널의 불투명도. 낮추면 장면이 비쳐 보입니다. 글자와 컨트롤은 그대로 불투명합니다.	窗口面板的不透明度：调低后可透过面板看到场景。文字和控件保持不透明。
+How strongly the sky lights the scene. This is Environment Lighting's Intensity (Ambient): moving it here switches that on, lit by the sky.	空がシーンを照らす強さ。Environment Lighting（Ambient）の Intensity と同じ値で、ここで動かすとそれが空を光源としてオンになります。	하늘이 장면을 비추는 세기. Environment Lighting(Ambient)의 Intensity와 같은 값이며, 여기서 움직이면 하늘을 광원으로 하여 켜집니다.	天空照亮场景的强度。它就是 Environment Lighting（Ambient）的 Intensity：在这里调整会将其打开，并以天空为光源。
+Open Depth of Field	被写界深度を開く	피사계 심도 열기	打开景深
+Close	閉じる	닫기	关闭
+FOCUS ON CHARACTER	キャラクターにフォーカス	캐릭터에 초점	对焦到角色
+No characters	キャラクターがいません	캐릭터 없음	没有角色
+Focus on character	キャラクターにフォーカス	캐릭터에 초점	对焦到角色
+Focus on this character's face	このキャラクターの顔にフォーカス	이 캐릭터의 얼굴에 초점	对焦到该角色的脸部

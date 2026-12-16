@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window Redesign</title>
+<style>
+:root {
+  --bg: #1f2126; --page: #24272c; --card: #2a2d33; --card-hi: #30333a; --sunk: #17191d; --line: #34373e;
+  --text: #e4e7ec; --dim: #9a9da2; --faint: #63666c; --accent: #e8a33d; --on-accent: #1b1406;
+  --scene: #3a3d42;
+}
+body.graphite { --accent: #c9ccd2; --on-accent: #1a1b1e; }
+body.ocean { --accent: #4fa3e0; --on-accent: #06131d; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #2b2d31; color: var(--text); font: 12px/1.25 Arial, "Liberation Sans", sans-serif; }
+.stage { min-height: 100vh; padding: 16px; display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;
+  background: radial-gradient(circle at 30% 40%, #4b4038, #1c1d20 70%); }
+.controls { width: 250px; background: #111214cc; border-radius: 8px; padding: 12px 14px; color: #ccc; }
+.controls h1 { font-size: 13px; margin: 0 0 8px; color: #fff; }
+.controls p { color: #999; margin: 4px 0 10px; line-height: 1.45; }
+.controls .grp { margin: 10px 0; }
+.controls .grp b { display: block; font-size: 11px; color: #aaa; margin-bottom: 4px; font-weight: normal; text-transform: uppercase; letter-spacing: .06em; }
+.controls label { display: block; padding: 3px 0; cursor: pointer; }
+.controls label small { display: block; color: #888; margin-left: 20px; }
+
+/* ---------------- window */
+.win { width: 500px; background: var(--page); border-radius: 8px; box-shadow: 0 0 0 1px #0d0e10, 0 10px 30px #0008; overflow: hidden; user-select: none; }
+.head { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 6px 0 12px; background: var(--bg); border-bottom: 1px solid #111215; }
+.head .title { font-weight: bold; }
+.head .preset { margin-left: 8px; display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 4px; background: var(--sunk); color: var(--dim); max-width: 170px; }
+.head .preset svg { width: 13px; height: 13px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.head .preset span { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head .sp { flex: 1; }
+.ib { width: 24px; height: 22px; display: grid; place-items: center; border-radius: 4px; color: var(--dim); cursor: pointer; }
+.ib:hover { background: var(--card-hi); color: var(--text); }
+.ib svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ib.bypass.on { color: var(--accent); }
+
+.body { display: flex; height: 640px; }
+/* rail */
+.rail { width: 132px; flex: none; background: var(--bg); padding: 8px 6px; display: flex; flex-direction: column; gap: 1px; border-right: 1px solid #1a1c20; }
+.tab { height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 8px; white-space: nowrap; border-radius: 5px; color: var(--dim); cursor: pointer; position: relative; }
+.tab:hover { background: var(--card); color: var(--text); }
+.tab.on { background: var(--card-hi); color: var(--text); font-weight: bold; }
+.tab svg { width: 15px; height: 15px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tab.on svg { color: var(--accent); }
+.tab .dot { position: absolute; right: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.rail .gap { flex: 1; }
+.rail .sep { height: 1px; background: var(--line); margin: 6px 4px; }
+
+/* page */
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.subs { flex: none; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 8px; border-bottom: 1px solid #1d1f23; background: var(--page); }
+.chip { height: 22px; padding: 0 9px; border-radius: 11px; display: flex; align-items: center; gap: 5px; color: var(--dim); cursor: pointer; background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.chip:hover { color: var(--text); }
+.chip.on { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: bold; }
+.chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.chip.on .dot { background: var(--on-accent); }
+.scroll { flex: 1; overflow-y: auto; padding: 8px 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+.scroll::-webkit-scrollbar { width: 8px; } .scroll::-webkit-scrollbar-thumb { background: #3a3d43; border-radius: 4px; }
+
+/* module card */
+.card { background: var(--card); border-radius: 6px; box-shadow: inset 0 0 0 1px #2f3238; }
+.card.off { background: #26292e; }
+.ch { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 10px; cursor: pointer; }
+.ch .name { font-weight: bold; font-size: 12.5px; }
+.card.off .ch .name { color: var(--dim); font-weight: normal; }
+.ch .sp { flex: 1; }
+.ch .chev { width: 14px; height: 14px; color: var(--faint); transition: transform .12s; }
+.card.folded .ch .chev { transform: rotate(-90deg); }
+.ch .chev svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.cb { padding: 2px 12px 10px; display: flex; flex-direction: column; gap: 4px; }
+.card.folded .cb { display: none; }
+.cb .notice { color: var(--accent); font-size: 11px; line-height: 1.4; padding: 2px 0 4px; }
+
+/* switch */
+.sw { width: 28px; height: 16px; border-radius: 8px; background: #15171b; box-shadow: inset 0 0 0 1px #3d4047; position: relative; flex: none; cursor: pointer; transition: background .12s; }
+.sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: #6d7077; transition: left .12s, background .12s; }
+.sw.on { background: var(--accent); box-shadow: none; }
+.sw.on::after { left: 15px; background: var(--on-accent); }
+
+/* rows */
+.row { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.lbl { width: 104px; flex: none; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
+.lbl.changed { color: var(--text); }
+.lbl.changed::after { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin-left: 5px; vertical-align: middle; }
+.ctl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.group { margin-top: 6px; padding-top: 6px; color: var(--faint); font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; border-top: 1px solid var(--line); }
+.cb > .group:first-child { margin-top: 0; padding-top: 2px; border-top: 0; }
+.more { color: var(--dim); font-size: 11px; display: flex; align-items: center; gap: 5px; padding: 6px 0 0; cursor: pointer; }
+.more:hover { color: var(--text); }
+.more i { font-style: normal; color: var(--faint); }
+
+/* --- slider A: thin track + knob + value box */
+.sA { flex: 1; height: 24px; position: relative; cursor: ew-resize; }
+.sA .rail2 { position: absolute; left: 6px; right: 6px; top: 11px; height: 3px; border-radius: 2px; background: #15171b; box-shadow: 0 0 0 1px #34373e; }
+.sA .fill { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 2px; }
+.sA .zero { position: absolute; top: -3px; width: 1px; height: 9px; background: #5a5d63; }
+.sA .def { position: absolute; top: 6px; width: 1px; height: 4px; background: #6f7278; }
+.sA .knob { position: absolute; top: 6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #e9ebef; box-shadow: 0 1px 2px #0009, 0 0 0 1px #0004; }
+.sA:hover .knob, .sA.drag .knob { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), 0 1px 2px #0009; }
+.num { width: 52px; height: 22px; flex: none; border-radius: 4px; background: var(--sunk); color: var(--text); text-align: right; padding: 0 7px; line-height: 22px; font-variant-numeric: tabular-nums; cursor: text; box-shadow: inset 0 0 0 1px #2c2f35; }
+.num:hover { box-shadow: inset 0 0 0 1px #4a4d54; }
+.num input { width: 100%; background: none; border: 0; color: inherit; font: inherit; text-align: right; outline: none; padding: 0; }
+.num.edit { box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* --- slider B: Lightroom - label & value above a full-width track */
+.rowB { display: flex; flex-direction: column; gap: 1px; padding: 2px 0; }
+.rowB .top { display: flex; justify-content: space-between; align-items: center; height: 18px; }
+.rowB .top .v { color: var(--text); font-variant-numeric: tabular-nums; cursor: text; padding: 0 3px; border-radius: 3px; }
+.rowB .top .v:hover { background: var(--sunk); }
+.rowB .top .v input { width: 56px; background: var(--sunk); border: 0; color: var(--text); font: inherit; text-align: right; outline: 1px solid var(--accent); border-radius: 3px; }
+.rowB .sA { height: 16px; }
+.rowB .sA .rail2 { top: 6px; }
+.rowB .sA .knob { top: 2px; }
+.rowB .sA .zero { top: -3px; }
+.rowB .sA .def { top: 4px; }
+
+/* --- slider C: Blender field */
+.sC { flex: 1; height: 22px; border-radius: 4px; background: var(--sunk); position: relative; overflow: hidden; cursor: ew-resize; box-shadow: inset 0 0 0 1px #2c2f35; }
+.sC:hover { box-shadow: inset 0 0 0 1px #4a4d54; }
+.sC .fill { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 38%, #2a2d33); }
+.sC .zero { position: absolute; top: 0; bottom: 0; width: 1px; background: #ffffff30; }
+.sC .val { position: absolute; right: 8px; top: 0; line-height: 22px; font-variant-numeric: tabular-nums; }
+.sC .arr { position: absolute; top: 0; line-height: 22px; color: var(--faint); opacity: 0; font-size: 10px; }
+.sC:hover .arr { opacity: 1; }
+.sC .arr.l { left: 5px; } .sC .arr.r { right: 0; display: none; }
+.sC input { position: absolute; inset: 0; width: 100%; background: var(--sunk); border: 0; color: var(--text); font: inherit; text-align: right; padding: 0 8px; outline: 1px solid var(--accent); }
+
+/* segmented, dropdown, colour */
+.seg { flex: 1; display: flex; height: 24px; padding: 2px; gap: 2px; border-radius: 5px; background: var(--sunk); }
+.seg div { flex: 1; display: grid; place-items: center; border-radius: 3px; color: var(--dim); cursor: pointer; white-space: nowrap; }
+.seg div:hover { color: var(--text); }
+.seg div.on { background: #464950; color: var(--text); box-shadow: 0 1px 1px #0006; }
+.dd { flex: 1; height: 24px; border-radius: 5px; background: var(--sunk); display: flex; align-items: center; padding: 0 8px; gap: 6px; cursor: pointer; box-shadow: inset 0 0 0 1px #2c2f35; }
+.dd span { flex: 1; }
+.dd svg { width: 12px; height: 12px; stroke: var(--dim); fill: none; stroke-width: 1.8; }
+.col { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+.col .sw2 { width: 34px; height: 20px; border-radius: 4px; box-shadow: inset 0 0 0 1px #ffffff26, 0 0 0 1px #0006; flex: none; }
+.col .hex { color: var(--dim); font-variant-numeric: tabular-nums; }
+.vec { flex: 1; display: flex; gap: 4px; }
+.vec .num { flex: 1; width: auto; position: relative; }
+.vec .num b { position: absolute; left: 6px; color: var(--faint); font-weight: normal; font-size: 10px; }
+.btn { flex: 1; height: 24px; border-radius: 5px; background: #393c43; display: grid; place-items: center; cursor: pointer; }
+.btn:hover { background: #44474e; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="controls">
+    <h1>Window redesign</h1>
+    <p>Everything is live: drag sliders, click a value to type, double-click a label to reset, toggle the switches.</p>
+    <div class="grp"><b>Slider</b>
+      <label><input type="radio" name="sl" value="A" checked> A. Track + knob + number<small>Thin track, round knob, number box on the right (Unity / Photoshop)</small></label>
+      <label><input type="radio" name="sl" value="B"> B. Label above, track below<small>Like Lightroom: value next to the name, slider spans the full width</small></label>
+      <label><input type="radio" name="sl" value="C"> C. Filled field<small>Like Blender: compact, the box itself is the slider (closest to today, but lighter)</small></label>
+    </div>
+    <div class="grp"><b>Theme</b>
+      <label><input type="radio" name="th" value="" checked> Amber</label>
+      <label><input type="radio" name="th" value="graphite"> Graphite</label>
+      <label><input type="radio" name="th" value="ocean"> Ocean</label>
+    </div>
+    <p>Layout: a slim icon rail for the main tabs, sub-tabs as chips across the top of the page, each effect as its own card with a switch in front of its name. Colours are a small swatch and hex, not a full-width bar.</p>
+  </div>
+  <div class="win" id="win"></div>
+</div>
+<script>
+'use strict';
+const ICON = {
+  env: '<path d="M3 15h14M5 12a5 5 0 0 1 10 0"/><path d="M10 3v2M4 6l1.4 1.4M16 6l-1.4 1.4"/>',
+  light: '<path d="M10 3a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9zM8 17h4"/>',
+  gi: '<circle cx="10" cy="10" r="6"/><path d="M4 10h12M10 4c2 2 2 10 0 12M10 4c-2 2-2 10 0 12"/>',
+  refl: '<path d="M4 4l12 12M4 10l6 6M10 4l6 6"/><rect x="3" y="3" width="14" height="14" rx="2"/>',
+  pp: '<circle cx="10" cy="10" r="6"/><path d="M10 4v12M4.8 7l10.4 6M4.8 13l10.4-6"/>',
+  aa: '<path d="M4 16l4-12 4 12M5.5 11.5h5M13 16l3-8"/>',
+  preset: '<path d="M5 3h10v14l-5-3-5 3z"/>',
+  set: '<circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/>',
+  search: '<circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/>',
+  close: '<path d="M5 5l10 10M15 5L5 15"/>',
+  undo: '<path d="M7 5L3.5 8.5 7 12"/><path d="M4 8.5h7a4.5 4.5 0 0 1 0 9H8"/>',
+  eye: '<path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.3"/>',
+  chev: '<path d="M5 7.5l5 5 5-5"/>',
+};
+const svg = (k, v = '0 0 20 20') => `<svg viewBox="${v}">${ICON[k]}</svg>`;
+
+// ------------------------------------------------------------------ data (shaped like the modules)
+const F = (k, d, min, max, fmt, extra) => Object.assign({ t: 'f', k, d, min, max, fmt }, extra);
+const C = (k, d, names, extra) => Object.assign({ t: 'c', k, d, names }, extra);
+const B = (k, d, extra) => Object.assign({ t: 'b', k, d }, extra);
+const K = (k, d, extra) => Object.assign({ t: 'col', k, d }, extra);
+const TABS = [
+  { n: 'Environment', i: 'env', subs: ['Sky', 'Ambient', 'Fog'], dot: true },
+  { n: 'Lights', i: 'light', subs: ['Directional', 'Point', 'Spot', 'Shadows'], dot: true },
+  { n: 'Global Illum.', i: 'gi', subs: [], dot: true },
+  { n: 'Reflections', i: 'refl', subs: ['Probes', 'Planar', 'Screen Space'] },
+  { n: 'Post Processing', i: 'pp', subs: ['Color', 'Exposure', 'Bloom', 'Depth of Field', 'Lens', 'Motion Blur', 'Sun Shafts', 'Stylize', 'Glitch'] },
+  { n: 'Anti-Aliasing', i: 'aa', subs: [] },
+];
+const MODS = {
+  Color: [
+    { name: 'Color Grading', on: true, params: [
+      C('Tonemapper', 2, ['None', 'Neutral', 'ACES']),
+      { t: 'g', k: 'Tone' },
+      F('Exposure', 0, -3, 3, 2, { v: -0.3 }), F('Contrast', 0, -100, 100, 0, { v: 10 }), F('Saturation', 0, -100, 100, 0, { v: 20 }), F('Hue Shift', 0, -180, 180, 0),
+      { t: 'g', k: 'White balance' },
+      F('Temperature', 0, -100, 100, 0, { v: -2 }), F('Tint', 0, -100, 100, 0, { v: -2 }),
+      { t: 'g', k: 'Shadows, midtones, highlights' },
+      K('Lift', '#FFFFFF'), F('Lift Level', 0, -1, 1, 2, { v: 0.1 }), K('Gamma', '#FFFFFF'), F('Gamma Level', 0, -1, 1, 2, { v: -0.3 }), K('Gain', '#F5F5FF', { v: '#F5F5FF' }), F('Gain Level', 0, -1, 1, 2, { v: -0.1 }),
+    ], more: 11 },
+    { name: 'Perceptual Grading', on: false, params: [F('Lightness', 1, 0, 2, 2), F('Chroma', 1, 0, 2, 2), F('Contrast', 1, 0, 2, 2), F('Hue Shift', 0, -180, 180, 0)] },
+    { name: 'Show Clipping', on: false, params: [B('Shadows', true), B('Highlights', true)] },
+  ],
+  Bloom: [
+    { name: 'Bloom', on: true, params: [
+      C('Engine', 1, ['Standard', 'Beautify']), F('Intensity', 0.2, 0, 10, 2), F('Threshold', 0.1, 0, 5, 2), F('Near Fade', 0, 0, 1, 2), B('Antiflicker', true),
+      { t: 'g', k: 'Anamorphic flares' }, F('Flare Intensity', 0, 0, 10, 2),
+      { t: 'g', k: 'Lens dirt' }, { t: 'dd', k: 'Lens Dirt', v: 'None' }, F('Dirt Intensity', 0, 0, 10, 2),
+    ], more: 22 },
+    { name: 'Sun Flare', on: true, params: [F('Intensity', 1, 0, 1, 2), K('Tint', '#808080'), F('Sun Glow', 1, 0, 1, 2), F('Disk Size', 0.089, 0, 1, 3), F('Rays', 0, 0, 1, 2)], more: 27 },
+  ],
+  'Depth of Field': [
+    { name: 'Depth of Field', on: false, params: [
+      C('Engine', 0, ['Standard', 'Advanced']), C('Focus', 1, ['Manual', 'Target', 'Auto']), F('Focus Speed', 6, 0, 20, 1),
+      { t: 'g', k: 'Lens' }, F('Aperture', 14, 0.1, 32, 1), F('Focal Length', 300, 1, 300, 0), C('Max Blur', 3, ['S', 'M', 'L', 'XL']),
+      { t: 'btn', k: 'Focus on selected object' },
+    ], more: 6 },
+  ],
+  'Sun Shafts': [
+    { name: 'Sun Shafts', on: true, params: [C('Source', 1, ['Sun', 'Position']), { t: 'vec', k: 'Position', v: [0, 10, -20] }, F('Intensity', 4, 0, 10, 2), K('Color', '#FFE8C2')] },
+  ],
+};
+for (const list of Object.values(MODS)) for (const m of list) for (const p of m.params) if (p.v === undefined) p.v = p.d;
+
+const S = { slider: 'A', tab: 'Post Processing', sub: 'Color', folded: {}, bypass: false };
+const fmt = (p, v) => v.toFixed(p.fmt);
+
+// ------------------------------------------------------------------ render
+const win = document.getElementById('win');
+function render() {
+  const keepScroll = win.querySelector('.scroll') ? win.querySelector('.scroll').scrollTop : 0;
+  const tab = TABS.find(t => t.n === S.tab);
+  const mods = MODS[S.sub] || [];
+  win.innerHTML = `
+    <div class="head">
+      <span class="title">Post Processing</span>
+      <div class="preset" title="Current preset - click for the list">${svg('preset')}<span>Evening portrait</span></div>
+      <div class="sp"></div>
+      <div class="ib" title="Find a setting">${svg('search')}</div>
+      <div class="ib" title="Close">${svg('close')}</div>
+    </div>
+    <div class="body">
+      <div class="rail">
+        ${TABS.map(t => `<div class="tab ${t.n === S.tab ? 'on' : ''}" data-tab="${t.n}">${svg(t.i)}<span>${t.n}</span>${t.dot && t.n !== S.tab ? '<i class="dot"></i>' : ''}</div>`).join('')}
+        <div class="gap"></div><div class="sep"></div>
+        <div class="tab" data-tab="Presets">${svg('preset')}<span>Presets</span></div>
+        <div class="tab" data-tab="Settings">${svg('set')}<span>Settings</span></div>
+      </div>
+      <div class="main">
+        ${tab && tab.subs.length ? `<div class="subs">${tab.subs.map(s => `<div class="chip ${s === S.sub ? 'on' : ''}" data-sub="${s}">${s}${['Color', 'Bloom', 'Sun Shafts'].includes(s) ? '<i class="dot"></i>' : ''}</div>`).join('')}</div>` : ''}
+        <div class="scroll">${mods.length ? mods.map(card).join('') : '<div style="color:var(--faint);padding:20px 4px">Only the Color, Bloom, Depth of Field and Sun Shafts pages are filled in this mock.</div>'}</div>
+      </div>
+    </div>`;
+  win.querySelector('.scroll').scrollTop = keepScroll;
+  bind();
+}
+
+function card(m, mi) {
+  const id = S.sub + mi;
+  const folded = S.folded[id] ?? !m.on;
+  const changed = m.params.some(p => p.t !== 'g' && JSON.stringify(p.v) !== JSON.stringify(p.d));
+  return `<div class="card ${m.on ? '' : 'off'} ${folded ? 'folded' : ''}" data-m="${mi}">
+    <div class="ch" data-fold="${id}">
+      <div class="sw ${m.on ? 'on' : ''}" data-sw="${mi}" title="Turn ${m.name} on or off"></div>
+      <span class="name">${m.name}</span><span class="sp"></span>
+      ${changed ? `<div class="ib" data-reset="${mi}" title="Reset ${m.name}">${svg('undo')}</div>` : ''}
+      <span class="chev">${svg('chev')}</span>
+    </div>
+    <div class="cb">
+      ${m.params.map((p, pi) => row(p, mi, pi)).join('')}
+      ${m.more ? `<div class="more">${svg('chev').replace('<svg', '<svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.8;transform:rotate(-90deg)"')}More settings <i>${m.more}</i></div>` : ''}
+    </div>
+  </div>`;
+}
+
+function lbl(p) {
+  const ch = JSON.stringify(p.v) !== JSON.stringify(p.d);
+  return `<span class="lbl ${ch ? 'changed' : ''}" title="Double-click to reset">${p.k}</span>`;
+}
+
+function track(p, cls) {
+  const t = (p.v - p.min) / (p.max - p.min);
+  const z = p.min < 0 && p.max > 0 ? (0 - p.min) / (p.max - p.min) : 0;
+  const d = (p.d - p.min) / (p.max - p.min);
+  const pct = x => (x * 100).toFixed(2) + '%';
+  return `<div class="sA ${cls || ''}" data-drag>
+    <div class="rail2">
+      ${z > 0 ? `<div class="zero" style="left:${pct(z)}"></div>` : ''}
+      <div class="fill" style="left:${pct(Math.min(z, t))};width:${pct(Math.abs(t - z))}"></div>
+      ${z === 0 && d > 0.001 ? `<div class="def" style="left:${pct(d)}"></div>` : ''}
+    </div>
+    <div class="knob" style="left:calc(6px + (100% - 12px) * ${t.toFixed(4)})"></div>
+  </div>`;
+}
+
+function row(p, mi, pi) {
+  const at = `data-p="${mi}.${pi}"`;
+  switch (p.t) {
+    case 'g': return `<div class="group">${p.k}</div>`;
+    case 'f':
+      if (S.slider === 'A') return `<div class="row" ${at}>${lbl(p)}<div class="ctl">${track(p)}<div class="num" data-type>${fmt(p, p.v)}</div></div></div>`;
+      if (S.slider === 'B') return `<div class="rowB" ${at}><div class="top">${lbl(p)}<span class="v" data-type>${fmt(p, p.v)}</span></div>${track(p)}</div>`;
+      {
+        const t = (p.v - p.min) / (p.max - p.min);
+        const z = p.min < 0 && p.max > 0 ? (0 - p.min) / (p.max - p.min) : 0;
+        return `<div class="row" ${at}>${lbl(p)}<div class="ctl"><div class="sC" data-drag data-type2>
+          ${z > 0 ? `<div class="zero" style="left:${z * 100}%"></div>` : ''}
+          <div class="fill" style="left:${Math.min(z, t) * 100}%;width:${Math.abs(t - z) * 100}%"></div>
+          <span class="val">${fmt(p, p.v)}</span></div></div></div>`;
+      }
+    case 'c': return `<div class="row" ${at}>${lbl(p)}<div class="ctl"><div class="seg">${p.names.map((n, i) => `<div class="${i === p.v ? 'on' : ''}" data-seg="${i}">${n}</div>`).join('')}</div></div></div>`;
+    case 'b': return `<div class="row" ${at}>${lbl(p)}<div class="ctl"><div class="sp" style="flex:1"></div><div class="sw ${p.v ? 'on' : ''}" data-bool></div></div></div>`;
+    case 'col': return `<div class="row" ${at}>${lbl(p)}<div class="ctl"><div class="col"><div class="sw2" style="background:${p.v}"></div><span class="hex">${p.v}</span></div></div></div>`;
+    case 'dd': return `<div class="row" ${at}><span class="lbl">${p.k}</span><div class="ctl"><div class="dd"><span>${p.v}</span>${svg('chev')}</div></div></div>`;
+    case 'vec': return `<div class="row" ${at}><span class="lbl">${p.k}</span><div class="ctl"><div class="vec">${p.v.map((x, i) => `<div class="num"><b>${'XYZ'[i]}</b>${x}</div>`).join('')}</div></div></div>`;
+    case 'btn': return `<div class="row" ${at}><span class="lbl"></span><div class="ctl"><div class="btn">${p.k}</div></div></div>`;
+  }
+  return '';
+}
+
+// ------------------------------------------------------------------ interaction
+function paramAt(el) {
+  const host = el.closest('[data-p]');
+  if (!host) return null;
+  const [mi, pi] = host.dataset.p.split('.').map(Number);
+  return MODS[S.sub][mi].params[pi];
+}
+function bind() {
+  win.querySelectorAll('[data-tab]').forEach(e => e.onclick = () => {
+    S.tab = e.dataset.tab;
+    const t = TABS.find(t => t.n === S.tab);
+    S.sub = t && t.subs.length ? (t.n === 'Post Processing' ? 'Color' : t.subs[0]) : null;
+    render();
+  });
+  win.querySelectorAll('[data-sub]').forEach(e => e.onclick = () => { S.sub = e.dataset.sub; render(); });
+  win.querySelectorAll('[data-fold]').forEach(e => e.onclick = ev => {
+    if (ev.target.closest('[data-sw],[data-reset]')) return;
+    const c = e.closest('.card');
+    S.folded[e.dataset.fold] = !c.classList.contains('folded');
+    render();
+  });
+  win.querySelectorAll('[data-sw]').forEach(e => e.onclick = () => { const m = MODS[S.sub][+e.dataset.sw]; m.on = !m.on; delete S.folded[S.sub + e.dataset.sw]; render(); });
+  win.querySelectorAll('[data-reset]').forEach(e => e.onclick = () => { for (const p of MODS[S.sub][+e.dataset.reset].params) p.v = Array.isArray(p.d) ? p.d.slice() : p.d; render(); });
+  win.querySelectorAll('[data-seg]').forEach(e => e.onclick = () => { paramAt(e).v = +e.dataset.seg; render(); });
+  win.querySelectorAll('[data-bool]').forEach(e => e.onclick = () => { const p = paramAt(e); p.v = !p.v; render(); });
+  win.querySelectorAll('.lbl').forEach(e => e.ondblclick = () => { const p = paramAt(e); if (p) { p.v = p.d; render(); } });
+  win.querySelectorAll('[data-drag]').forEach(e => e.onpointerdown = ev => {
+    const p = paramAt(e);
+    const r = e.getBoundingClientRect();
+    const inset = e.classList.contains('sA') ? 6 : 0;
+    const start = ev.clientX; let moved = false;
+    const at = x => {
+      const t = Math.min(1, Math.max(0, (x - r.left - inset) / (r.width - inset * 2)));
+      p.v = +(p.min + t * (p.max - p.min)).toFixed(p.fmt);
+    };
+    // A: a press on the track jumps there. C: like Blender, a click without a drag types instead.
+    if (e.classList.contains('sA')) { at(ev.clientX); moved = true; render(); }
+    const move = mv => { if (Math.abs(mv.clientX - start) > 2) moved = true; if (moved) { at(mv.clientX); render(); } };
+    const up = () => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+      if (!moved && e.hasAttribute('data-type2')) type(win.querySelector(`[data-p="${e.closest('[data-p]').dataset.p}"] .sC`), p);
+    };
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
+  });
+  win.querySelectorAll('[data-type]').forEach(e => e.onclick = () => type(e, paramAt(e)));
+}
+function type(el, p) {
+  if (!el) return;
+  el.classList.add('edit');
+  el.innerHTML = `<input value="${fmt(p, p.v)}">`;
+  const i = el.querySelector('input'); i.focus(); i.select();
+  const done = ok => { if (ok) { const v = parseFloat(i.value.replace(',', '.')); if (!isNaN(v)) p.v = Math.min(p.max, Math.max(p.min, v)); } render(); };
+  i.onkeydown = k => { if (k.key === 'Enter') done(true); if (k.key === 'Escape') done(false); };
+  i.onblur = () => done(true);
+}
+
+document.querySelectorAll('input[name=sl]').forEach(r => r.onchange = () => { S.slider = r.value; render(); });
+document.querySelectorAll('input[name=th]').forEach(r => r.onchange = () => { document.body.className = r.value; });
+render();
+</script>
+</body>
+</html>
