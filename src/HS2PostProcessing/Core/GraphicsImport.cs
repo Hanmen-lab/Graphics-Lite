@@ -45,13 +45,24 @@ namespace HS2PostProcessing.Core
             b.Bool("DepthTexture", Get(camera, "DepthTexture"));
             // Graphics' camera settings are properties that set the live camera as they are read back,
             // so the scene's clear flags, background colour, field of view, physical camera and dynamic
-            // resolution all took effect on load.
-            switch (Int(Get(camera, "ClearFlag"), 0))
+            // resolution all took effect on load. When the scene also carries a cubemap skybox, however,
+            // Graphics' SkyboxManager.LoadTexture ran afterwards and ApplySkybox() unconditionally forced
+            // CameraSettings.ClearFlag = Skybox over whatever ClearFlag was saved on the camera.
+            string skyCube = Get(Get(root, "skybox"), "selectedCubeMap") as string;
+            bool hasSkybox = string.IsNullOrWhiteSpace(skyCube) == false && skyCube != "No skybox";
+            if (hasSkybox)
             {
-                case 1: b.Choice("Background", "Sky"); break;
-                case 2: b.Choice("Background", "Color"); break;
-                case 3: b.Choice("Background", "Depth"); break;
-                case 4: b.Choice("Background", "Nothing"); break;
+                b.Choice("Background", "Sky");
+            }
+            else
+            {
+                switch (Int(Get(camera, "ClearFlag"), 0))
+                {
+                    case 1: b.Choice("Background", "Sky"); break;
+                    case 2: b.Choice("Background", "Color"); break;
+                    case 3: b.Choice("Background", "Depth"); break;
+                    case 4: b.Choice("Background", "Nothing"); break;
+                }
             }
             b.Color("BackgroundColor", Get(camera, "BackgroundColor"));
             if (IsNumber(Get(camera, "Fov")))
