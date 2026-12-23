@@ -48,12 +48,12 @@ namespace HS2PostProcessing.Modules
             Camera camera = context.Camera;
             if (Enabled.Value == false || camera == null)
             {
-                Off();
+                Off(camera);
                 return;
             }
             if (_fog == null || _fog.gameObject != camera.gameObject)
             {
-                Off();
+                Off(null);
                 _fog = camera.GetComponent<StandardFog>();
                 _added = _fog == null;
                 if (_added)
@@ -110,16 +110,28 @@ namespace HS2PostProcessing.Modules
             _saved = false;
         }
 
-        private void Off()
+        private void Off(Camera camera)
         {
-            if (_fog != null)
+            StandardFog previous = _fog;
+            if (previous != null)
             {
                 if (_added)
-                    Object.Destroy(_fog);
+                    Object.Destroy(previous);
                 else
-                    _fog.enabled = false;
+                    previous.enabled = false;
             }
             _fog = null;
+            _added = false;
+            // Studio's own SystemButtonCtrl.FogInfo enables the game's GlobalFog component on
+            // MainCamera whenever a scene's SceneInfo has enableFog = true. Turn that component off
+            // when the look disables GlobalFog (as Graphics' GlobalFogManager did), even if this
+            // module never enabled it on this camera.
+            if (camera != null)
+            {
+                StandardFog existing = camera.GetComponent<StandardFog>();
+                if (existing != null && existing != previous && existing.enabled)
+                    existing.enabled = false;
+            }
             if (_saved)
             {
                 RenderSettings.fogColor = _mapColor;
