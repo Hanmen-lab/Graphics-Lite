@@ -762,6 +762,7 @@ namespace HS2PostProcessing.UI
                     _pageScrollY[_pageShown] = _page.anchoredPosition.y;
                 }
             });
+            AttachScrollbar(main, _scroll, top: 6f, bottom: 10f, right: 2f);
         }
 
         private RectTransform NewPage()
@@ -2159,8 +2160,46 @@ namespace HS2PostProcessing.UI
             return line;
         }
 
-        /// <summary>A scrolling area of the given height inside a popup, for long lists.</summary>
-        private static RectTransform ScrollArea(RectTransform parent, float height, out ScrollRect scroll, bool scrollbar = false)
+        /// <summary>
+        /// A slim vertical scrollbar tucked along the right edge: an 8 px transparent hit strip holding
+        /// a 4 px rounded pill, auto-hidden when the content fits the viewport.
+        /// </summary>
+        private static Scrollbar AttachScrollbar(RectTransform host, ScrollRect scroll, float top = 6f, float bottom = 10f, float right = 2f)
+        {
+            Image track = Kit.Box("Scrollbar", host, Color.clear);
+            track.raycastTarget = true;
+            track.rectTransform.Css(float.NaN, top, right, bottom, 8f);
+
+            RectTransform sliding = Kit.Node("Sliding Area", track.transform).Fill();
+            RectTransform handle = Kit.Node("Handle", sliding).Fill();
+
+            Image thumb = Kit.Box("Thumb", handle, Color.white, 2f);
+            thumb.raycastTarget = false;
+            thumb.rectTransform.Css(float.NaN, 0f, 0f, 0f, 4f);
+
+            Scrollbar bar = track.gameObject.AddComponent<Scrollbar>();
+            bar.handleRect = handle;
+            bar.targetGraphic = thumb;
+            bar.direction = Scrollbar.Direction.BottomToTop;
+            bar.navigation = new Navigation { mode = Navigation.Mode.None };
+            bar.transition = Selectable.Transition.ColorTint;
+            bar.colors = new ColorBlock
+            {
+                normalColor = Pal.C(Faint, 0.55f),
+                highlightedColor = Pal.C(Dim, 0.85f),
+                pressedColor = Pal.C(TextC, 0.95f),
+                disabledColor = Color.clear,
+                colorMultiplier = 1f,
+                fadeDuration = 0.08f
+            };
+
+            scroll.verticalScrollbar = bar;
+            scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+            return bar;
+        }
+
+        /// <summary>A scrolling area of the given height inside a popup or list, for long lists.</summary>
+        private static RectTransform ScrollArea(RectTransform parent, float height, out ScrollRect scroll, bool scrollbar = true)
         {
             RectTransform viewport = Kit.Node("Scroll", parent);
             viewport.gameObject.AddComponent<Image>().color = Color.clear;
@@ -2170,7 +2209,7 @@ namespace HS2PostProcessing.UI
             RectTransform content = Kit.Node("Content", viewport);
             content.anchorMin = new Vector2(0f, 1f);
             content.anchorMax = new Vector2(1f, 1f);
-            content.pivot = new Vector2(0.5f, 1f);
+            content.pivot = new Vector2(0f, 1f);
             content.sizeDelta = Vector2.zero;
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
@@ -2183,22 +2222,8 @@ namespace HS2PostProcessing.UI
             scroll.scrollSensitivity = 24f;
             if (scrollbar)
             {
-                content.sizeDelta = new Vector2(-16f, 0f);
-                content.anchoredPosition = new Vector2(-8f, 0f);
-                Image track = Kit.Box("Scrollbar", viewport, Pal.C(Sunk), 4f);
-                track.raycastTarget = true;
-                track.rectTransform.Css(float.NaN, 0f, 0f, 0f, 12f);
-                RectTransform sliding = Kit.Node("Sliding Area", track.transform).Fill(2f, 2f, 2f, 2f);
-                Image handle = Kit.Box("Handle", sliding, Pal.C(Dim), 4f);
-                handle.raycastTarget = true;
-                handle.rectTransform.Fill();
-                Scrollbar bar = track.gameObject.AddComponent<Scrollbar>();
-                bar.handleRect = handle.rectTransform;
-                bar.targetGraphic = handle;
-                bar.direction = Scrollbar.Direction.BottomToTop;
-                bar.navigation = new Navigation { mode = Navigation.Mode.None };
-                scroll.verticalScrollbar = bar;
-                scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
+                content.sizeDelta = new Vector2(-10f, 0f);
+                AttachScrollbar(viewport, scroll, top: 2f, bottom: 2f, right: 1f);
             }
             return content;
         }
