@@ -1,0 +1,74 @@
+﻿// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel CSMain
+#pragma kernel CSMainWithMask
+
+Texture2D Input;
+Texture2D MaskInput; // Новая текстура для маски
+RWStructuredBuffer<float4> Output;
+
+float ForceRemoveAlpha;
+
+#ifndef FLT_EPSILON 
+    #define FLT_EPSILON 1.192092896e-07 // Smallest positive number, such that 1.0 + FLT_EPSILON != 1.0
+#endif
+
+float3 PositivePow(float3 base, float3 power)
+{
+    return pow(max(abs(base), float3(FLT_EPSILON, FLT_EPSILON, FLT_EPSILON)), power);
+}
+
+float3 LinearToSRGB(float3 c)
+{
+    return (c <= 0.0031308) ? (c * 12.9232102) : 1.055 * PositivePow(c, 1.0 / 2.4) - 0.055;
+}
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    Input.GetDimensions(w, h);
+
+    uint index = id.y * w + id.x;
+
+    if (all(id.xy < uint2(w, h)))
+    {
+        float4 color = Input.Load(int3(id.xy, 0));
+        //if (ForceRemoveAlpha)
+            color.a = 1;
+
+        #if !UNITY_COLORSPACE_GAMMA
+            color.rgb = LinearToSRGB(color.rgb);
+        #endif
+        
+        Output[index] = color;
+    }
+}
+
+[numthreads(8,8,1)]
+void CSMainWithMask (uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    Input.GetDimensions(w, h);
+
+    uint index = id.y * w + id.x;
+
+    if (all(id.xy < uint2(w, h)))
+    {
+        float4 color = Input.Load(int3(id.xy, 0));
+        float maskValue = MaskInput.Load(int3(id.xy, 0)).r; // Читаем маску (R канал)
+        
+        // Маска: 1 = персонаж, 0 = фон
+        // Сохраняем маску в альфа-канал
+        color.a = maskValue;
+        
+        //// Если ForceRemoveAlpha, игнорируем маску
+        //if (ForceRemoveAlpha)
+        //    color.a = 1;
+
+        #if !UNITY_COLORSPACE_GAMMA
+            color.rgb = LinearToSRGB(color.rgb);
+        #endif
+        
+        Output[index] = color;
+    }
+}

@@ -1,0 +1,303 @@
+<title>Post Processing Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* The page around the window: Timeline Playground's look. The window inside keeps the game's fixed palette. */
+:root{
+  --bg:#ECEEF1; --surface:#FFFFFF; --ink:#1B1E23; --muted:#5B616B; --line:#D3D8DE;
+  --accent:#A86B12; --accent-soft:#F6E7CF; --stage:#D9DDE2;
+  --ok:#2F7D4F; --ok-soft:#DDEFE3; --part:#8A6A12; --part-soft:#F3EACB; --todo:#6B6E74; --todo-soft:#E6E8EB;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121418; --surface:#1A1D22; --ink:#E4E7EC; --muted:#9A9DA2; --line:#2C2F35;
+    --accent:#E8A33D; --accent-soft:#3A2E1C; --stage:#0C0D10;
+    --ok:#7FD39B; --ok-soft:#1C3325; --part:#E8C35A; --part-soft:#352D16; --todo:#A4A8AF; --todo-soft:#25282D;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121418; --surface:#1A1D22; --ink:#E4E7EC; --muted:#9A9DA2; --line:#2C2F35;
+  --accent:#E8A33D; --accent-soft:#3A2E1C; --stage:#0C0D10;
+  --ok:#7FD39B; --ok-soft:#1C3325; --part:#E8C35A; --part-soft:#352D16; --todo:#A4A8AF; --todo-soft:#25282D;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;margin:0}
+.page-wrap{max-width:1360px;margin:0 auto;padding-inline:20px;padding-block:32px 64px;display:flex;flex-direction:column;gap:36px}
+h1,h2{text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:34px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:600}
+p{margin:0;max-width:72ch}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lede{color:var(--muted);font-size:16px}
+header{display:flex;flex-direction:column;gap:10px}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.headrow,.stagebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px}
+.seg-o{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg-o button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer}
+.seg-o button+button{border-left:1px solid var(--line)}
+.seg-o button[aria-pressed="true"]{background:var(--accent-soft);font-weight:600}
+.seg-o button:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{background:var(--stage);border-radius:10px;padding:14px;overflow-x:auto}
+.scaler{position:relative}
+.hint{font-size:13px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:28px;align-items:start}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tasks li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14px}
+.tasks input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent)}
+.tasks li.done label{color:var(--muted);text-decoration:line-through}
+.changes{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.changes b{font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.mono,code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12.5px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.chip.done{color:var(--ok);background:var(--ok-soft)} .chip.part{color:var(--part);background:var(--part-soft)} .chip.port{color:var(--todo);background:var(--todo-soft)}
+.summary{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+.summary b{color:var(--ink);font-variant-numeric:tabular-nums}
+.inihead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.inihead label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.copy{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
+pre.ini{margin:0;max-height:420px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.page-wrap:not(.en) [lang=en],.page-wrap.en [lang=vi]{display:none!important}
+
+/* ================= the game screen and the plugin (fixed game palette, Arial like uGUI) ================= */
+.rig{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;border-radius:6px;overflow:hidden;background:#000}
+#scene{position:absolute;left:0;top:0;width:1280px;height:720px;display:block;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+.hud{position:absolute;right:10px;bottom:10px;font:11px/1.4 "JetBrains Mono",Consolas,monospace;color:#C9CDD3;background:rgba(10,11,13,.6);padding:3px 8px;border-radius:4px;pointer-events:none;white-space:pre}
+.glerr{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);max-width:520px;color:#E4E7EC;font:13px/1.5 Arial,sans-serif;text-align:center;background:rgba(10,11,13,.75);padding:12px 16px;border-radius:6px}
+.reopen{position:absolute;left:24px;top:24px;font:12px Arial,sans-serif;color:#E4E7EC;background:rgba(24,26,30,.85);border:1px solid #0D0E10;border-radius:4px;padding:6px 10px;cursor:pointer}
+.toast{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);font:12px Arial,sans-serif;color:#E4E7EC;background:#181A1E;border:1px solid #0D0E10;border-radius:4px;padding:6px 12px;pointer-events:none;max-width:70%}
+.win{position:absolute;background:#2C2F35;color:#E4E7EC;font:11px/1 Arial,"Liberation Sans",Helvetica,sans-serif;border-radius:6px;overflow:hidden;user-select:none;-webkit-user-select:none;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.win *{box-sizing:border-box}
+.win .ring{position:absolute;inset:0;border:1px solid #0D0E10;border-radius:6px;pointer-events:none}
+.head{position:absolute;left:0;right:0;top:0;height:22px;background:#181A1E;border-bottom:1px solid #111215;display:flex;align-items:center;padding:0 3px 0 10px;gap:2px;cursor:move}
+.head b{font-size:11px}
+.ver{font-size:10px;color:#6B6E74;margin-left:6px}
+.sp{flex:1}
+.fb{width:20px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:#9A9DA2;border-radius:3px;cursor:pointer;flex:none}
+.fb:hover{background:#373A3F;color:#E4E7EC}
+.fb.on,.fb.acc{color:#E8A33D}
+.fb.red{color:#E8483C}
+.rail{position:absolute;left:0;top:22px;bottom:0;width:128px;background:#25282D;border-right:1px solid #1E2025;overflow:hidden}
+.rail .list{padding:8px 6px;display:flex;flex-direction:column;gap:2px}
+.tab{position:relative;height:24px;padding:0 8px;border-radius:4px;display:flex;align-items:center;color:#9A9DA2;cursor:pointer;white-space:nowrap}
+.tab:hover{background:#2F3238;color:#E4E7EC}
+.tab.on{background:#33353B;color:#E4E7EC;font-weight:bold}
+.tab .bar{display:none;position:absolute;left:0;top:6px;bottom:6px;width:2px;background:#E8A33D;border-radius:1px}
+.tab.on .bar{display:block}
+.dot{width:5px;height:5px;border-radius:50%;background:#E8A33D;margin-left:auto;flex:none}
+.sub{height:20px;padding:0 8px 0 14px;display:flex;align-items:center;gap:5px;color:#9A9DA2;border-radius:3px;cursor:pointer;white-space:nowrap}
+.sub:hover,.sub.on{color:#E4E7EC;background:#2F3238}
+.sub .si{display:inline-flex;color:#6B6E74}
+.sub.on .si{color:#E8A33D}
+.viewport{position:absolute;left:128px;right:0;top:22px;bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#44474C transparent}
+.page{padding:4px 8px 10px;display:flex;flex-direction:column}
+.sep{height:1px;background:#1E2025;flex:none}
+.sect{display:flex;flex-direction:column;gap:4px;padding:4px 0 6px}
+.shead{height:24px;display:flex;align-items:center;gap:6px;padding:0 4px;border-radius:4px;cursor:pointer;flex:none}
+.shead:hover{background:#33353B}
+.chev{color:#9A9DA2;display:inline-flex;width:8px;flex:none}
+.body{display:flex;flex-direction:column;gap:4px;padding:0 2px 0 18px}
+.sect.off .body{opacity:.45}
+.line{height:22px;display:flex;align-items:center;gap:6px;flex:none}
+.lbl{width:84px;flex:none;color:#9A9DA2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default;line-height:22px}
+.lbl:hover{color:#D5D8DD}
+.sl{position:relative;flex:1;height:18px;cursor:pointer;min-width:0}
+.sl .tr,.sl .fill{position:absolute;left:0;top:7px;height:4px;border-radius:2px}
+.sl .tr{right:0;background:#44474C}
+.sl .fill{background:#E8A33D}
+.sl .th{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:#E8A33D}
+.fld{height:22px;background:#15171B;border:0;border-radius:3px;color:#E4E7EC;font:11px Arial,"Liberation Sans",Helvetica,sans-serif;padding:0 6px;outline:none;min-width:0}
+.fld:focus{box-shadow:inset 0 0 0 1px #E8A33D}
+.fld::placeholder{color:#6B6E74}
+.fld.num{width:46px;text-align:right;flex:none}
+.fld.grow,.fld.hex{flex:1}
+.cbx{width:13px;height:13px;margin:0 4px;border-radius:2px;background:#15171B;box-shadow:inset 0 0 0 1px #3A3D43;display:inline-flex;align-items:center;justify-content:center;color:#1B1D21;cursor:pointer;flex:none}
+.cbx.on{background:#E8A33D;box-shadow:none}
+.cbx svg{width:10px;height:10px}
+.segw{flex:1;height:22px;background:#15171B;border-radius:4px;padding:2px;display:flex;gap:2px;min-width:0}
+.seg{flex:1;height:18px;display:flex;align-items:center;justify-content:center;border-radius:3px;color:#9A9DA2;cursor:pointer;white-space:nowrap;overflow:hidden;min-width:0}
+.seg:hover{background:#2C2F35;color:#E4E7EC}
+.seg.on{background:#4B4D52;color:#E4E7EC}
+.dd{flex:1;height:22px;background:#15171B;border-radius:3px;padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#E4E7EC;cursor:pointer;min-width:0}
+.dd span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dd svg{color:#9A9DA2;flex:none}
+.dd:hover{box-shadow:inset 0 0 0 1px #3A3D43}
+.sw{width:22px;height:16px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);cursor:pointer;flex:none}
+.vf{flex:1;display:flex;align-items:center;gap:3px;min-width:0}
+.vf small{color:#6B6E74;font-size:9px}
+.vf .fld{flex:1;width:100%;text-align:right;padding:0 4px}
+.cap{height:24px;display:flex;align-items:flex-end;padding-bottom:4px;color:#6B6E74;font-size:10px;white-space:pre;flex:none}
+.cap.in{height:20px;padding-bottom:2px}
+.note{font-size:10px;line-height:1.35;color:#9A9DA2;padding:2px 0}
+.note.warn{color:#E8A33D}
+.btn{flex:1;height:22px;background:#373A3F;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#D5D8DD;cursor:pointer;padding:0 9px;white-space:nowrap}
+.btn:hover{background:#44474C}
+.btn.w64{flex:none;width:64px}
+.more{height:20px;display:flex;align-items:center;gap:6px;color:#9A9DA2;font-size:10px;cursor:pointer;border-radius:3px;padding:0 2px;flex:none}
+.more:hover{color:#E4E7EC}
+.more .cnt{color:#6B6E74}
+.advbody{display:flex;flex-direction:column;gap:4px;padding-left:8px;border-left:1px solid #3A3D43;margin-left:3px}
+.orow,.prow{height:24px;display:flex;align-items:center;gap:6px;padding:0 4px 0 2px;border-radius:4px;cursor:pointer;flex:none}
+.orow:hover,.prow:hover{background:#33353B}
+.orow.on{background:#373A3F}
+.prow{padding-left:6px}
+.oname,.pname{flex:1;color:#D5D8DD;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.osel{font-size:10px;color:#E8A33D}
+.hit{font-size:10px;color:#9A9DA2;padding:8px 0 2px;cursor:pointer}
+.hit b{color:#E4E7EC}
+.hit:hover b{text-decoration:underline}
+.srch{color:#9A9DA2;margin-top:4px}
+.menu{position:absolute;z-index:5;background:#181A1E;border-radius:4px;box-shadow:0 0 0 1px #0D0E10,0 8px 20px rgba(0,0,0,.5);padding:3px;max-height:260px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#44474C transparent}
+.mi{height:20px;display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:3px;color:#D5D8DD;cursor:pointer;white-space:nowrap}
+.mi:hover{background:#33353B}
+.mi.on{color:#E8A33D}
+.mi.tools{gap:12px;color:#9A9DA2;font-size:10px}
+.mi.tools span:hover{color:#E4E7EC}
+.cbx.sm{width:11px;height:11px;margin:0}
+.pick{display:flex;flex-direction:column;gap:6px;padding:3px}
+.sv{position:relative;height:96px;border-radius:3px;cursor:crosshair}
+.sv i{position:absolute;width:9px;height:9px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(0,0,0,.5)}
+.hue{position:relative;height:10px;border-radius:3px;background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,#f0f,red);cursor:pointer}
+.hue i{position:absolute;top:-2px;width:4px;height:14px;margin-left:-2px;background:#fff;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.pkprev{width:22px;height:16px;border-radius:3px;flex:none}
+.tip{position:absolute;z-index:20;background:#181A1E;color:#D5D8DD;font:10px/1.35 Arial,"Liberation Sans",Helvetica,sans-serif;padding:4px 7px 5px;border-radius:4px;box-shadow:0 0 0 1px #0D0E10;white-space:pre-line;max-width:300px;pointer-events:none}
+/* the clean look */
+.win.clean .body{gap:3px}
+.win.clean .rst{visibility:hidden}
+.win.clean .rst.chg,.win.clean .shead:hover .rst{visibility:visible}
+.win.clean .lbl.mod{color:#E4E7EC}
+.win.clean .sep{background:#26292E}
+.sb{position:relative;flex:1;height:20px;background:#1B1D21;border-radius:3px;overflow:hidden;cursor:ew-resize;min-width:0}
+.sb:hover{background:#202227}
+.sbf{position:absolute;top:0;bottom:0;background:rgba(232,163,61,.26)}
+.sbk{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:#E8A33D;border-radius:1px}
+.sbv{position:absolute;right:7px;top:0;line-height:20px;color:#E4E7EC;font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 0 3px #1B1D21}
+.fld.sbin{flex:1;width:auto;height:20px;text-align:right}
+.swb{flex:1;height:20px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;min-width:0}
+.swh{font-size:10px;opacity:.85}
+.cap2{display:flex;align-items:center;gap:8px;height:22px;color:#6B6E74;font-size:10px;flex:none}
+.cap2::after{content:"";flex:1;height:1px;background:#33363C}
+.cap2.in{height:18px;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+
+<div class="page-wrap" id="wrap">
+  <header>
+    <div class="headrow"><div class="eyebrow"><span lang="vi">HS2 Post Processing · plugin giả</span><span lang="en">HS2 Post Processing · fake plugin</span></div>
+      <div class="seg-o" role="group" aria-label="Language"><button id="lang-vi" type="button" data-lang="vi" aria-pressed="true">VI</button><button id="lang-en" type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+    <h1>Post Processing Playground</h1>
+    <p class="lede"><span lang="vi">Bản chạy thử cửa sổ của plugin mới, ngay trong trình duyệt. Có đủ mọi tính năng của Graphics, xếp lại theo cấu trúc mới: mỗi tính năng là một module, cửa sổ tự sinh ra từ các module đó. Ảnh phía sau là một cảnh mẫu vẽ bằng WebGL. Nó mô phỏng gần đúng từng effect để bạn thấy setting có tác dụng, chứ không phải ảnh thật của plugin.</span><span lang="en">A runnable mock-up of the new plugin's window, in the browser. It has every feature of Graphics, regrouped: each feature is a module and the window is generated from the modules. The picture behind it is a sample scene drawn with WebGL. It approximates each effect so you can see a setting do something; it is not the plugin's real output.</span></p>
+  </header>
+
+  <section aria-label="Plugin">
+    <div class="stagebar">
+      <span class="hint"><span lang="vi">Kéo trên ảnh để xoay camera, cuộn để zoom. F7 đóng/mở cửa sổ, Ctrl+F7 so với hậu kỳ gốc của game (khi chuột ở trên ảnh). Ở đây "Game" của Rendering Path được tính là Forward.</span><span lang="en">Drag the picture to turn the camera, scroll to zoom. F7 closes and opens the window, Ctrl+F7 compares with the game's own post-processing (with the mouse over the picture). Here the "Game" rendering path counts as Forward.</span></span>
+      <div class="ctrls">
+        <div class="seg-o" role="group" aria-label="Window look">
+          <button id="look-clean" type="button" aria-pressed="true" data-look="clean"><span lang="vi">Gọn</span><span lang="en">Clean</span></button>
+          <button id="look-classic" type="button" aria-pressed="false" data-look="classic"><span lang="vi">Kiểu cũ</span><span lang="en">Before</span></button>
+        </div>
+        <div class="seg-o" role="group" aria-label="Preview quality">
+          <button id="q-auto" type="button" aria-pressed="true" data-q="auto">Auto</button>
+          <button id="q-1" type="button" aria-pressed="false" data-q="1"><span lang="vi">Nét</span><span lang="en">Full</span></button>
+          <button id="q-05" type="button" aria-pressed="false" data-q="0.5"><span lang="vi">Nhẹ</span><span lang="en">Light</span></button>
+        </div>
+        <div class="seg-o" role="group" aria-label="Scale">
+          <button id="z-fit" type="button" aria-pressed="true" data-zoom="fit"><span lang="vi">Vừa khung</span><span lang="en">Fit</span></button>
+          <button id="z-1" type="button" aria-pressed="false" data-zoom="1"><span lang="vi">1:1 pixel</span><span lang="en">1:1 pixels</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="stage" id="stage"><div class="scaler" id="scaler"><div class="rig" id="rig">
+      <canvas id="scene" width="1280" height="720"></canvas>
+      <div class="hud" id="hud"></div>
+      <div class="reopen" id="reopen" hidden>F7 · Post Processing</div>
+      <div class="toast" id="toast" hidden></div>
+    </div></div></div>
+  </section>
+
+  <div class="cols">
+    <section aria-labelledby="h-tasks">
+      <h2 id="h-tasks"><span lang="vi">Thử làm</span><span lang="en">Try this</span></h2>
+      <p class="hint"><span lang="vi">Làm lần lượt và ghi lại chỗ nào phải đoán. Dấu tick được lưu trong trình duyệt của bạn.</span><span lang="en">Go through them in order and note anywhere you had to guess. Ticks are saved in your browser.</span></p>
+      <ul class="tasks" id="tasks">
+        <li><input type="checkbox" id="t1"><label for="t1"><span lang="vi">Post Processing › Color: đổi Tonemapper sang AgX, rồi kéo Exposure. Double-click vào chữ Exposure để trả về mặc định.</span><span lang="en">Post Processing › Color: switch Tonemapper to AgX and drag Exposure. Double-click the word Exposure to reset it.</span></label></li>
+        <li><input type="checkbox" id="t2"><label for="t2"><span lang="vi">Post Processing › Depth of Field: tick công tắc (mục tự mở ra), Focus = Target, Aperture khoảng 1.4, Focal Length khoảng 85. Kéo trên ảnh để xoay: tiêu cự vẫn bám đầu nhân vật.</span><span lang="en">Post Processing › Depth of Field: tick the switch (the section opens), Focus = Target, Aperture about 1.4, Focal Length about 85. Drag the picture to turn: the focus stays on the head.</span></label></li>
+        <li><input type="checkbox" id="t3"><label for="t3"><span lang="vi">Anti-Aliasing: chọn FSR3, Scale 3x, rồi 1.5x. Nhìn mép ba quả cầu trắng và góc dưới phải (độ phân giải render). Tắt Sharpen xem khác gì.</span><span lang="en">Anti-Aliasing: pick FSR3, Scale 3x, then 1.5x. Watch the edges of the three white spheres and the render size in the bottom right. Turn Sharpen off and compare.</span></label></li>
+        <li><input type="checkbox" id="t4"><label for="t4"><span lang="vi">Lights › Directional › Main Light: kéo Direction khoảng 200 và Height khoảng 15 để mặt trời ra sau tường. Bật Post Processing › Sun Shafts, rồi Bloom › Sun Flare.</span><span lang="en">Lights › Directional › Main Light: drag Direction to about 200 and Height to about 15 so the sun sits behind the wall. Turn on Post Processing › Sun Shafts, then Bloom › Sun Flare.</span></label></li>
+        <li><input type="checkbox" id="t5"><label for="t5"><span lang="vi">Environment › Rain: bật Rain. Dòng cam báo cần Deferred. Vào Settings › Camera đổi Rendering Path sang Deferred: sàn ướt bóng và có gợn nước, dòng cam biến mất.</span><span lang="en">Environment › Rain: turn Rain on. An amber line says it needs Deferred. In Settings › Camera set Rendering Path to Deferred: the floor turns wet and rippled, and the line goes away.</span></label></li>
+        <li><input type="checkbox" id="t6"><label for="t6"><span lang="vi">Bấm kính lúp trên đầu cửa sổ, gõ "sharp". Mọi setting có chữ đó ở mọi tab hiện ra, sửa được tại chỗ. Bấm tên module để nhảy tới đó.</span><span lang="en">Click the magnifier in the window's head and type "sharp". Every matching setting from every tab appears and can be changed there. Click a module name to go to it.</span></label></li>
+        <li><input type="checkbox" id="t7"><label for="t7"><span lang="vi">Post Processing › Bloom: đổi Engine sang Beautify, mở "More settings" ở cuối mục. Các tuỳ chọn ít dùng nằm ở đó thay cho nút Show Advanced chung.</span><span lang="en">Post Processing › Bloom: set Engine to Beautify and open "More settings" at the bottom of the section. Rarely used options live there instead of one global Show Advanced.</span></label></li>
+        <li><input type="checkbox" id="t8"><label for="t8"><span lang="vi">Lights › Spot › Window Spot: đổi màu Color bằng ô màu. Rồi Lights › Volumetrics: bật Volumetric Lights, quay lại Window Spot: có thêm mục Volumetric Light, bật nó lên.</span><span lang="en">Lights › Spot › Window Spot: change Color with the swatch. Then in Lights › Volumetrics turn on Volumetric Lights, go back to Window Spot: it now has a Volumetric Light section; turn it on.</span></label></li>
+        <li><input type="checkbox" id="t9"><label for="t9"><span lang="vi">Presets: lưu look hiện tại, bấm Reset to defaults, rồi bấm tên preset để tải lại. Thử thêm "Rainy Evening". Khung Preset bên dưới là file INI plugin sẽ ghi.</span><span lang="en">Presets: save the current look, press Reset to defaults, then click the preset to load it back. Try "Rainy Evening" too. The Preset box below is the INI file the plugin would write.</span></label></li>
+        <li><input type="checkbox" id="t10"><label for="t10"><span lang="vi">Bấm con mắt trên đầu cửa sổ (hoặc Ctrl+F7) để so với hậu kỳ gốc của game, bấm lần nữa để quay lại.</span><span lang="en">Click the eye in the window's head (or Ctrl+F7) to compare with the game's own post-processing; click again to go back.</span></label></li>
+      </ul>
+    </section>
+    <section aria-labelledby="h-changes">
+      <h2 id="h-changes"><span lang="vi">Khác Graphics ở đâu</span><span lang="en">What changed from Graphics</span></h2>
+      <ol class="changes">
+        <li><span lang="vi"><b>30 tab con của Post Processing còn 9.</b> Effect nhỏ ở chung một trang: Lens (Vignette, Chromatic Aberration, Lens Distortion, Grain, Sharpen), Stylize, Glitch. Chấm cam trên tab cho biết ở đó có gì đang bật.</span><span lang="en"><b>Post Processing's 30 sub-tabs become 9.</b> Small effects share a page: Lens (Vignette, Chromatic Aberration, Lens Distortion, Grain, Sharpen), Stylize, Glitch. An amber dot on a tab shows something in it is on.</span></li>
+        <li><span lang="vi"><b>Một số thứ đổi chỗ.</b> Mưa, tuyết, sương mù, dưới nước sang Environment. Probe, planar và SSR gom vào tab Reflections (thay tab Probes). AO sang Global Illumination. Shadow quality và Contact Shadows sang Lights › Shadows. MSAA sang Anti-Aliasing.</span><span lang="en"><b>Some things moved.</b> Rain, snow, fog and underwater go to Environment. Probes, planar and SSR share a Reflections tab (replacing Probes). AO goes to Global Illumination. Shadow quality and Contact Shadows go to Lights › Shadows. MSAA goes to Anti-Aliasing.</span></li>
+        <li><span lang="vi"><b>Engine là một lựa chọn trong module.</b> Bloom (Standard/Beautify), AO (Standard/Amplify), SSR (Standard/Stochastic/Shiny), GI (SEGI/Radiant), DoF (Standard/Advanced). Không còn chạy hai engine cùng lúc rồi blur hai lần.</span><span lang="en"><b>An engine is a choice inside its module.</b> Bloom (Standard/Beautify), AO (Standard/Amplify), SSR (Standard/Stochastic/Shiny), GI (SEGI/Radiant), DoF (Standard/Advanced). Two engines can no longer run at once and blur twice.</span></li>
+        <li><span lang="vi"><b>Công tắc nằm ở đầu mục.</b> Mục đang tắt thì tự gập; bấm vào tên để mở ra chỉnh trước khi bật.</span><span lang="en"><b>The switch sits in the section's head.</b> A section that is off folds itself; click its name to open it and set it up before turning it on.</span></li>
+        <li><span lang="vi"><b>"More settings" trong từng mục</b> thay cho Show Advanced Settings chung. Mục nào cũng gọn, ai cần thì mở đúng mục đó.</span><span lang="en"><b>"More settings" in each section</b> replaces the global Show Advanced Settings. Every section stays short; open only the one you need.</span></li>
+        <li><span lang="vi"><b>Hàng gọn hơn.</b> Thanh trượt và ô số gộp làm một: kéo để chỉnh, bấm để gõ, giá trị âm/dương tô từ số 0. Ô màu là một thanh màu. Tên setting sáng lên khi khác mặc định, nút reset của mục chỉ hiện khi mục đã bị đổi. Nút "Kiểu cũ" phía trên ảnh để so sánh.</span><span lang="en"><b>Quieter rows.</b> Slider and number become one bar: drag to change, click to type, signed values fill from zero. A colour is a single swatch bar. A setting's name brightens when it differs from its default, and a section's reset button only shows once something in it changed. "Before" above the picture compares.</span></li>
+        <li><span lang="vi"><b>Tìm kiếm</b> theo tên setting trên mọi tab.</span><span lang="en"><b>Search</b> by setting name across every tab.</span></li>
+        <li><span lang="vi"><b>Cảnh báo chỉ hiện khi có vấn đề thật</b> (cần Deferred, MSAA vô tác dụng, Analog Noise với FSR3...), màu cam ngay trong mục.</span><span lang="en"><b>Warnings only when something is actually wrong</b> (needs Deferred, MSAA doing nothing, Analog Noise with FSR3...), in amber inside the section.</span></li>
+        <li><span lang="vi"><b>Đèn và probe chỉnh từng cái.</b> Mỗi đèn có Light, Shadows và phần volumetric của hệ đang bật; danh sách lọc theo loại đèn.</span><span lang="en"><b>Lights and probes are edited one by one.</b> Each light has Light, Shadows and the volumetric part of whichever system is on; the list is filtered by kind.</span></li>
+      </ol>
+      <h2 id="h-coverage"><span lang="vi">Đã có gì</span><span lang="en">Progress</span></h2>
+      <div class="summary" id="summary"></div>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-modules">
+    <h2 id="h-modules"><span lang="vi">Mọi module</span><span lang="en">Every module</span></h2>
+    <p class="hint"><span lang="vi">Mỗi dòng là một file trong Modules/. Cột Id là tên section trong preset, không bao giờ đổi sau khi phát hành.</span><span lang="en">Each row is one file in Modules/. The Id is its preset section and never changes once released.</span></p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Id</th><th><span lang="vi">Ở đâu</span><span lang="en">Where</span></th><th><span lang="vi">Từ Graphics</span><span lang="en">From Graphics</span></th><th class="num"><span lang="vi">Setting</span><span lang="en">Settings</span></th><th><span lang="vi">Trạng thái</span><span lang="en">Status</span></th></tr></thead>
+      <tbody id="modtable"></tbody>
+    </table></div>
+    <h2><span lang="vi">Bỏ lại</span><span lang="en">Left out</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th><span lang="vi">Trong Graphics</span><span lang="en">In Graphics</span></th><th><span lang="vi">Vì sao</span><span lang="en">Why</span></th></tr></thead>
+      <tbody id="droptable"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-ini">
+    <div class="inihead">
+      <h2 id="h-ini">Preset</h2>
+      <div class="ctrls">
+        <label><input type="checkbox" id="ini-changed" checked> <span lang="vi">Chỉ giá trị đã đổi</span><span lang="en">Changed values only</span></label>
+        <button class="copy" id="ini-copy" type="button"><span lang="vi">Chép</span><span lang="en">Copy</span></button>
+      </div>
+    </div>
+    <p class="hint"><span lang="vi">File .preset plugin sẽ ghi cho look hiện tại, cập nhật theo từng thao tác. Plugin thật ghi mọi giá trị; ở đây mặc định chỉ hiện những gì đã đổi cho dễ đọc. Đèn có section riêng theo tên, ví dụ [Light:Main Light].</span><span lang="en">The .preset file the plugin would write for the current look, updated as you work. The real plugin writes every value; by default this shows only what changed, to keep it readable. Lights get a section each by name, such as [Light:Main Light].</span></p>
+    <pre class="ini" id="ini"></pre>
+  </section>
+</div>
+
+<script>
+/* @spec */
+</script>
+<script>
+/* @ui */
+</script>
+<script>
+/* @render */
+</script>
+<script>
+/* @main */
+</script>

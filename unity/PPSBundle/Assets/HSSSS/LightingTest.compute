@@ -1,0 +1,4 @@
+#pragma kernel Fill
+RWTexture2D<int> Result;
+[numthreads(8,8,1)]
+void Fill(uint3 id : SV_DispatchThreadID) { Result[id.xy] = 5120; }

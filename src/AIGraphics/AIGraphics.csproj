@@ -1,0 +1,70 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Graphics for AI-Shoujo: the sources and resources of ../HS2PostProcessing, built against that
+       game's libraries with the AI symbol set (see Plugin.cs). Nothing is kept in this folder but
+       the project itself. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <!-- Graphics' assembly name in AI-Shoujo. -->
+    <AssemblyName>AIGraphics</AssemblyName>
+    <RootNamespace>HS2PostProcessing</RootNamespace>
+    <OutputType>Library</OutputType>
+    <LangVersion>9.0</LangVersion>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- The scripting defines of AI-Shoujo's player: Unity 2018.2.21, so nothing from 2018.3 on.
+         The ported PPv2 runtime branches on these. -->
+    <DefineConstants>$(DefineConstants);AI;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_4;UNITY_2018_4_11;UNITY_STANDALONE_WIN;UNITY_STANDALONE;PLATFORM_STANDALONE_WIN;PLATFORM_STANDALONE;ENABLE_VR;ENABLE_VR_MODULE;ENABLE_MONO;NET_4_6</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\HS2PostProcessing\**\*.cs" Exclude="..\HS2PostProcessing\bin\**;..\HS2PostProcessing\obj\**" LinkBase="" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IllusionLibs.BepInEx" Version="5.4.22" />
+    <PackageReference Include="IllusionLibs.BepInEx.Harmony" Version="2.9.0" />
+    <!-- The game, Unity 2018.2.21's modules and its own PPv2 build, in one package. -->
+    <PackageReference Include="IllusionLibs.AIGirl.AllPackages" Version="2020.5.29.5" />
+    <PackageReference Include="IllusionLibs.AIGirl.UnityEngine.TerrainModule" Version="2018.2.21.4" />
+    <PackageReference Include="IllusionLibs.AIGirl.UnityEngine.ParticleSystemModule" Version="2018.2.21.4" />
+    <PackageReference Include="IllusionLibs.Hooh.Aura2Core" Version="1.0.0" />
+    <PackageReference Include="IllusionModdingAPI.AIAPI" Version="1.46.0" />
+    <PackageReference Include="ExtensibleSaveFormat.AIGirl" Version="21.1.2" />
+    <PackageReference Include="IllusionLibs.Hooh.AI.Hooah" Version="2.2.0" />
+    <PackageReference Include="IllusionLibs.Hooh.AI.HooahUtility" Version="1.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\Graphics\*" LogicalName="HS2PostProcessing.Graphics.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_off.png" LogicalName="HS2PostProcessing.Graphics.toolbar_off.png" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_on.png" LogicalName="HS2PostProcessing.Graphics.toolbar_on.png" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_dof_off.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_off.png" Condition="Exists('..\HS2PostProcessing\Resources\toolbar_dof_off.png')" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_dof_on.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_on.png" Condition="Exists('..\HS2PostProcessing\Resources\toolbar_dof_on.png')" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_dof_auto_off.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_auto_off.png" Condition="Exists('..\HS2PostProcessing\Resources\toolbar_dof_auto_off.png')" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_dof_auto_on.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_auto_on.png" Condition="Exists('..\HS2PostProcessing\Resources\toolbar_dof_auto_on.png')" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\decals-resources.unity3d" LogicalName="HS2Graphics.decals-resources.unity3d" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\pps303.unity3d" LogicalName="HS2PostProcessing.pps303.unity3d" />
+  </ItemGroup>
+
+  <!-- The file/assembly version comes from Plugin.cs' Plugin.Version, so the DLL Windows shows
+       always matches the plugin version BepInEx reports. -->
+  <Target Name="SetVersionFromPlugin" BeforeTargets="GetAssemblyVersion;GenerateNuspec">
+    <PropertyGroup>
+      <_PluginSource>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\..\HS2PostProcessing\Plugin.cs'))</_PluginSource>
+      <Version>$([System.Text.RegularExpressions.Regex]::Match($(_PluginSource), 'public const string Version = "([0-9.]+)"').Groups[1].Value)</Version>
+      <FileVersion>$(Version).0</FileVersion>
+    </PropertyGroup>
+    <Error Condition="'$(Version)' == ''" Text="Could not read the plugin version from Plugin.cs." />
+  </Target>
+
+  <Target Name="SkipCopyLocalReferences" AfterTargets="ResolveReferences">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(SkipPostBuild)' != 'true'">
+    <Exec Command="call &quot;$(SolutionDir)PostBuild.bat&quot; &quot;$(TargetPath)&quot; AI" />
+  </Target>
+</Project>

@@ -1,0 +1,146 @@
+name: Bundles
+
+# Builds the shader bundles from unity/PPSBundle with Unity 2018.4.11f1 (GameCI's Linux editor image
+# with Windows build support) and commits them back, so a shader change never ships a stale bundle:
+#   src/HS2PostProcessing/Resources/pps303.unity3d
+#   src/HS2PostProcessing/Resources/Graphics/vlights2.unity3d
+#
+# Needs a Unity licence in the repository's secrets (Settings > Secrets and variables > Actions):
+#   Personal: UNITY_LICENSE (the whole Unity_lic.ulf file), UNITY_EMAIL, UNITY_PASSWORD
+#   Pro/Plus: UNITY_SERIAL, UNITY_EMAIL, UNITY_PASSWORD
+# See https://game.ci/docs/github/activation for getting Unity_lic.ulf.
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'unity/PPSBundle/Assets/**'
+      - 'unity/PPSBundle/ProjectSettings/**'
+      - 'unity/PPSBundle/Packages/manifest.json'
+      - 'tools/port.js'
+      - 'tools/patches.js'
+      - 'tools/patches/**'
+      - '.github/workflows/bundles.yml'
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: 'Commit the rebuilt bundles to the branch'
+        type: boolean
+        default: true
+
+concurrency:
+  group: bundles-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bundles:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commit the bundles back
+      actions: write    # start the Build workflow on that commit (a push by GITHUB_TOKEN starts nothing)
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # The bundles must be built in Linear, as HS2 renders: UNITY_COLORSPACE_GAMMA is decided when a
+      # shader compiles, and a Gamma build bakes PPv2's gamma branches into every shader.
+      - name: Check the project is Linear
+        run: |
+          grep -q '^  m_ActiveColorSpace: 1$' unity/PPSBundle/ProjectSettings/ProjectSettings.asset \
+            || { echo "::error::unity/PPSBundle must stay in Linear colour space (m_ActiveColorSpace: 1)"; exit 1; }
+
+      - name: Licence present
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ] && [ -z "$UNITY_SERIAL" ]; then
+            echo "::error::No Unity licence: add UNITY_LICENSE (Personal) or UNITY_SERIAL (Pro), plus UNITY_EMAIL and UNITY_PASSWORD, to the repository secrets."
+            exit 1
+          fi
+
+      # The PPv2 package is gitignored inside the project; tools/port.js recreates it (and
+      # bundle_assets.txt) from Unity's own tarball, as step 1 of the README's build does.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Port the PPv2 package
+        run: |
+          curl -fsSL -o ppv2.tgz https://download.packages.unity.com/com.unity.postprocessing/-/com.unity.postprocessing-3.0.3.tgz
+          tar -xzf ppv2.tgz
+          node tools/port.js package
+          rm -rf package ppv2.tgz
+
+      # port.js also regenerates the ported runtime; a difference means the committed copy is out of
+      # step with tools/patches.js. Reported, not fatal: the bundles do not depend on it.
+      - name: Generated runtime up to date
+        run: |
+          if ! git diff --quiet -- src/HS2PostProcessing/PostProcessing src/HS2PostProcessing/ResourceMap.g.cs; then
+            echo "::warning::tools/port.js changes the committed runtime - run it locally and commit the result."
+            git diff --stat -- src/HS2PostProcessing/PostProcessing src/HS2PostProcessing/ResourceMap.g.cs
+            git checkout -- src/HS2PostProcessing/PostProcessing src/HS2PostProcessing/ResourceMap.g.cs
+          fi
+
+      - uses: actions/cache@v4
+        with:
+          path: unity/PPSBundle/Library
+          key: ppsbundle-library-${{ hashFiles('unity/PPSBundle/Assets/**', 'unity/PPSBundle/ProjectSettings/**', 'tools/port.js', 'tools/patches.js', 'tools/patches/**') }}
+          restore-keys: ppsbundle-library-
+
+      # BuildBundle.Build writes both bundles straight into src/HS2PostProcessing/Resources.
+      - name: Build the bundles
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity/PPSBundle
+          unityVersion: 2018.4.11f1
+          targetPlatform: StandaloneWindows64
+          buildMethod: BuildBundle.Build
+          versioning: None
+          allowDirtyBuild: true
+
+      - name: Check the bundles
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" src/HS2PostProcessing/Resources
+          ls -l src/HS2PostProcessing/Resources/pps303.unity3d src/HS2PostProcessing/Resources/Graphics/vlights2.unity3d
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundles
+          path: |
+            src/HS2PostProcessing/Resources/pps303.unity3d
+            src/HS2PostProcessing/Resources/Graphics/vlights2.unity3d
+
+      # Only on a branch of this repository, and only when the bytes changed (the build is
+      # deterministic, so an unchanged source gives an unchanged bundle). The branch may have moved
+      # on while Unity ran (or this is a re-run of an older commit): the bundles go onto its current
+      # tip, unless that tip has different shader sources - then its own run builds them.
+      - name: Commit the bundles
+        if: github.event_name == 'push' || inputs.commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --depth=1 origin "$GITHUB_REF_NAME"
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- unity/PPSBundle tools/port.js tools/patches.js tools/patches; then
+            echo "::warning::${GITHUB_REF_NAME} has newer shader sources than ${GITHUB_SHA::7}; not committing these bundles (the artifact still has them)."
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/bundles"
+          cp src/HS2PostProcessing/Resources/pps303.unity3d src/HS2PostProcessing/Resources/Graphics/vlights2.unity3d "$RUNNER_TEMP/bundles/"
+          git checkout -qf FETCH_HEAD
+          cp "$RUNNER_TEMP/bundles/pps303.unity3d" src/HS2PostProcessing/Resources/
+          cp "$RUNNER_TEMP/bundles/vlights2.unity3d" src/HS2PostProcessing/Resources/Graphics/
+          git add src/HS2PostProcessing/Resources/pps303.unity3d src/HS2PostProcessing/Resources/Graphics/vlights2.unity3d
+          if git diff --cached --quiet; then
+            echo "Bundles unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild the shader bundles" -m "Built by the Bundles workflow from ${GITHUB_SHA::7}."
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          gh workflow run build.yml --ref "${GITHUB_REF_NAME}"

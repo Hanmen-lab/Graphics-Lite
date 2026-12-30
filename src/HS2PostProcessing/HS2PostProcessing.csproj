@@ -1,0 +1,92 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <!-- Graphics' assembly name. Decal mods' prefabs (Hanmen, Conquestus) bind their scripts to
+         Knife.DeferredDecals classes in an assembly called HS2Graphics, so the plugin ships under it;
+         the code keeps its own HS2PostProcessing namespace. -->
+    <AssemblyName>HS2Graphics</AssemblyName>
+    <RootNamespace>HS2PostProcessing</RootNamespace>
+    <OutputType>Library</OutputType>
+    <LangVersion>9.0</LangVersion>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The scripting defines Unity 2018.4.11 sets for a Windows x64 standalone player. The
+         ported PPv2 runtime branches on these, so they must match the game, not the editor:
+         no UNITY_EDITOR, and nothing newer than 2018.4. -->
+    <DefineConstants>$(DefineConstants);UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2018_4;UNITY_2018_4_11;UNITY_STANDALONE_WIN;UNITY_STANDALONE;PLATFORM_STANDALONE_WIN;PLATFORM_STANDALONE;ENABLE_VR;ENABLE_VR_MODULE;ENABLE_MONO;NET_4_6</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IllusionLibs.BepInEx" Version="5.4.22" />
+    <!-- Harmony: the screenshot engine's hooks into Screencap and VideoExport. -->
+    <PackageReference Include="IllusionLibs.BepInEx.Harmony" Version="2.9.0" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.CoreModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.XRModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.VRModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.IMGUIModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.AudioModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.Cinemachine" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.AssetBundleModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.PhysicsModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.UI" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.UIModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.TextRenderingModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.ParticleSystemModule" Version="2018.4.11.4" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.TerrainModule" Version="2018.4.11.4" />
+    <!-- Aura 2 (Hooh): optional at run time; its modules are only created when Aura2_Core.dll is installed. -->
+    <PackageReference Include="IllusionLibs.Hooh.Aura2Core" Version="1.0.0" />
+    <!-- Studio scene saving (Core/SceneData.cs). -->
+    <PackageReference Include="IllusionModdingAPI.HS2API" Version="1.46.1" />
+    <PackageReference Include="ExtensibleSaveFormat.HoneySelect2" Version="21.1.2" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.Assembly-CSharp" Version="2020.5.29.5" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.Assembly-CSharp-firstpass" Version="2020.5.29.5" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.IL" Version="2020.5.29.5" />
+    <!-- Decals: the Studio item panel they hook (Decals/DecalHooks.cs). -->
+    <PackageReference Include="IllusionLibs.Hooh.HS2.Hooah" Version="2.2.2" />
+    <PackageReference Include="IllusionLibs.Hooh.HS2.HooahUtility" Version="1.2.1" />
+    <!-- The GAME's PPv2 build. Referenced only to switch the game's own PostProcessLayer off;
+         this plugin's stack lives in its own namespace, so the two never collide. -->
+    <PackageReference Include="IllusionLibs.HoneySelect2.Unity.Postprocessing.Runtime" Version="2018.4.11.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Graphics\*" LogicalName="HS2PostProcessing.Graphics.%(Filename)%(Extension)" />
+    <None Remove="Resources\Graphics\skyboxground_lut.unity3d" />
+    <!-- The fixed LUT 3D baker, overriding the one in pps303 (see ResourceLoader). -->
+    <EmbeddedResource Include="Resources\lutbaker303.unity3d" LogicalName="HS2PostProcessing.lutbaker303.unity3d" Condition="Exists('Resources\lutbaker303.unity3d')" />
+    <EmbeddedResource Include="Resources\toolbar_off.png" LogicalName="HS2PostProcessing.Graphics.toolbar_off.png" />
+    <EmbeddedResource Include="Resources\toolbar_on.png" LogicalName="HS2PostProcessing.Graphics.toolbar_on.png" />
+    <EmbeddedResource Include="Resources\toolbar_dof_off.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_off.png" Condition="Exists('Resources\toolbar_dof_off.png')" />
+    <EmbeddedResource Include="Resources\toolbar_dof_on.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_on.png" Condition="Exists('Resources\toolbar_dof_on.png')" />
+    <EmbeddedResource Include="Resources\toolbar_dof_auto_off.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_auto_off.png" Condition="Exists('Resources\toolbar_dof_auto_off.png')" />
+    <EmbeddedResource Include="Resources\toolbar_dof_auto_on.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_auto_on.png" Condition="Exists('Resources\toolbar_dof_auto_on.png')" />
+    <EmbeddedResource Include="Resources\decals-resources.unity3d" LogicalName="HS2Graphics.decals-resources.unity3d" />
+    <EmbeddedResource Include="Resources\pps303.unity3d" LogicalName="HS2PostProcessing.pps303.unity3d" Condition="Exists('Resources\pps303.unity3d')" />
+  </ItemGroup>
+
+  <!-- The file/assembly version comes from Plugin.cs' Plugin.Version, so the DLL Windows shows
+       always matches the plugin version BepInEx reports. -->
+  <Target Name="SetVersionFromPlugin" BeforeTargets="GetAssemblyVersion;GenerateNuspec">
+    <PropertyGroup>
+      <_PluginSource>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\Plugin.cs'))</_PluginSource>
+      <Version>$([System.Text.RegularExpressions.Regex]::Match($(_PluginSource), 'public const string Version = "([0-9.]+)"').Groups[1].Value)</Version>
+      <FileVersion>$(Version).0</FileVersion>
+    </PropertyGroup>
+    <Error Condition="'$(Version)' == ''" Text="Could not read the plugin version from Plugin.cs." />
+  </Target>
+
+  <!-- The shader bundle is built by unity/PPSBundle (see README); without it the plugin loads but stays inactive. -->
+  <Target Name="WarnMissingBundle" BeforeTargets="Build" Condition="!Exists('Resources\pps303.unity3d')">
+    <Warning Text="Resources\pps303.unity3d is missing - build it from unity/PPSBundle first." />
+  </Target>
+
+  <Target Name="SkipCopyLocalReferences" AfterTargets="ResolveReferences">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(SkipPostBuild)' != 'true'">
+    <Exec Command="call &quot;$(SolutionDir)PostBuild.bat&quot; &quot;$(TargetPath)&quot; HS2" />
+  </Target>
+</Project>

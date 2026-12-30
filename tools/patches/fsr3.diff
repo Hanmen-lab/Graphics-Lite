@@ -1,0 +1,395 @@
+diff --git a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
+index b5321fa..5f8270c 100644
+--- a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
++++ b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessLayer.cs
+@@ -51,7 +51,12 @@ namespace HS2PostProcessing.Rendering
+             /// of it's temporal nature, it can introduce ghosting artifacts on fast moving objects
+             /// in highly contrasted areas.
+             /// </summary>
+-            TemporalAntialiasing
++            TemporalAntialiasing,
++
++            /// <summary>
++            /// HS2 FSR3: FidelityFX Super Resolution 3 upscaling (renders smaller, reconstructs full size).
++            /// </summary>
++            AdvancedUpscaling,
+         }
+ 
+         /// <summary>
+@@ -94,6 +99,11 @@ namespace HS2PostProcessing.Rendering
+         /// </summary>
+         public TemporalAntialiasing temporalAntialiasing;
+ 
++        /// <summary>
++        /// HS2 FSR3: upscaling settings for this camera.
++        /// </summary>
++        public Upscaling superResolution;
++
+         /// <summary>
+         /// Subpixel Morphological Anti-aliasing settings for this camera.
+         /// </summary>
+@@ -204,6 +214,11 @@ namespace HS2PostProcessing.Rendering
+         PostProcessRenderContext m_CurrentContext;
+         LogHistogram m_LogHistogram;
+ 
++        // HS2 FSR3
++        RenderTexture m_opaqueOnly;
++        RenderTexture m_upscaledOutput;
++        RenderTexture m_originalTargetTexture;
++
+         bool m_SettingsUpdateNeeded = true;
+         bool m_IsRenderingInSceneView = false;
+ 
+@@ -265,20 +280,58 @@ namespace HS2PostProcessing.Rendering
+ 
+ #endif
+ 
++        // HS2 FSR3: compiled on 2018.4 as well. There the stack draws into the camera target and Unity
++        // copies that to the screen itself - but while upscaling, the camera renders a shrunken
++        // viewport and Unity's copy would cut the full-size image down to it. So the layer makes the
++        // final copy: the upscaled image when FSR3 ran, the camera's own otherwise.
+ #if UNITY_2019_1_OR_NEWER
+         // We always use a CommandBuffer to blit to the final render target
+         // OnRenderImage is used only to avoid the automatic blit from the RenderTexture of Camera.forceIntoRenderTexture to the actual target
+         [ImageEffectUsesCommandBuffer]
++#endif
+         void OnRenderImage(RenderTexture src, RenderTexture dst)
+         {
++            if (m_opaqueOnly != null)
++            {
++                RenderTexture.ReleaseTemporary(m_opaqueOnly);
++                m_opaqueOnly = null;
++            }
++
++            if (m_CurrentContext.IsSuperResolutionActive())
++                Upscaling.AllowDynamicResolution = true;
++
++            if (!finalBlitToCameraTarget && m_CurrentContext.IsSuperResolutionActive() && m_upscaledOutput != null)
++            {
++                // Set the camera back to its original parameters, so we can output at full display resolution
++                superResolution.ResetCameraViewport(m_CurrentContext);
++
++                if (m_originalTargetTexture != null)
++                {
++                    Graphics.Blit(m_upscaledOutput, m_originalTargetTexture);
++                    RenderTexture.active = dst;
++
++                    // Put the original target texture back at the end of the frame
++                    m_Camera.targetTexture = m_originalTargetTexture;
++                    m_originalTargetTexture = null;
++                }
++                else
++                {
++                    Graphics.Blit(m_upscaledOutput, dst);
++                }
++
++                RenderTexture.ReleaseTemporary(m_upscaledOutput);
++                m_upscaledOutput = null;
++                return;
++            }
++
++#if UNITY_2019_1_OR_NEWER
+             if (finalBlitToCameraTarget && !m_CurrentContext.stereoActive && DynamicResolutionAllowsFinalBlitToCameraTarget())
+                 RenderTexture.active = dst; // silence warning
+             else
++#endif
+                 Graphics.Blit(src, dst);
+         }
+ 
+-#endif
+-
+         /// <summary>
+         /// Initializes this layer. If you create the layer via scripting you should always call
+         /// this method.
+@@ -289,6 +342,7 @@ namespace HS2PostProcessing.Rendering
+             if (resources != null) m_Resources = resources;
+ 
+             RuntimeUtilities.CreateIfNull(ref temporalAntialiasing);
++            RuntimeUtilities.CreateIfNull(ref superResolution);
+             RuntimeUtilities.CreateIfNull(ref subpixelMorphologicalAntialiasing);
+             RuntimeUtilities.CreateIfNull(ref fastApproximateAntialiasing);
+             RuntimeUtilities.CreateIfNull(ref dithering);
+@@ -388,6 +442,10 @@ namespace HS2PostProcessing.Rendering
+             }
+ 
+             temporalAntialiasing.Release();
++            // HS2 FSR3: never leave the camera with a shrunk viewport when the layer goes away.
++            if (m_CurrentContext != null && m_CurrentContext.camera != null)
++                superResolution.ResetCameraViewport(m_CurrentContext);
++            superResolution.Release();
+             m_LogHistogram.Release();
+ 
+             foreach (var bundle in m_Bundles.Values)
+@@ -413,6 +471,28 @@ namespace HS2PostProcessing.Rendering
+             volumeTrigger = transform;
+         }
+ 
++        void LateUpdate()
++        {
++            // HS2 FSR3: temporarily take control of the camera's target texture, so that the upscaled
++            // output doesn't get clipped to the shrunken viewport.
++            if (m_Camera != null && m_CurrentContext != null && m_Camera.targetTexture != null && m_CurrentContext.IsSuperResolutionActive())
++            {
++                m_originalTargetTexture = m_Camera.targetTexture;
++                m_Camera.targetTexture = null;
++            }
++
++            // HS2 FSR3: shrink the viewport here, before Unity starts rendering the camera. Shrunk in
++            // OnPreCull (as the fork does), Unity 2018.4 has already sized part of the camera's
++            // surfaces for the full viewport and logs a colour/depth size mismatch every frame.
++            if (m_Camera != null && m_CurrentContext != null && m_CurrentContext.camera == m_Camera && m_CurrentContext.IsSuperResolutionActive())
++            {
++#if !UNITY_2019_1_OR_NEWER
++                m_Camera.forceIntoRenderTexture = false;
++#endif
++                superResolution.ConfigureCameraViewport(m_CurrentContext);
++            }
++        }
++
+         void OnPreCull()
+         {
+             // Unused in scriptable render pipelines
+@@ -445,7 +525,7 @@ namespace HS2PostProcessing.Rendering
+             // We also need to force reset the non-jittered projection matrix here as it's not done
+             // when ResetProjectionMatrix() is called and will break transparent rendering if TAA
+             // is switched off and the FOV or any other camera property changes.
+-            if (m_CurrentContext.IsTemporalAntialiasingActive())
++            if (m_CurrentContext.IsTemporalAntialiasingActive() || m_CurrentContext.IsSuperResolutionActive())
+             {
+ #if UNITY_2018_2_OR_NEWER
+                 if (!m_Camera.usePhysicalProperties)
+@@ -539,6 +619,37 @@ namespace HS2PostProcessing.Rendering
+ 
+             SetupContext(context);
+ 
++            // HS2 FSR3: modify the internal rendering resolution for both the camera and the
++            // pre-upscaling post-processing effects
++            if (context.IsSuperResolutionActive())
++            {
++#if !UNITY_2019_1_OR_NEWER
++                // A forced render texture keeps the full screen size while the viewport shrinks,
++                // so the camera's colour and depth surfaces stop matching and nothing draws.
++                // OnRenderImage already makes Unity render into a texture of the viewport's size.
++                m_Camera.forceIntoRenderTexture = false;
++#endif
++                superResolution.ConfigureCameraViewport(context);
++                context.SetRenderSize(superResolution.MaxRenderSize);
++            }
++            else
++            {
++#if !UNITY_2019_1_OR_NEWER
++                m_Camera.forceIntoRenderTexture = true; // as InitLegacy sets it
++#endif
++                // LateUpdate may have shrunk the viewport on the frame FSR3 was switched off.
++                superResolution.ResetCameraViewport(context);
++
++                // Ensure all of FSR3's resources are released when it's not in use
++                superResolution.Release();
++
++                if (m_originalTargetTexture != null)
++                {
++                    m_Camera.targetTexture = m_originalTargetTexture;
++                    m_originalTargetTexture = null;
++                }
++            }
++
+             context.command = m_LegacyCmdBufferOpaque;
+             TextureLerper.instance.BeginFrame(context);
+             UpdateVolumeSystem(context.camera, context.command);
+@@ -628,6 +739,14 @@ namespace HS2PostProcessing.Rendering
+                 cmd.ReleaseTemporaryRT(srcTarget);
+             }
+ 
++            // HS2 FSR3: a copy of the opaque-only colour buffer for auto-reactive mask generation
++            if (context.IsSuperResolutionActive() && (superResolution.autoGenerateReactiveMask || superResolution.autoGenerateTransparencyAndComposition))
++            {
++                Vector2Int scaledRenderSize = superResolution.GetScaledRenderSize(context.camera);
++                m_opaqueOnly = context.GetScreenSpaceTemporaryRT(colorFormat: sourceFormat, widthOverride: scaledRenderSize.x, heightOverride: scaledRenderSize.y);
++                m_LegacyCmdBufferOpaque.BuiltinBlit(cameraTarget, m_opaqueOnly);
++            }
++
+             // Post-transparency stack
+             int tempRt = -1;
+             bool forceNanKillPass = (!m_NaNKilled && stopNaNPropagation && RuntimeUtilities.isFloatingPointFormat(sourceFormat));
+@@ -655,6 +774,14 @@ namespace HS2PostProcessing.Rendering
+ 
+             context.destination = cameraTarget;
+ 
++            // HS2 FSR3: the stack ends in a full-size texture that OnRenderImage copies to the screen.
++            if (!finalBlitToCameraTarget && m_CurrentContext.IsSuperResolutionActive())
++            {
++                var displaySize = superResolution.UpscaleSize;
++                m_upscaledOutput = context.GetScreenSpaceTemporaryRT(widthOverride: displaySize.x, heightOverride: displaySize.y);
++                context.destination = m_upscaledOutput;
++            }
++
+ #if UNITY_2019_1_OR_NEWER
+             if (finalBlitToCameraTarget && !m_CurrentContext.stereoActive && !RuntimeUtilities.scriptableRenderPipelineActive && DynamicResolutionAllowsFinalBlitToCameraTarget())
+             {
+@@ -684,7 +811,11 @@ namespace HS2PostProcessing.Rendering
+             if (RuntimeUtilities.scriptableRenderPipelineActive)
+                 return;
+ 
+-            if (m_CurrentContext.IsTemporalAntialiasingActive())
++            // HS2 FSR3: set the camera back to its original parameters, so we can output at full display resolution
++            if (finalBlitToCameraTarget && m_CurrentContext.IsSuperResolutionActive())
++                superResolution.ResetCameraViewport(m_CurrentContext);
++
++            if (m_CurrentContext.IsTemporalAntialiasingActive() || m_CurrentContext.IsSuperResolutionActive())
+             {
+ #if UNITY_2018_2_OR_NEWER
+                 // TAA calls SetProjectionMatrix so if the camera projection mode was physical, it gets set to explicit. So we set it back to physical.
+@@ -794,6 +925,9 @@ namespace HS2PostProcessing.Rendering
+             if (context.IsTemporalAntialiasingActive())
+                 flags |= temporalAntialiasing.GetCameraFlags();
+ 
++            if (context.IsSuperResolutionActive())
++                flags |= superResolution.GetCameraFlags();
++
+             if (fog.IsEnabledAndSupported(context))
+                 flags |= fog.GetCameraFlags();
+ 
+@@ -814,6 +948,7 @@ namespace HS2PostProcessing.Rendering
+                 bundle.Value.ResetHistory();
+ 
+             temporalAntialiasing.ResetHistory();
++            superResolution.ResetHistory();
+         }
+ 
+         /// <summary>
+@@ -872,6 +1007,7 @@ namespace HS2PostProcessing.Rendering
+             context.debugLayer = debugLayer;
+             context.antialiasing = antialiasingMode;
+             context.temporalAntialiasing = temporalAntialiasing;
++            context.upscaling = superResolution;
+             context.logHistogram = m_LogHistogram;
+ 
+ #if UNITY_2018_2_OR_NEWER
+@@ -1040,6 +1176,31 @@ namespace HS2PostProcessing.Rendering
+ 
+                     lastTarget = taaTarget;
+                 }
++                else if (context.IsSuperResolutionActive())
++                {
++                    // HS2 FSR3: upscale here, where TAA would run. Everything after this renders at
++                    // the full display size.
++                    superResolution.ConfigureJitteredProjectionMatrix(context);
++
++                    context.SetRenderSize(superResolution.UpscaleSize);
++
++                    var upscaleTarget = m_TargetPool.Get();
++                    var finalDestination = context.destination;
++                    context.GetScreenSpaceTemporaryRT(cmd, upscaleTarget, 0, context.sourceFormat, isUpscaleOutput: true);
++                    context.destination = upscaleTarget;
++                    superResolution.ColorOpaqueOnly = m_opaqueOnly;
++                    superResolution.Render(context);
++                    context.source = upscaleTarget;
++                    context.destination = finalDestination;
++
++                    // Disable dynamic scaling on render targets, so all subsequent effects are applied on the full resolution upscaled image
++                    Upscaling.AllowDynamicResolution = false;
++
++                    if (lastTarget > -1)
++                        cmd.ReleaseTemporaryRT(lastTarget);
++
++                    lastTarget = upscaleTarget;
++                }
+ 
+                 bool hasBeforeStackEffects = HasActiveEffects(PostProcessEvent.BeforeStack, context);
+                 bool hasAfterStackEffects = HasActiveEffects(PostProcessEvent.AfterStack, context) && !breakBeforeColorGrading;
+diff --git a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessRenderContext.cs b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessRenderContext.cs
+index 82c752f..c2611f6 100644
+--- a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessRenderContext.cs
++++ b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessRenderContext.cs
+@@ -74,6 +74,16 @@ namespace HS2PostProcessing.Rendering
+             }
+         }
+ 
++        // HS2 FSR3: the size effects render at, which upscaling changes mid-frame (render size before
++        // the upscaler, display size after it).
++        public void SetRenderSize(Vector2Int renderSize)
++        {
++            width = renderSize.x;
++            height = renderSize.y;
++            m_sourceDescriptor.width = width;
++            m_sourceDescriptor.height = height;
++        }
++
+ 
+         /// <summary>
+         /// The command buffer to fill render commands in.
+@@ -210,6 +220,11 @@ namespace HS2PostProcessing.Rendering
+         /// </summary>
+         public TemporalAntialiasing temporalAntialiasing { get; internal set; }
+ 
++        /// <summary>
++        /// HS2 FSR3: the upscaling settings for the rendering layer.
++        /// </summary>
++        public Upscaling upscaling { get; internal set; }
++
+         // Internal values used for builtin effects
+         // Beware, these may not have been set before a specific builtin effect has been executed
+         internal PropertySheet uberSheet;
+@@ -278,6 +293,18 @@ namespace HS2PostProcessing.Rendering
+                 && temporalAntialiasing.IsSupported();
+         }
+ 
++        /// <summary>
++        /// HS2 FSR3: checks if FSR3 upscaling is supported and enabled.
++        /// </summary>
++        public bool IsSuperResolutionActive()
++        {
++            return antialiasing == PostProcessLayer.Antialiasing.AdvancedUpscaling
++                && Application.isPlaying
++                && !isSceneView
++                && upscaling != null
++                && upscaling.IsSupported();
++        }
++
+         /// <summary>
+         /// Checks if a specific debug overlay is enabled.
+         /// </summary>
+@@ -356,7 +383,7 @@ namespace HS2PostProcessing.Rendering
+         /// <param name="heightOverride">Override the display height; use <c>0</c> to disable the override</param>
+         public void GetScreenSpaceTemporaryRT(CommandBuffer cmd, int nameID,
+             int depthBufferBits = 0, RenderTextureFormat colorFormat = RenderTextureFormat.Default, RenderTextureReadWrite readWrite = RenderTextureReadWrite.Default,
+-            FilterMode filter = FilterMode.Bilinear, int widthOverride = 0, int heightOverride = 0)
++            FilterMode filter = FilterMode.Bilinear, int widthOverride = 0, int heightOverride = 0, bool isUpscaleOutput = false)
+         {
+             var desc = GetDescriptor(depthBufferBits, colorFormat, readWrite);
+             if (widthOverride > 0)
+@@ -368,10 +395,17 @@ namespace HS2PostProcessing.Rendering
+             if (stereoActive && desc.dimension == UnityEngine.Rendering.TextureDimension.Tex2DArray)
+                 desc.dimension = UnityEngine.Rendering.TextureDimension.Tex2D;
+ 
++            // HS2 FSR3: the upscaler writes its output from a compute shader, at a fixed size.
++            if (isUpscaleOutput)
++            {
++                desc.enableRandomWrite = true;
++                desc.useDynamicScale = false;
++            }
++
+ #if UNITY_2019_1_OR_NEWER
+             cmd.GetTemporaryRT(nameID, desc, filter);
+ #elif UNITY_2017_3_OR_NEWER
+-            cmd.GetTemporaryRT(nameID, desc.width, desc.height, desc.depthBufferBits, filter, desc.colorFormat, readWrite, desc.msaaSamples, desc.enableRandomWrite, desc.memoryless, m_Camera.allowDynamicResolution);
++            cmd.GetTemporaryRT(nameID, desc.width, desc.height, desc.depthBufferBits, filter, desc.colorFormat, readWrite, desc.msaaSamples, desc.enableRandomWrite, desc.memoryless, m_Camera.allowDynamicResolution && !isUpscaleOutput);
+ #else
+             cmd.GetTemporaryRT(nameID, desc.width, desc.height, desc.depthBufferBits, filter, desc.colorFormat, readWrite, desc.msaaSamples, desc.enableRandomWrite, desc.memoryless);
+ #endif
+diff --git a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessResources.cs b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessResources.cs
+index d5887d7..ef020bd 100644
+--- a/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessResources.cs
++++ b/src/HS2PostProcessing/PostProcessing/Runtime/PostProcessResources.cs
+@@ -216,6 +216,11 @@ namespace HS2PostProcessing.Rendering
+             /// </summary>
+             public ComputeShader gaussianDownsample;
+ 
++            /// <summary>
++            /// HS2 FSR3: compute shaders of the FSR3 upscaler (loaded by ResourceLoader).
++            /// </summary>
++            public FidelityFX.FSR3.Fsr3UpscalerShaders fsr3Upscaler;
++
+             /// <summary>
+             /// Returns a copy of this class and its content.
+             /// </summary>
