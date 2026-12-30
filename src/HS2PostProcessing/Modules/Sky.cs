@@ -712,7 +712,6 @@ namespace HS2PostProcessing.Modules
             }
             else
                 RenderSettings.ambientMode = AmbientMode.Skybox;
-            RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
             // A picked sky is meant to be seen, so the Camera module's background goes to the sky too:
             // a colour, depth or nothing there would hide the one just chosen. As with the ambient
             // source above, only a pick does this - a look's own background stays as it was saved.

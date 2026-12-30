@@ -124,12 +124,13 @@ namespace HS2PostProcessing.Modules
                     Fsr3Upscaler.QualityMode.NativeAA, Fsr3Upscaler.QualityMode.UltraQuality, Fsr3Upscaler.QualityMode.Quality,
                     Fsr3Upscaler.QualityMode.Balanced, Fsr3Upscaler.QualityMode.Performance, Fsr3Upscaler.QualityMode.UltraPerformance,
                 },
-                new[] { "NativeAA", "UltraQuality", "Quality", "Balanced", "Performance", "UltraPerformance" },
+                new[] { "Native AA", "Ultra Quality", "Quality", "Balanced", "Performance", "Ultra Performance" },
                 label: "Scale",
                 tooltip: "How much smaller FSR3 renders before reconstructing full size:\n1.0x Native AA, 1.3x Ultra Quality, 1.5x Quality, 1.7x Balanced, 2x Performance, 3x Ultra Performance."))
-                .When(() => _mode.Value == fsr);
+                .When(() => _mode.Value == fsr)
+                .Segments(3);
             _fsrSharpen = Add(new BoolParam("FsrSharpen", true, "Sharpen", "Sharpen the image after upscaling (RCAS).")).When(() => _mode.Value == fsr);
-            _fsrSharpness = Add(new FloatParam("FsrSharpness", 0.8f, 0f, 1f, label: "Sharpness")).When(() => _mode.Value == fsr && _fsrSharpen.Value);
+            _fsrSharpness = Add(new FloatParam("FsrSharpness", 0.8f, 0f, 1f, label: "Sharpness")).Adv().When(() => _mode.Value == fsr && _fsrSharpen.Value);
             _fsrReactive = Add(new BoolParam("FsrReactive", true, "Reactive Mask",
                 "Compare the opaque-only image with the final one to find transparent effects (hair cards, particles)\nand blend them faster, so they do not smear."))
                 .When(() => _mode.Value == fsr);
@@ -143,7 +144,7 @@ namespace HS2PostProcessing.Modules
             _fsrThreshold = Add(new BoolParam("FsrReactiveThreshold", true, "Reactive: Threshold")).Adv().When(reactive);
             _fsrComponentsMax = Add(new BoolParam("FsrReactiveComponentsMax", true, "Reactive: Components Max")).Adv().When(reactive);
             _fsrTcr = Add(new BoolParam("FsrTransparency", false, "Transparency & Composition",
-                "Builds a transparency and composition mask as well, for glass and see-through effects.")).Adv().When(fsrOn);
+                "Builds a transparency and composition mask as well, for glass and see-through effects.")).When(fsrOn);
             Func<bool> tcr = () => _mode.Value == fsr && _fsrTcr.Value;
             _fsrTcThreshold = Add(new FloatParam("FsrTcThreshold", 0.05f, 0f, 1f, label: "TC Threshold")).Adv().When(tcr);
             _fsrTcScale = Add(new FloatParam("FsrTcScale", 1f, 0f, 2f, label: "TC Scale")).Adv().When(tcr);
@@ -151,7 +152,7 @@ namespace HS2PostProcessing.Modules
             _fsrTcReactiveMax = Add(new FloatParam("FsrTcReactiveMax", 0.9f, 0f, 1f, label: "TC Reactive Max")).Adv().When(tcr);
             _fsrVelocity = Add(new FloatParam("FsrVelocityFactor", 1f, 0f, 1f, label: "Velocity Factor",
                 tooltip: "How much moving pixels lose their history. Lower keeps more detail on slow motion.")).Adv().When(fsrOn);
-            _fsrAutoExposure = Add(new BoolParam("FsrAutoExposure", true, "Auto Exposure", "FSR3 works out the exposure itself.")).Adv().When(fsrOn);
+            _fsrAutoExposure = Add(new BoolParam("FsrAutoExposure", true, "Auto Exposure", "FSR3 works out the exposure itself.")).When(fsrOn);
             _fsrPreExposure = Add(new FloatParam("FsrPreExposure", 1f, 0.01f, 4f, label: "Pre-Exposure",
                 tooltip: "The exposure the image arrives with. Graphics used 0.475 unless set.")).Adv().When(fsrOn);
 
@@ -199,6 +200,10 @@ namespace HS2PostProcessing.Modules
             _msaa = Add(new ChoiceParam<Msaa>("Msaa", Msaa.Off, new[] { Msaa.Off, Msaa.X2, Msaa.X4, Msaa.X8 }, new[] { "Off", "2x", "4x", "8x" },
                 label: "MSAA", tooltip: "Hardware multisampling. Works with Forward only, and together with any mode above."))
                 .Boxed("Hardware");
+
+            foreach (Param param in Params)
+                if (param is BoolParam b)
+                    b.AsCheckbox = true;
         }
 
         /// <summary>

@@ -78,7 +78,7 @@ namespace HS2PostProcessing.Core
             {
                 b.Section("EnvironmentReflections");
                 b.Line("Enabled", "true");
-                b.Choice("Source", Int(Get(lights, "ReflectionMode"), 0) == 1 ? "Custom" : "Skybox");
+                b.Choice("Source", "Custom");
                 b.Float("Intensity", Get(lights, "ReflectionIntensity"));
                 b.Float("Bounces", Get(lights, "ReflectionBounces"));
                 int size = Int(Get(lights, "ReflectionResolution"), 128);

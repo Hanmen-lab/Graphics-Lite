@@ -399,7 +399,7 @@ namespace HS2PostProcessing.Modules
         public EnvironmentReflections()
         {
             Switch(false);
-            _mode = Add(new ChoiceParam<DefaultReflectionMode>("Source", DefaultReflectionMode.Skybox,
+            _mode = Add(new ChoiceParam<DefaultReflectionMode>("Source", DefaultReflectionMode.Custom,
                 new[] { DefaultReflectionMode.Skybox, DefaultReflectionMode.Custom }, new[] { "Sky", "Map Cubemap" },
                 tooltip: "Sky reflects the skybox. Map Cubemap keeps the map's own reflection cubemap."));
             _intensity = Add(new FloatParam("Intensity", 1f, 0f, 1f, tooltip: "How strongly the default reflection shows on surfaces with no reflection probe."));

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <!-- Graphics' assembly name. Decal mods' prefabs (Hanmen, Conquestus) bind their scripts to
@@ -51,6 +51,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\Graphics\*" LogicalName="HS2PostProcessing.Graphics.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\defaults\*.factory" LogicalName="HS2PostProcessing.Defaults.%(Filename)%(Extension)" />
     <None Remove="Resources\Graphics\skyboxground_lut.unity3d" />
     <!-- The fixed LUT 3D baker, overriding the one in pps303 (see ResourceLoader). -->
     <EmbeddedResource Include="Resources\lutbaker303.unity3d" LogicalName="HS2PostProcessing.lutbaker303.unity3d" Condition="Exists('Resources\lutbaker303.unity3d')" />

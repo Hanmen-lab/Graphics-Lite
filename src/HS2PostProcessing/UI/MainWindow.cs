@@ -2086,22 +2086,60 @@ namespace HS2PostProcessing.UI
             Label(line, p);
 
             // A file's list is its folder read from the disk: not asked for until its menu opens.
-            if ((p is FileParam) == false && choice.Names.Length <= 4 && choice.Names.Sum(n => n.Length) <= 26)
+            bool segmented = (p is FileParam) == false && (p.SegmentColumns > 0 || (choice.Names.Length <= 4 && choice.Names.Sum(n => n.Length) <= 26));
+            if (segmented)
             {
+                int cols = choice.Names.Length;
+                if (p.SegmentColumns > 0)
+                {
+                    float segAvail = Width - RailWidth - LabelWidth - 52f;
+                    int maxCols = Mathf.Max(1, Mathf.FloorToInt(segAvail / 100f));
+                    cols = Mathf.Clamp(p.SegmentColumns, 1, maxCols);
+                }
+                int rows = Mathf.Max(1, Mathf.CeilToInt(choice.Names.Length / (float)cols));
+                float boxHeight = rows * 20f + (rows - 1) * 2f + 4f;
+                if (rows > 1)
+                {
+                    line.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
+                    Kit.Size(line.gameObject, -1f, boxHeight);
+                }
+
                 Image box = Kit.Box("Seg", line, Pal.C(Sunk), 5f);
-                Kit.Row(box.gameObject, 2f).padding = new RectOffset(2, 2, 2, 2);
-                Kit.Flex(box.gameObject, RowHeight);
+                if (rows == 1)
+                    Kit.Row(box.gameObject, 2f).padding = new RectOffset(2, 2, 2, 2);
+                else
+                    Kit.Col(box.gameObject, 2f, new RectOffset(2, 2, 2, 2));
+                Kit.Flex(box.gameObject, boxHeight);
                 var segments = new List<Clickable>();
                 var texts = new List<Text>();
-                for (int i = 0; i < choice.Names.Length; ++i)
+                for (int r = 0; r < rows; ++r)
                 {
-                    int index = i;
-                    Clickable seg = Pill(box.transform, "Item", 20f, 4f, 0f, Color.clear, Pal.C(CardBg), 3f);
-                    seg.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
-                    Kit.Flex(seg.gameObject, 20f);
-                    texts.Add(Kit.Text("Text", seg.transform, choice.Names[i], 11, Pal.C(Dim), TextAnchor.MiddleCenter));
-                    seg.onClick = () => choice.Index = index;
-                    segments.Add(seg);
+                    Transform rowParent = box.transform;
+                    if (rows > 1)
+                    {
+                        RectTransform sub = Kit.Node("Row", box.transform);
+                        Kit.Row(sub.gameObject, 2f);
+                        Kit.Size(sub.gameObject, -1f, 20f);
+                        rowParent = sub;
+                    }
+                    int start = r * cols;
+                    int end = Mathf.Min(choice.Names.Length, start + cols);
+                    for (int i = start; i < end; ++i)
+                    {
+                        int index = i;
+                        Clickable seg = Pill(rowParent, "Item", 20f, 4f, 0f, Color.clear, Pal.C(CardBg), 3f);
+                        seg.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+                        Kit.Flex(seg.gameObject, 20f);
+                        Text txt = Kit.Text("Text", seg.transform, choice.Names[i], 11, Pal.C(Dim), TextAnchor.MiddleCenter);
+                        txt.horizontalOverflow = HorizontalWrapMode.Wrap;
+                        txt.verticalOverflow = VerticalWrapMode.Truncate;
+                        texts.Add(txt);
+                        seg.onClick = () => choice.Index = index;
+                        segments.Add(seg);
+                    }
+                    if (rows > 1)
+                        for (int pad = end - start; pad < cols; ++pad)
+                            Kit.Flex(Kit.Node("Empty", rowParent).gameObject, 20f);
                 }
                 int shownIndex = -2;
                 _refreshers.Add(() =>
@@ -2478,6 +2516,11 @@ namespace HS2PostProcessing.UI
         private RectTransform BoolRow(RectTransform parent, BoolParam p)
         {
             RectTransform line = Line(parent);
+            if (p.AsCheckbox)
+            {
+                Checkbox(line, p.Label, () => p.Value, v => p.Value = v, p.Tooltip);
+                return line;
+            }
             Label(line, p);
             Kit.Spacer(line);
             Switch(line, p, p.Tooltip);
@@ -2488,42 +2531,34 @@ namespace HS2PostProcessing.UI
         {
             Caption(parent, heading, ruleAbove);
             RectTransform grid = Kit.Node("BoolColumns", parent);
-            Kit.Col(grid.gameObject, 4f);
+            Kit.Col(grid.gameObject, 3f);
 
+            const float rowHeight = 22f;
             for (int i = 0; i < parameters.Count; i += 2)
             {
                 RectTransform row = Kit.Node("BoolColumnRow", grid);
-                Kit.Row(row.gameObject, 8f);
-                Kit.Size(row.gameObject, -1f, RowHeight);
+                Kit.Row(row.gameObject, 6f);
+                Kit.Size(row.gameObject, -1f, rowHeight);
 
                 for (int column = 0; column < 2; ++column)
                 {
                     int index = i + column;
                     if (index >= parameters.Count)
-                        break;
+                    {
+                        Kit.Flex(Kit.Node("Empty", row).gameObject, rowHeight);
+                        continue;
+                    }
 
                     BoolParam p = parameters[index];
-                    RectTransform cell = Kit.Node("BoolColumnCell", row);
-                    Kit.Row(cell.gameObject, 4f);
-                    Kit.Size(cell.gameObject, -1f, RowHeight);
-                    Kit.Flex(cell.gameObject, RowHeight, 1f);
-
-                    Text label = Kit.Text("Label", cell, p.Label, 11, p.Value ? Pal.C(TextC) : Pal.C(Dim));
-                    Kit.Flex(label.gameObject, RowHeight, 1f);
-                    label.horizontalOverflow = HorizontalWrapMode.Wrap;
-                    label.verticalOverflow = VerticalWrapMode.Truncate;
-                    Switch(cell, p, p.Tooltip);
-
+                    Clickable cell = Checkbox(row, p.Label, () => p.Value, v => p.Value = v, p.Tooltip);
                     Func<bool> shown = Visibility(p);
                     if (shown != null)
-                        ShowWhen(cell, shown);
-                    _refreshers.Add(() =>
-                        label.color = p.Value ? Pal.C(TextC) : Pal.C(Dim));
+                        ShowWhen((RectTransform)cell.transform, shown);
                 }
             }
 
             grid.gameObject.AddComponent<LayoutElement>().minHeight =
-                Mathf.CeilToInt(parameters.Count / 2f) * (RowHeight + 4f) - 4f;
+                Mathf.CeilToInt(parameters.Count / 2f) * (rowHeight + 3f) - 3f;
         }
 
         /// <summary>A colour as a small swatch and its red, green and blue (0 to 255); click either for the picker.</summary>
@@ -2886,10 +2921,38 @@ namespace HS2PostProcessing.UI
             }, "Save the current look under this name. An existing preset of that name is replaced.");
             Kit.Size(save.gameObject, 64f, RowHeight);
 
+            float avail = Width - RailWidth - 44f;
+
+            RectTransform filtersCard = Card(_page, false);
+            CardTitle(filtersCard, "Preset filters");
+            RectTransform filtersBody = CardBody(filtersCard);
+            ((VerticalLayoutGroup)filtersBody.GetComponent<VerticalLayoutGroup>()).spacing = 3f;
+            ((VerticalLayoutGroup)filtersBody.GetComponent<VerticalLayoutGroup>()).padding = new RectOffset(8, 8, 0, 8);
+            Note(filtersBody, "What loading a preset loads. Unticked keeps the current value (sky, GI, shadows\u2026) instead of the preset's.");
+            int filterCols = Mathf.Max(2, Mathf.FloorToInt(avail / 112f));
+            var filters = GraphicsPresets.Filters;
+            for (int i = 0; i < filters.Length; i += filterCols)
+            {
+                RectTransform row = Kit.Node("FilterRow", filtersBody);
+                Kit.Row(row.gameObject, 4f);
+                Kit.Size(row.gameObject, -1f, 22f);
+                int end = Mathf.Min(filters.Length, i + filterCols);
+                for (int j = i; j < end; ++j)
+                {
+                    var f = filters[j];
+                    ConfigEntry<bool> entry = _plugin.PresetFilters[f.Key];
+                    string shortName = f.Key.Substring("Load Preset ".Length);
+                    Checkbox(row, shortName, () => entry.Value, v => entry.Value = v,
+                        "Load preset \"" + shortName + "\": tick to load it, untick to keep the current.");
+                }
+                for (int pad = end - i; pad < filterCols; ++pad)
+                    Kit.Flex(Kit.Node("Empty", row).gameObject, 22f);
+            }
+
             RectTransform listCard = Card(_page, false);
             CardTitle(listCard, "Presets");
             RectTransform listBody = CardBody(listCard);
-            ((VerticalLayoutGroup)listBody.GetComponent<VerticalLayoutGroup>()).spacing = 1f;
+            ((VerticalLayoutGroup)listBody.GetComponent<VerticalLayoutGroup>()).spacing = 4f;
             ((VerticalLayoutGroup)listBody.GetComponent<VerticalLayoutGroup>()).padding = new RectOffset(6, 6, 0, 8);
             List<string> presets = new List<string>();
             Write(() => presets = store.List());
@@ -2900,48 +2963,45 @@ namespace HS2PostProcessing.UI
             }
             else
                 Note(listBody, "No presets yet. Save the current look above.");
-            // One list for the one folder: this plugin's presets and the ones Graphics saved there.
-            PresetList(listBody, "presets", presets, (_presetFilter ?? "").Trim(), (preset, label, inFolder) => PresetRow(listBody, preset, label, inFolder));
+            // Adaptive button grid: column count follows the window width, and long libraries scroll
+            // inside the card rather than pushing Defaults far down the page.
+            int columns = Mathf.Max(1, Mathf.FloorToInt(avail / 155f));
+            PresetList(listBody, "presets", presets, (_presetFilter ?? "").Trim(), columns);
             _presetFolderShownFor = _lastPreset;
 
             RectTransform defCard = Card(_page, false);
-            CardTitle(defCard, "Default");
+            CardTitle(defCard, "Defaults");
             RectTransform defBody = CardBody(defCard);
-            ((VerticalLayoutGroup)defBody.GetComponent<VerticalLayoutGroup>()).spacing = 8f;
+            ((VerticalLayoutGroup)defBody.GetComponent<VerticalLayoutGroup>()).spacing = 6f;
+            string currentMode = Plugin.CurrentDefaultType();
             Note(defBody, string.IsNullOrEmpty(_plugin.DefaultPreset.Value)
-                ? "None: the built-in values load at startup and for scenes without a look of their own. Tick a preset above to make it the default."
-                : "\"" + _plugin.DefaultPreset.Value + "\" loads at startup and for scenes without a look of their own.");
-            RectTransform tools = Line(defBody);
-            Button(tools, "Reset to defaults", () =>
+                ? "Each mode loads its own .default file at startup and for scenes without a look of their own. Tick a preset above to override it."
+                : "\"" + _plugin.DefaultPreset.Value + "\" is ticked above and overrides the mode default until unticked or saved here.");
+            foreach (var mode in Plugin.DefaultModes)
             {
-                // The look's values, not the lights' and probes' own: resetting those would write the
-                // defaults onto whichever one is selected in its list.
-                foreach (Module m in _plugin.Modules.Where(m => m.InConfig == false))
-                    foreach (Param p in m.AllParams())
-                        if (p.PerObject == false)
-                            p.Reset();
-                _lastPreset = null;
-            }, "Set every value back to the plugin's built-in default.");
-            Button(tools, "Open folder", () =>
-            {
-                Write(() => Directory.CreateDirectory(store.Folder));
-                Application.OpenURL("file:///" + store.Folder.Replace('\\', '/'));
-            }, store.Folder);
-            Note(defBody, "In Studio the look is also saved with the scene, and scenes saved by Graphics load their look too.");
-
-            RectTransform filtersCard = Card(_page, false);
-            CardTitle(filtersCard, "Preset filters");
-            RectTransform filtersBody = CardBody(filtersCard);
-            ((VerticalLayoutGroup)filtersBody.GetComponent<VerticalLayoutGroup>()).spacing = 1f;
-            Note(filtersBody, "What loading a preset loads. Unticked keeps the current value (sky, GI, shadows\u2026) instead of the preset's.");
-            foreach (var f in GraphicsPresets.Filters)
-            {
-                ConfigEntry<bool> entry = _plugin.PresetFilters[f.Key];
-                RectTransform row = Line(filtersBody);
-                Text lab = Kit.Text("Name", row, Kit.Escape(f.Key.Substring("Load Preset ".Length)), 11, Pal.C(Dim), TextAnchor.MiddleLeft, false);
-                Kit.Flex(lab.gameObject, 22f);
-                SwitchControl(row, () => entry.Value, v => entry.Value = v,
-                    "Load preset \"" + f.Key.Substring("Load Preset ".Length) + "\": tick to load it, untick to keep the current.");
+                string modeKey = mode.Key, modeLabel = mode.Label;
+                bool active = modeKey == currentMode;
+                RectTransform row = Line(defBody);
+                Text lab = Kit.Text("Mode", row, modeLabel, 11, active ? Pal.accent : Pal.C(Dim), TextAnchor.MiddleLeft, active);
+                Kit.Size(lab.gameObject, 88f, RowHeight);
+                Button(row, "Load Default", () => Write(() =>
+                {
+                    _plugin.LoadModeDefault(modeKey);
+                    _lastPreset = null;
+                    _dirty = true;
+                }), "Load " + modeLabel + " default (" + modeKey + ".default).");
+                Button(row, "Save as Default", () => Write(() =>
+                {
+                    _plugin.SaveModeDefault(modeKey);
+                    ShowTab(PresetsTab);
+                }), "Save the current look as " + modeLabel + " default (" + modeKey + ".default).");
+                Button(row, "Factory Reset", () => Write(() =>
+                {
+                    _plugin.RestoreModeDefault(modeKey);
+                    _lastPreset = null;
+                    _dirty = true;
+                    ShowTab(PresetsTab);
+                }), "Restore " + modeLabel + " default to factory defaults and load it.");
             }
 
             RectTransform mapCard = Card(_page, false);
@@ -2979,12 +3039,15 @@ namespace HS2PostProcessing.UI
         /// <summary>The preset whose folder was last opened for it, so a folder shut by hand stays shut.</summary>
         private string _presetFolderShownFor;
 
+        /// <summary>Saved scroll offset inside the Presets card when it scrolls independently.</summary>
+        private float _presetListScrollY;
+
         /// <summary>
-        /// A list of presets by folder: those in the folder itself first, then a header for each
-        /// subfolder with its presets under it while it is open. A filter shows every match, folders
-        /// open or not, and the folder of the preset in use is opened once so that it can be seen.
+        /// A multi-column button grid of presets grouped by folder: top-level presets first, then a
+        /// collapsible header for each subfolder with its presets in a grid underneath. A filter shows
+        /// every match regardless of folder state, and the folder of the active preset opens once.
         /// </summary>
-        private void PresetList(RectTransform body, string listId, List<string> names, string filter, Action<string, string, bool> row)
+        private void PresetList(RectTransform body, string listId, List<string> names, string filter, int columns)
         {
             var folders = new List<string>();
             var inside = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
@@ -3003,22 +3066,67 @@ namespace HS2PostProcessing.UI
                 }
                 list.Add(name);
             }
-            List<string> top;
-            if (inside.TryGetValue("", out top))
-                foreach (string name in top)
-                    row(name, name, false);
-            foreach (string f in folders)
+
+            // Decide open folders up front so we can size the optional inner scroll viewport accurately.
+            var openFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string folder in folders)
             {
-                string folder = f, key = listId + "/" + folder;
+                string key = listId + "/" + folder;
                 List<string> list = inside[folder];
                 if (_lastPreset != null && _presetFolderShownFor != _lastPreset
                     && list.Any(n => string.Equals(n, _lastPreset, StringComparison.OrdinalIgnoreCase)))
                     _openPresetFolders.Add(key);
-                bool open = filter.Length > 0 || _openPresetFolders.Contains(key);
-                Clickable header = Pill(body, "Folder", 24f, 4f, 4f, Color.clear, Pal.C(Hover), 4f);
+                if (filter.Length > 0 || _openPresetFolders.Contains(key))
+                    openFolders.Add(folder);
+            }
+
+            const float tileHeight = 26f, rowGap = 4f, folderHeight = 24f, maxScrollHeight = 300f;
+            float estimated = 0f;
+            List<string> top;
+            if (inside.TryGetValue("", out top) && top.Count > 0)
+                estimated += Mathf.CeilToInt(top.Count / (float)columns) * (tileHeight + rowGap);
+            foreach (string folder in folders)
+            {
+                estimated += folderHeight + rowGap;
+                if (openFolders.Contains(folder))
+                    estimated += Mathf.CeilToInt(inside[folder].Count / (float)columns) * (tileHeight + rowGap);
+            }
+
+            RectTransform container = body;
+            if (estimated > maxScrollHeight)
+            {
+                ScrollRect listScroll;
+                container = ScrollArea(body, maxScrollHeight, out listScroll);
+                Kit.Col(container.gameObject, rowGap);
+                bool restoring = true;
+                listScroll.onValueChanged.AddListener(_ =>
+                {
+                    if (restoring == false)
+                        _presetListScrollY = container.anchoredPosition.y;
+                });
+                _afterLayout.Add(() =>
+                {
+                    if (container == null)
+                        return;
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(container);
+                    float maxY = Mathf.Max(0f, container.rect.height - maxScrollHeight);
+                    container.anchoredPosition = new Vector2(container.anchoredPosition.x, Mathf.Clamp(_presetListScrollY, 0f, maxY));
+                    restoring = false;
+                });
+            }
+
+            if (top != null && top.Count > 0)
+                PresetGrid(container, top, 0, columns, tileHeight, rowGap);
+
+            foreach (string f in folders)
+            {
+                string folder = f, key = listId + "/" + folder;
+                List<string> list = inside[folder];
+                bool open = openFolders.Contains(folder);
+                Clickable header = Pill(container, "Folder", folderHeight, 4f, 4f, Color.clear, Pal.C(Hover), 4f);
                 Kit.Icon("Chevron", header.transform, open ? "down" : "right", Pal.C(Dim));
                 Text title = Kit.Text("Name", header.transform, Kit.Escape(folder.Replace('\\', '/')), 11, Pal.C(Dim), TextAnchor.MiddleLeft, true);
-                Kit.Flex(title.gameObject, 24f);
+                Kit.Flex(title.gameObject, folderHeight);
                 Kit.Text("Count", header.transform, list.Count.ToString(CultureInfo.InvariantCulture), 10, Pal.C(Faint), TextAnchor.MiddleRight);
                 header.tooltip = open ? "Hide the presets in this folder" : "Show the presets in this folder";
                 header.onClick = () =>
@@ -3028,38 +3136,64 @@ namespace HS2PostProcessing.UI
                     ShowTab(PresetsTab);
                 };
                 if (open)
-                    foreach (string name in list)
-                        row(name, name.Substring(folder.Length + 1), true);
+                    PresetGrid(container, list, folder.Length + 1, columns, tileHeight, rowGap);
             }
         }
 
-        /// <summary>A preset: click the name to load it; the tick makes it the default; the cross deletes (click twice).</summary>
-        private void PresetRow(RectTransform parent, string preset, string shown = null, bool inFolder = false)
+        private void PresetGrid(RectTransform parent, List<string> items, int prefixLength, int columns, float tileHeight, float gap)
+        {
+            for (int i = 0; i < items.Count; i += columns)
+            {
+                RectTransform row = Kit.Node("PresetRow", parent);
+                Kit.Row(row.gameObject, gap);
+                Kit.Size(row.gameObject, -1f, tileHeight);
+                int end = Mathf.Min(items.Count, i + columns);
+                for (int j = i; j < end; ++j)
+                {
+                    string preset = items[j];
+                    string label = prefixLength > 0 && preset.Length > prefixLength ? preset.Substring(prefixLength) : preset;
+                    PresetTile(row, preset, label, tileHeight);
+                }
+                for (int pad = end - i; pad < columns; ++pad)
+                    Kit.Flex(Kit.Node("Empty", row).gameObject, tileHeight);
+            }
+        }
+
+        /// <summary>A preset button tile: click to load, tick to make default, cross twice to delete.</summary>
+        private void PresetTile(RectTransform parent, string preset, string shown, float height)
         {
             PresetStore store = _plugin.Presets;
             bool current = string.Equals(_lastPreset, preset, StringComparison.OrdinalIgnoreCase);
-            Clickable row = Pill(parent, "Preset", 26f, inFolder ? 20f : 8f, 4f, current ? Pal.C(Hover) : Color.clear, Pal.C(Hover), 4f);
-            Text label = Kit.Text("Name", row.transform, Kit.Escape(shown ?? preset), 11, current ? Pal.C(TextC) : Pal.C(0xD5D8DD), TextAnchor.MiddleLeft, current);
-            Kit.Flex(label.gameObject, 22f);
-            row.tooltip = string.Format(Lang.T("Load {0}"), preset);
-            row.onClick = () =>
-            {
-                LoadPreset(preset);
-            };
+            Color idleBg = Pal.C(0x31343B), idleHover = Pal.C(0x3E424B);
+            Color activeBg = Pal.Accent(0.24f), activeHover = Pal.Accent(0.32f);
+            Clickable tile = Pill(parent, "Preset", height, 7f, 2f, current ? activeBg : idleBg, current ? activeHover : idleHover, 5f);
+            Kit.Flex(tile.gameObject, height);
+            Image ring = Kit.Ring("Ring", tile.transform, Pal.accent, 5f);
+            ring.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            ring.gameObject.SetActive(current);
+
+            Text label = Kit.Text("Name", tile.transform, Kit.Escape(shown ?? preset), 11, current ? Pal.C(TextC) : Pal.C(0xD5D8DD), TextAnchor.MiddleLeft, current);
+            label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.verticalOverflow = VerticalWrapMode.Truncate;
+            Kit.Flex(label.gameObject, 16f);
+            tile.tooltip = string.Format(Lang.T("Load {0}"), preset);
+            tile.onClick = () => LoadPreset(preset);
             _refreshers.Add(() =>
             {
                 bool selected = string.Equals(_lastPreset, preset, StringComparison.OrdinalIgnoreCase);
                 if (selected == current)
                     return;
                 current = selected;
-                row.normal = selected ? Pal.C(Hover) : Color.clear;
+                tile.normal = selected ? activeBg : idleBg;
+                tile.hover = tile.pressed = selected ? activeHover : idleHover;
+                ring.gameObject.SetActive(selected);
                 label.color = selected ? Pal.C(TextC) : Pal.C(0xD5D8DD);
                 label.fontStyle = selected ? FontStyle.Bold : FontStyle.Normal;
-                row.Refresh();
+                tile.Refresh();
             });
 
             bool isDefault = string.Equals(_plugin.DefaultPreset.Value, preset, StringComparison.OrdinalIgnoreCase);
-            Clickable tick = IconButton((RectTransform)row.transform, "check",
+            Clickable tick = SmallIconButton((RectTransform)tile.transform, "check",
                 isDefault ? "The default. Click to go back to the built-in values." : "Make this the default",
                 () =>
                 {
@@ -3073,7 +3207,7 @@ namespace HS2PostProcessing.UI
             }
 
             float armedAt = -10f;
-            Clickable delete = IconButton((RectTransform)row.transform, "close", "Delete", null);
+            Clickable delete = SmallIconButton((RectTransform)tile.transform, "close", "Delete", null);
             IconView cross = delete.GetComponentInChildren<IconView>();
             delete.onClick = () =>
             {
@@ -3093,6 +3227,18 @@ namespace HS2PostProcessing.UI
                 delete.tooltip = string.Format(Lang.T("Click again to delete {0}"), preset);
                 Tooltip.Show(delete.tooltip);
             };
+        }
+
+        private static Clickable SmallIconButton(RectTransform parent, string icon, string tip, Action act)
+        {
+            Clickable b = Pill(parent, "IconBtn", 18f, 0f, 0f, Color.clear, Pal.C(Hover), 4f);
+            Kit.Size(b.gameObject, 18f, 18f);
+            b.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+            IconView view = Kit.Icon("Icon", b.transform, icon, Pal.C(Faint), 0.78f);
+            b.Tint(Pal.C(Faint), Pal.C(TextC), view);
+            b.tooltip = tip;
+            b.onClick = act;
+            return b;
         }
 
         /// <summary>The head's preset list: a click loads one.</summary>
@@ -3387,6 +3533,70 @@ namespace HS2PostProcessing.UI
             b.tooltip = tip;
             b.onClick = act;
             return b;
+        }
+
+        private static void PaintCheckbox(Paint p, bool state, bool hovered)
+        {
+            float w = p.width, h = p.height;
+            if (state)
+            {
+                p.RoundRect(0.5f, 0.5f, w - 1f, h - 1f, 3f, Pal.accent);
+                Icons.DrawCentred(p, "check", w * 0.5f, h * 0.5f, Pal.onAccent, 0.9f);
+            }
+            else
+            {
+                p.RoundRect(0.5f, 0.5f, w - 1f, h - 1f, 3f, hovered ? Pal.C(Dim) : Pal.C(0x3D4047));
+                p.RoundRect(1.5f, 1.5f, w - 3f, h - 3f, 2f, Pal.C(0x15171B));
+            }
+        }
+
+        /// <summary>
+        /// A compact vector checkbox + label pill: smooth anti-aliased rounded box and SVG checkmark
+        /// drawn through PaintArea so it stays crisp at any UI scale.
+        /// </summary>
+        private Clickable Checkbox(RectTransform parent, string label, Func<bool> get, Action<bool> set, string tip)
+        {
+            bool state = get(), hovered = false;
+            Clickable hit = Pill(parent, "Check", 22f, 4f, 6f, Color.clear, Pal.C(Hover), 4f);
+            Kit.Flex(hit.gameObject, 22f);
+
+            RectTransform boxNode = Kit.Node("Box", hit.transform);
+            Kit.Size(boxNode.gameObject, 14f, 14f);
+            PaintArea box = boxNode.gameObject.AddComponent<PaintArea>();
+            box.raycastTarget = false;
+            box.draw = p => PaintCheckbox(p, state, hovered);
+
+            Text text = Kit.Text("Name", hit.transform, Kit.Escape(label), 11, state ? Pal.C(TextC) : Pal.C(Dim), TextAnchor.MiddleLeft);
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+            Kit.Flex(text.gameObject, 16f);
+
+            hit.gameObject.AddComponent<HoverHandler>().onHover = on =>
+            {
+                if (hovered == on)
+                    return;
+                hovered = on;
+                text.color = on || state ? Pal.C(TextC) : Pal.C(Dim);
+                box.Redraw();
+            };
+
+            Action sync = () =>
+            {
+                bool now = get();
+                if (now == state)
+                    return;
+                state = now;
+                text.color = hovered || state ? Pal.C(TextC) : Pal.C(Dim);
+                box.Redraw();
+            };
+            hit.tooltip = tip;
+            hit.onClick = () =>
+            {
+                set(get() == false);
+                sync();
+            };
+            _refreshers.Add(sync);
+            return hit;
         }
 
         /// <summary>An on/off switch: a 28 by 16 pill whose knob slides right and takes the accent when on.</summary>

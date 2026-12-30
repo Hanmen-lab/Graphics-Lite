@@ -611,7 +611,20 @@ namespace HS2PostProcessing
             Preset.ReadObjects(text, _modules, rekey);
         }
 
-        /// <summary>The configured preset, then Graphics' default file for this mode, then built-in defaults.</summary>
+        internal static readonly (string Key, string Label)[] DefaultModes =
+        {
+            ("MAIN_GAME", "Main Game"),
+            ("TITLE", "Title"),
+            ("MAKER", "Maker"),
+            ("VR_GAME", "VR"),
+            ("STUDIO", "Studio"),
+        };
+
+        internal string DefaultsFolder => Path.Combine(Path.GetDirectoryName(Info.Location), "Resources", "defaults");
+
+        internal string DefaultFilePath(string defaultType) => Path.Combine(DefaultsFolder, defaultType + ".default");
+
+        /// <summary>The configured preset, then Graphics' default file for this mode, then factory/built-in defaults.</summary>
         internal void LoadDefaultPreset()
         {
             LoadDefaultPreset(DefaultPreset.Value, CurrentDefaultType());
@@ -633,7 +646,7 @@ namespace HS2PostProcessing
             }
             // Graphics stores defaults beside its DLL, independently of the user's preset folder.
             // Load the whole look, without the filters used for manually selected presets.
-            string path = Path.Combine(Path.GetDirectoryName(Info.Location), "Resources", "defaults", defaultType + ".default");
+            string path = DefaultFilePath(defaultType);
             if (File.Exists(path))
             {
                 try
@@ -647,11 +660,101 @@ namespace HS2PostProcessing
                     Logger.LogWarning("Could not read the Graphics default '" + path + "': " + e.Message);
                 }
             }
+            byte[] factory = ReadFactoryDefault(defaultType);
+            if (factory != null)
+            {
+                try
+                {
+                    ReadPreset(PresetStore.LoadBytes(factory, defaultType + ".factory"));
+                    Logger.LogInfo("Loaded factory default: " + defaultType);
+                    return;
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    Logger.LogWarning("Could not read the factory default '" + defaultType + "': " + e.Message);
+                }
+            }
             // As a look that says nothing: the modules' own values go back to their defaults, the lights
             // and probes of the scene keep theirs (a plain Reset wrote the defaults onto whichever was
             // selected), and what a module saved of the last scene is forgotten rather than put back.
             foreach (Module m in _modules.Where(m => m.InConfig == false))
                 m.ResetLook();
+        }
+
+        /// <summary>Loads the saved .default for the given mode, falling back to its factory default.</summary>
+        internal void LoadModeDefault(string defaultType)
+        {
+            string path = DefaultFilePath(defaultType);
+            if (File.Exists(path))
+            {
+                ReadPreset(PresetStore.LoadFile(path));
+                Logger.LogInfo("Loaded default: " + defaultType);
+                return;
+            }
+            RestoreModeDefault(defaultType);
+        }
+
+        /// <summary>Saves the current look (without scene lights/probes) as the .default file for the given mode.</summary>
+        internal void SaveModeDefault(string defaultType)
+        {
+            string path = DefaultFilePath(defaultType);
+            Directory.CreateDirectory(DefaultsFolder);
+            File.WriteAllText(path, Preset.Write(_modules, includeObjects: false), new System.Text.UTF8Encoding(false));
+            ClearModeDefaultConfig(defaultType);
+            Logger.LogInfo("Saved new default: " + defaultType);
+        }
+
+        /// <summary>Restores the given mode's .default file to the embedded factory default and loads it.</summary>
+        internal void RestoreModeDefault(string defaultType)
+        {
+            string path = DefaultFilePath(defaultType);
+            byte[] factory = ReadFactoryDefault(defaultType);
+            if (factory != null)
+            {
+                ReadPreset(PresetStore.LoadBytes(factory, defaultType + ".factory"));
+                Directory.CreateDirectory(DefaultsFolder);
+                File.WriteAllBytes(path, factory);
+            }
+            else
+            {
+                if (File.Exists(path))
+                    File.Delete(path);
+                foreach (Module m in _modules.Where(m => m.InConfig == false))
+                    m.ResetLook();
+            }
+            ClearModeDefaultConfig(defaultType);
+            Logger.LogMessage("Restored " + defaultType + " to factory defaults.");
+        }
+
+        private void ClearModeDefaultConfig(string defaultType)
+        {
+            ConfigEntry<string> entry = defaultType == "VR_GAME" ? DefaultVr
+                : defaultType == "MAKER" ? DefaultMaker
+                : defaultType == "TITLE" ? DefaultTitle
+                : defaultType == "STUDIO" ? DefaultPreset
+                : DefaultMainGame;
+            if (string.IsNullOrEmpty(entry.Value) == false)
+                entry.Value = "";
+        }
+
+        private static byte[] ReadFactoryDefault(string defaultType)
+        {
+            using (Stream stream = System.Reflection.Assembly.GetExecutingAssembly()
+                .GetManifestResourceStream("HS2PostProcessing.Defaults." + defaultType + ".factory"))
+            {
+                if (stream == null)
+                    return null;
+                var bytes = new byte[stream.Length];
+                int read = 0;
+                while (read < bytes.Length)
+                {
+                    int n = stream.Read(bytes, read, bytes.Length - read);
+                    if (n <= 0)
+                        break;
+                    read += n;
+                }
+                return bytes;
+            }
         }
 
         /// <summary>
@@ -674,7 +777,7 @@ namespace HS2PostProcessing
             LoadDefaultPreset(name, type);
         }
 
-        private static string CurrentDefaultType()
+        internal static string CurrentDefaultType()
         {
             if (StudioAPI.InsideStudio)
                 return "STUDIO";

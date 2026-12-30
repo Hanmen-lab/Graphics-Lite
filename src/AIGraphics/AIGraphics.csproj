@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <!-- Graphics for AI-Shoujo: the sources and resources of ../HS2PostProcessing, built against that
        game's libraries with the AI symbol set (see Plugin.cs). Nothing is kept in this folder but
        the project itself. -->
@@ -37,6 +37,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\HS2PostProcessing\Resources\Graphics\*" LogicalName="HS2PostProcessing.Graphics.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\HS2PostProcessing\Resources\defaults\*.factory" LogicalName="HS2PostProcessing.Defaults.%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_off.png" LogicalName="HS2PostProcessing.Graphics.toolbar_off.png" />
     <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_on.png" LogicalName="HS2PostProcessing.Graphics.toolbar_on.png" />
     <EmbeddedResource Include="..\HS2PostProcessing\Resources\toolbar_dof_off.png" LogicalName="HS2PostProcessing.Graphics.toolbar_dof_off.png" Condition="Exists('..\HS2PostProcessing\Resources\toolbar_dof_off.png')" />

@@ -30,6 +30,9 @@ namespace HS2PostProcessing.Core
         /// </summary>
         public string Box;
 
+        /// <summary>When above 0, draws a choice as a segmented button grid with at most this many columns instead of a dropdown.</summary>
+        public int SegmentColumns;
+
         /// <summary>Listed under the section's "More settings" rather than with the rest.</summary>
         public bool Advanced;
 
@@ -432,6 +435,8 @@ namespace HS2PostProcessing.Core
     internal sealed class BoolParam : Param
     {
         public readonly bool Default;
+        /// <summary>When true, renders as a checkbox (box on the left, label on the right) instead of a toggle switch.</summary>
+        public bool AsCheckbox;
         private bool _value;
 
         public BoolParam(string key, bool value, string label = null, string tooltip = null)
@@ -791,6 +796,12 @@ namespace HS2PostProcessing.Core
         public static T When<T>(this T param, Func<bool> condition) where T : Param
         {
             param.ShownWhen = condition;
+            return param;
+        }
+
+        public static T Segments<T>(this T param, int columns) where T : Param
+        {
+            param.SegmentColumns = columns;
             return param;
         }
     }

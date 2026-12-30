@@ -228,8 +228,12 @@ namespace HS2PostProcessing.Core
         /// <summary>Graphics .default files use the same MessagePack payload as .preset files.</summary>
         internal static string LoadFile(string path)
         {
-            string name = Path.GetFileName(path);
-            byte[] bytes = File.ReadAllBytes(path);
+            return LoadBytes(File.ReadAllBytes(path), Path.GetFileName(path));
+        }
+
+        /// <summary>Reads a preset from raw bytes (either this plugin's text or Graphics' MessagePack).</summary>
+        internal static string LoadBytes(byte[] bytes, string name)
+        {
             int start = bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF ? 3 : 0;
             if (IsText(bytes, start))
                 return Encoding.UTF8.GetString(bytes, start, bytes.Length - start);
