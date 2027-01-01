@@ -163,6 +163,17 @@ namespace HS2PostProcessing.UI
                 }) },
             { "tab-aa", D(15, 15, 0.75f, (p, o, k, c) => S(p, o, k, c, "M3 16l4-12 4 12M4.5 11.5h5M13 16l3-8", 1.5f)) },
             { "tab-presets", D(15, 15, 0.75f, (p, o, k, c) => S(p, o, k, c, "M5 3h10v14l-5-3.5-5 3.5z", 1.5f)) },
+            { "tab-about", D(15, 15, 0.75f, (p, o, k, c) =>
+                {
+                    Ring(p, o, k, c, 10f, 10f, 6.5f, 1.5f);
+                    Dot(p, o, k, c, 10f, 6.8f, 1f);
+                    S(p, o, k, c, "M10 9.5v4.5", 1.6f);
+                }) },
+            { "tab-upgrade", D(15, 15, 0.75f, (p, o, k, c) =>
+                {
+                    Ring(p, o, k, c, 10f, 10f, 6.5f, 1.5f);
+                    S(p, o, k, c, "M10 13.5V6.5M7 9.5l3-3 3 3", 1.5f);
+                }) },
             { "tab-settings", D(15, 15, 0.75f, (p, o, k, c) =>
                 {
                     Ring(p, o, k, c, 10f, 10f, 2.6f, 1.5f);

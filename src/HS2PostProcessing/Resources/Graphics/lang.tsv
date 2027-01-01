@@ -1624,3 +1624,42 @@ FOCUS ON CHARACTER	キャラクターにフォーカス	캐릭터에 초점	对�
 No characters	キャラクターがいません	캐릭터 없음	没有角色
 Focus on character	キャラクターにフォーカス	캐릭터에 초점	对焦到角色
 Focus on this character's face	このキャラクターの顔にフォーカス	이 캐릭터의 얼굴에 초점	对焦到该角色的脸部
+About	情報	정보	关于
+Version	バージョン	버전	版本
+Features	機能	기능	功能
+Upgrade to Full Version	フルバージョンへアップグレード	정식 버전으로 업그레이드	升级到完整版
+Engine Upgrade	エンジンアップグレード	엔진 업그레이드	引擎升级
+Performance	パフォーマンス	성능	性能
+Graphics Features	グラフィックス機能	그래픽 기능	图形功能
+Upgrade	アップグレード	업그레이드	升级
+Want the full visual toolkit? Upgrade to the full version of HS2 Post Processing to unlock:	完全なビジュアルツールキットをお求めですか？フル版の HS2 Post Processing にアップグレードすると、以下が利用できます：	전체 비주얼 툴킷이 필요하신가요? 정식 버전의 HS2 Post Processing으로 업그레이드하여 다음 기능을 잠금 해제하세요:	想要完整的视觉工具集？升级到完整版 HS2 Post Processing 即可解锁：
+Releases	リリース	릴리스	发布版本
+Issues	課題	이슈	问题反馈
+Open the GitHub repository in your browser.	ブラウザーで GitHub リポジトリを開きます。	브라우저에서 GitHub 저장소를 엽니다.	在浏览器中打开 GitHub 仓库。
+Open the Releases page in your browser.	ブラウザーでリリースページを開きます。	브라우저에서 릴리스 페이지를 엽니다.	在浏览器中打开 Releases 页面。
+Open the Issues page in your browser.	ブラウザーで Issues ページを開きます。	브라우저에서 이슈 페이지를 엽니다.	在浏览器中打开 Issues 页面。
+Post-processing plugin for AIGirl and HoneySelect2.\nFree Lite edition built on the latest HS2 Post Processing stack with essential features, core fixes, and optimizations.	AIGirl および HoneySelect2 向けのポストプロセスプラグイン。\n最新の HS2 Post Processing スタックをベースにした無料 Lite 版で、主要機能・コア修正・最適化を含みます。	AIGirl 및 HoneySelect2용 포스트 프로세싱 플러그인입니다.\n최신 HS2 Post Processing 스택을 기반으로 핵심 기능, 주요 수정 사항 및 최적화를 담은 무료 Lite 에디션입니다.	适用于 AIGirl 和 HoneySelect2 的后期处理插件。\n基于最新 HS2 Post Processing 堆栈打造的免费 Lite 版，包含核心功能、基础修复与性能优化。
+New fast UI with search, themes, custom sub-tabs, and crisp scaling	検索、テーマ、カスタムサブタブ、鮮明なスケーリングを備えた新しい高速 UI	검색, 테마, 사용자 지정 하위 탭 및 선명한 스케일링을 지원하는 새로운 고속 UI	全新的高速界面，支持搜索、主题、自定义子标签和清晰缩放
+Volumetric Lights (engine 1) and Aura 2 (when its plugin is installed)	ボリュメトリックライト (エンジン 1) および Aura 2 (プラグイン導入時)	볼류메트릭 라이트(엔진 1) 및 Aura 2(플러그인 설치 시)	体积光（引擎 1）和 Aura 2（安装对应插件时可用）
+Sky (cubemaps, ground projection, Enhanced Sky Shader)	空 (キューブマップ、地上投影、Enhanced Sky Shader)	하늘(큐브맵, 지면 투영, Enhanced Sky Shader)	天空（立方体贴图、地面投影、Enhanced Sky Shader）
+Deferred decals (HS2), underwater (LuxWater)	ディファードデカール (HS2)、水中表現 (LuxWater)	디퍼드 데칼(HS2), 수중 효과(LuxWater)	延迟贴花（HS2）、水下效果（LuxWater）
+Subsurface scattering: new HSSSS	サブサーフェススキャタリング：新しい HSSSS	서브서피스 스캐터링: 새로운 HSSSS	次表面散射：全新 HSSSS
+Standard Post Processing Stack V2 Effects	標準の Post Processing Stack V2 エフェクト	표준 Post Processing Stack V2 이펙트	标准 Post Processing Stack V2 后期特效
+Color grading (LDR, HDR, AgX)	カラーグレーディング (LDR、HDR、AgX)	컬러 그레이딩(LDR, HDR, AgX)	调色（LDR、HDR、AgX）
+Anti-aliasing: FXAA, SMAA, TAA, CTAA, FSR3, MSAA	アンチエイリアス：FXAA、SMAA、TAA、CTAA、FSR3、MSAA	안티앨리어싱: FXAA, SMAA, TAA, CTAA, FSR3, MSAA	抗锯齿：FXAA、SMAA、TAA、CTAA、FSR3、MSAA
+Timeline integration (Studio): animate effect parameters, lights, and probes with keyframes	Timeline 連携 (Studio)：エフェクトのパラメーター、ライト、プローブをキーフレームでアニメーション化	Timeline 연동(Studio): 키프레임으로 이펙트 파라미터, 라이트 및 프로브 애니메이션화	Timeline 集成（Studio）：使用关键帧为特效参数、灯光和探针制作动画
+Next-gen shadows: NGSS and contact shadows	次世代シャドウ：NGSS とコンタクトシャドウ	차세대 그림자: NGSS 및 콘택트 섀도	次世代阴影：NGSS 与接触阴影
+Atmosphere & weather: Volumetric Lights 2 with volumes, atmospheric fog, rain, raindrops, and frost	大気と天候：ボリューム対応 Volumetric Lights 2、大気フォグ、雨、雨粒、霜	대기 및 날씨: 볼륨을 지원하는 Volumetric Lights 2, 대기 안개, 비, 빗방울 및 서리	大气与天气：支持体积区域的 Volumetric Lights 2、大气雾、雨、雨滴和霜冻
+Advanced lighting & reflections: Radiant GI, planar reflections, Stochastic SSR, and Shiny SSR	高度なライティングと反射：Radiant GI、平面反射、Stochastic SSR、Shiny SSR	고급 라이팅 및 반사: Radiant GI, 평면 반사, Stochastic SSR 및 Shiny SSR	高级光照与反射：Radiant GI、平面反射、Stochastic SSR 和 Shiny SSR
+Enhanced post-processing: Beautify bloom & sun flares, Advanced DoF, and Oklab color grading	強化されたポストプロセス：Beautify ブルーム＆サンフレア、Advanced DoF、Oklab カラーグレーディング	향상된 포스트 프로세싱: Beautify 블룸 및 태양 플레어, Advanced DoF, Oklab 컬러 그레이딩	增强后期处理：Beautify 泛光与太阳光晕、高级景深（Advanced DoF）和 Oklab 调色
+Extra lens & creative effects: lens distortion, chromatic distortion, sharpen, stylize, and glitch effects	追加レンズ＆クリエイティブエフェクト：レンズ歪み、色収差歪み、シャープン、スタイライズ、グリッチ	추가 렌즈 및 크리에이티브 효과: 렌즈 왜곡, 색수차 왜곡, 샤픈, 스타일라이즈 및 글리치 효과	更多镜头与创意特效：镜头畸变、色差畸变、锐化、风格化和故障特效
+Performance tools: the Optimize tab	パフォーマンスツール：Optimize タブ	성능 도구: Optimize 탭	性能工具：Optimize 优化标签页
+Personal technical support	個別のテクニカルサポート	개인 기술 지원	一对一技术支持
+Play Honey Select 2 on a modern Unity engine — without touching your original game.	元のゲームに触れることなく、モダンな Unity エンジンで Honey Select 2 をプレイできます。	원본 게임을 건드리지 않고 최신 Unity 엔진에서 Honey Select 2를 플레이하세요.	无需改动原版游戏，即可在现代 Unity 引擎上畅玩 Honey Select 2。
+The port unlocks DirectX 12 and other modern rendering paths, with far better CPU and GPU utilization. The difference is especially dramatic on high-end hardware: depending on the scene, powerful GPUs see anywhere from 30% up to 500% higher framerates compared to the original game. Scenes that previously bottlenecked on a single CPU core or an outdated DX11 pipeline finally scale with your hardware.	このポートは DirectX 12 やその他のモダンなレンダリングパスを解放し、CPU と GPU の活用効率を大幅に向上させます。特にハイエンド環境では違いが顕著で、シーンによっては高性能 GPU で元のゲーム比 30%〜最大 500% のフレームレート向上を実現します。これまで CPU 単一コアや古い DX11 パイプラインでボトルネックになっていたシーンも、ハードウェア性能に応じてスケールします。	이 포트는 DirectX 12 및 기타 최신 렌더링 경로를 지원하여 CPU와 GPU 활용도를 크게 높여줍니다. 특히 하이엔드 하드웨어에서 차이가 극명하며, 씬에 따라 고성능 GPU에서는 원본 게임 대비 30%에서 최대 500%까지 높은 프레임레이트를 얻을 수 있습니다. 그동안 단일 CPU 코어나 구형 DX11 파이프라인에 병목이 걸리던 씬도 이제 하드웨어 성능에 맞게 확장됩니다.	该移植版解锁了 DirectX 12 及其他现代渲染路径，大幅提升 CPU 与 GPU 利用率。在高端硬件上差距尤为明显：根据场景不同，高性能 GPU 可比原版游戏获得 30% 至高达 500% 的帧率提升。以往受限于单核 CPU 或老旧 DX11 管线的场景，如今终于能充分发挥你的硬件性能。
+RTX Ray tracing — real-time ray-traced lighting and reflections.	RTX レイトレーシング — リアルタイムのレイトレーシングライティングと反射。	RTX 레이 트레이싱 — 실시간 레이 트레이싱 라이팅 및 반사.	RTX 光线追踪 — 实时光追光照与反射。
+DLSS / FSR upscaling — higher effective resolution and framerate with modern upscalers. No frame gen yet.	DLSS / FSR アップスケール — モダンなアップスケーラーによる高い実効解像度とフレームレート（フレーム生成は未対応）。	DLSS / FSR 업스케일링 — 최신 업스케일러로 더 높은 실효 해상도와 프레임레이트 제공(프레임 생성은 아직 미지원).	DLSS / FSR 超分辨率 — 借助现代超分技术获得更高有效分辨率与帧率（暂不支持帧生成）。
+Ray Reconstruction — effectively reduces the RT noise and artifacts.	Ray Reconstruction — レイトレーシングのノイズやアーティファクトを効果的に低減。	Ray Reconstruction — RT 노이즈와 아티팩트를 효과적으로 감소.	光线重建（Ray Reconstruction）— 有效降低光追噪点与伪影。
+Better shader compilation, modern HDR output, and up-to-date graphics driver support.	より優れたシェーダーコンパイル、モダンな HDR 出力、最新のグラフィックスドライバー対応。	개선된 셰이더 컴파일, 최신 HDR 출력 및 최신 그래픽 드라이버 지원.	更出色的着色器编译、现代 HDR 输出以及最新的显卡驱动支持。
+Choose a platform to support the project and get access:	プロジェクトを支援してアクセス権を取得するプラットフォームを選択してください：	프로젝트를 후원하고 이용 권한을 받을 플랫폼을 선택하세요:	选择支持项目并获取访问权限的平台：
+Coming soon	近日公開	곧 공개 예정	即将推出

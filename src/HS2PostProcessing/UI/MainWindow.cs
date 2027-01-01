@@ -38,6 +38,15 @@ namespace HS2PostProcessing.UI
         private const float MinHeight = 360f;
         private const float KnobInset = 6f;
         private const string PresetsTab = "Presets";
+        private const string AboutTab = "About";
+        private const string UpgradeTab = "Upgrade";
+        private const string RepoUrl = "https://github.com/Hanmen-lab/Graphics-Lite";
+        private const string FullPatreonUrl = "https://www.patreon.com/hanmen/posts/graphics-plugin-131828068";
+        private const string FullGumroadUrl = "https://hanmen.gumroad.com/l/gfxdev";
+        private const string FullAfdianUrl = "https://afdian.com/p/33d7befc8df611efbf5952540025c377";
+        private const string EnginePatreonUrl = "https://www.patreon.com/hanmen/posts/honey-select-2-6-177409721?source=storefront";
+        private const string EngineGumroadUrl = "https://hanmen.gumroad.com/l/ahquah";
+        private const string EngineAfdianUrl = "https://afdian.com/item/2fa79fb0f16211f1886452540083324c";
 
         // The stylesheet's colours, in the reference palette Pal themes from.
         private const uint Chrome = 0x1F2126, PageBg = 0x24272C, CardBg = 0x2A2D33, CardOff = 0x26292E, CardEdge = 0x2F3238;
@@ -615,7 +624,7 @@ namespace HS2PostProcessing.UI
             Kit.Col(_railList.gameObject, 1f);
         }
 
-        /// <summary>The rail: the tabs, then Presets and Settings at the foot as in Graphics.</summary>
+        /// <summary>The rail: the tabs, then Presets, Settings and About at the foot.</summary>
         private void BuildRail()
         {
             Clear(_railList);
@@ -639,6 +648,8 @@ namespace HS2PostProcessing.UI
                 RailItem(Tabs.Name(Tab.Settings), Tabs.Short(Tab.Settings), IconOf(Tab.Settings), null);
                 RailSubTabs(Tab.Settings);
             }
+            RailItem(AboutTab, AboutTab, "tab-about", null);
+            RailItem(UpgradeTab, UpgradeTab, "tab-upgrade", () => true, HighlightColor(), alwaysDot: true);
         }
 
         private bool SubTabsInRail => _plugin.Window.SubTabs.Value == Modules.WindowSettings.SubTabStyle.Rail;
@@ -672,7 +683,7 @@ namespace HS2PostProcessing.UI
         private const float RailSubHeight = 24f;
         private const int RailSubIndent = 32;
 
-        private void RailItem(string name, string label, string icon, Func<bool> active)
+        private void RailItem(string name, string label, string icon, Func<bool> active, Color? dotColor = null, bool alwaysDot = false)
         {
             bool on = _tab == name && _search == null;
             Clickable item = Pill(_railList, "Tab", 28f, 8f, 8f, on ? Pal.C(Hover) : Color.clear, on ? Pal.C(Hover) : Pal.C(CardBg), 5f);
@@ -688,13 +699,13 @@ namespace HS2PostProcessing.UI
                 _search = null;
                 ShowTab(name);
             };
-            if (active != null && on == false)
+            if (active != null && (on == false || alwaysDot))
             {
                 RectTransform badge = Kit.Node("Dot", view.transform);
                 badge.anchorMin = badge.anchorMax = new Vector2(1f, 1f);
                 badge.sizeDelta = new Vector2(6f, 6f);
                 badge.anchoredPosition = new Vector2(0f, -1f);
-                DotView(badge, active, Pal.accent);
+                DotView(badge, active, dotColor ?? Pal.accent);
             }
         }
 
@@ -1222,8 +1233,9 @@ namespace HS2PostProcessing.UI
             _chrome.Add(_headChrome);
             BuildRail();
 
+            bool special = tab == PresetsTab || tab == AboutTab || tab == UpgradeTab;
             Tab? current = null;
-            if (_search == null && tab != PresetsTab)
+            if (_search == null && special == false)
                 current = TabsInUse().First(x => Tabs.Name(x) == tab);
             BuildSubTabs(current);
             // A card opens with a movement only where it was closed a moment ago: on another page it
@@ -1235,12 +1247,16 @@ namespace HS2PostProcessing.UI
                 _wasFolded.Clear();
             }
 
-            bool cards = _search == null && tab != PresetsTab;
+            bool cards = _search == null && special == false;
             bool fill = OpenPage(cards ? page : null);
             if (_search != null)
                 BuildSearchPage();
             else if (tab == PresetsTab)
                 BuildPresetsPage();
+            else if (tab == AboutTab)
+                BuildAboutPage();
+            else if (tab == UpgradeTab)
+                BuildUpgradePage();
             else if (fill)
             {
                 Tab t = current.Value;
@@ -3269,6 +3285,271 @@ namespace HS2PostProcessing.UI
             {
                 Plugin.Logger.LogMessage("Preset: " + e.Message);
             }
+        }
+        #endregion
+
+        #region About
+        private const int AboutTitleSize = 14;
+        private const int AboutTextSize = 13;
+        private const int AboutCardPad = 18;
+
+        private static bool IsLightTheme()
+        {
+            Color bg = Pal.C(CardBg);
+            return bg.r * 0.299f + bg.g * 0.587f + bg.b * 0.114f > 0.5f;
+        }
+
+        /// <summary>Universal highlight colour for callout cards and markers, legible on both dark and light themes.</summary>
+        private static Color HighlightColor()
+        {
+            return IsLightTheme() ? Pal.Hex(0xC68B00) : Pal.Hex(0xF2C94C);
+        }
+
+        /// <summary>Bright yellow-green highlight colour for engine upgrade callouts, legible on both dark and light themes.</summary>
+        private static Color EngineHighlightColor()
+        {
+            return IsLightTheme() ? Pal.Hex(0x5C8F00) : Pal.Hex(0xB5F238);
+        }
+
+        private void ApplyInfoPagePadding()
+        {
+            VerticalLayoutGroup pageLayout = _page.GetComponent<VerticalLayoutGroup>();
+            pageLayout.padding = new RectOffset(16, 16, 14, 18);
+            pageLayout.spacing = 12f;
+        }
+
+        private void BuildAboutPage()
+        {
+            ApplyInfoPagePadding();
+
+            RectTransform infoCard = Card(_page, false);
+            AboutCardTitle(infoCard, "Graphics Lite");
+            RectTransform infoBody = AboutCardBody(infoCard, 8f);
+            InfoRow(infoBody, "Version", Plugin.Version);
+            AboutNote(infoBody, "Post-processing plugin for AIGirl and HoneySelect2.\nFree Lite edition built on the latest HS2 Post Processing stack with essential features, core fixes, and optimizations.");
+            Kit.Size(Kit.Node("Gap", infoBody).gameObject, -1f, 2f);
+            RectTransform linksRow = Line(infoBody);
+            Kit.Size(linksRow.gameObject, -1f, 26f);
+            AboutButton(linksRow, "GitHub", () => Application.OpenURL(RepoUrl), "Open the GitHub repository in your browser.");
+            AboutButton(linksRow, "Releases", () => Application.OpenURL(RepoUrl + "/releases"), "Open the Releases page in your browser.");
+            AboutButton(linksRow, "Issues", () => Application.OpenURL(RepoUrl + "/issues"), "Open the Issues page in your browser.");
+
+            RectTransform keptCard = Card(_page, false);
+            AboutCardTitle(keptCard, "Features");
+            RectTransform keptBody = AboutCardBody(keptCard, 6f);
+            Bullet(keptBody, "New fast UI with search, themes, custom sub-tabs, and crisp scaling");
+            Bullet(keptBody, "Volumetric Lights (engine 1) and Aura 2 (when its plugin is installed)");
+            Bullet(keptBody, "Sky (cubemaps, ground projection, Enhanced Sky Shader)");
+            Bullet(keptBody, "Deferred decals (HS2), underwater (LuxWater)");
+            Bullet(keptBody, "Subsurface scattering: new HSSSS");
+            Bullet(keptBody, "SEGI");
+            Bullet(keptBody, "Standard Post Processing Stack V2 Effects");
+            Bullet(keptBody, "Color grading (LDR, HDR, AgX)");
+            Bullet(keptBody, "Anti-aliasing: FXAA, SMAA, TAA, CTAA, FSR3, MSAA");
+            Bullet(keptBody, "Timeline integration (Studio): animate effect parameters, lights, and probes with keyframes");
+        }
+
+        private void BuildUpgradePage()
+        {
+            ApplyInfoPagePadding();
+
+            Color highlight = HighlightColor();
+            RectTransform fullCard = HighlightCard(_page, highlight);
+            AboutCardTitle(fullCard, "Upgrade to Full Version", highlight);
+            RectTransform fullBody = AboutCardBody(fullCard, 6f);
+            Text lead = Kit.Paragraph("Lead", fullBody, "Want the full visual toolkit? Upgrade to the full version of HS2 Post Processing to unlock:", AboutTextSize, Pal.C(TextC));
+            lead.lineSpacing = 1.25f;
+            Bullet(fullBody, "Next-gen shadows: NGSS and contact shadows", highlight);
+            Bullet(fullBody, "Atmosphere & weather: Volumetric Lights 2 with volumes, atmospheric fog, rain, raindrops, and frost", highlight);
+            Bullet(fullBody, "Advanced lighting & reflections: Radiant GI, planar reflections, Stochastic SSR, and Shiny SSR", highlight);
+            Bullet(fullBody, "Enhanced post-processing: Beautify bloom & sun flares, Advanced DoF, and Oklab color grading", highlight);
+            Bullet(fullBody, "Extra lens & creative effects: lens distortion, chromatic distortion, sharpen, stylize, and glitch effects", highlight);
+            Bullet(fullBody, "Performance tools: the Optimize tab", highlight);
+            Bullet(fullBody, "Personal technical support", highlight);
+            Kit.Size(Kit.Node("Gap", fullBody).gameObject, -1f, 4f);
+            HighlightButton(fullBody, "Upgrade", highlight, () => OpenUpgradeWindow("Upgrade to Full Version", highlight, FullPatreonUrl, FullGumroadUrl, FullAfdianUrl));
+
+            Color engineHighlight = EngineHighlightColor();
+            RectTransform engineCard = HighlightCard(_page, engineHighlight);
+            AboutCardTitle(engineCard, "Engine Upgrade", engineHighlight);
+            RectTransform engineBody = AboutCardBody(engineCard, 6f);
+            Text engineLead = Kit.Paragraph("Lead", engineBody, "Play Honey Select 2 on a modern Unity engine \u2014 without touching your original game.", AboutTextSize, Pal.C(TextC));
+            engineLead.lineSpacing = 1.25f;
+            AboutSubHeading(engineBody, "Performance");
+            Bullet(engineBody, "The port unlocks DirectX 12 and other modern rendering paths, with far better CPU and GPU utilization. The difference is especially dramatic on high-end hardware: depending on the scene, powerful GPUs see anywhere from 30% up to 500% higher framerates compared to the original game. Scenes that previously bottlenecked on a single CPU core or an outdated DX11 pipeline finally scale with your hardware.", engineHighlight);
+            AboutSubHeading(engineBody, "Graphics Features");
+            Bullet(engineBody, "RTX Ray tracing \u2014 real-time ray-traced lighting and reflections.", engineHighlight);
+            Bullet(engineBody, "DLSS / FSR upscaling \u2014 higher effective resolution and framerate with modern upscalers. No frame gen yet.", engineHighlight);
+            Bullet(engineBody, "Ray Reconstruction \u2014 effectively reduces the RT noise and artifacts.", engineHighlight);
+            Bullet(engineBody, "Better shader compilation, modern HDR output, and up-to-date graphics driver support.", engineHighlight);
+            Kit.Size(Kit.Node("Gap", engineBody).gameObject, -1f, 4f);
+            HighlightButton(engineBody, "Upgrade", engineHighlight, () => OpenUpgradeWindow("Engine Upgrade", engineHighlight, EnginePatreonUrl, EngineGumroadUrl, EngineAfdianUrl));
+        }
+
+        private void OpenUpgradeWindow(string title, Color accent, string patreonUrl, string gumroadUrl, string afdianUrl)
+        {
+            ClosePopup();
+            const float width = 300f;
+
+            Image backdrop = Kit.Box("Backdrop", _popups, new Color(0f, 0f, 0f, 0.45f));
+            backdrop.raycastTarget = true;
+            backdrop.rectTransform.Fill();
+            backdrop.gameObject.AddComponent<Clickable>().onDown = e => ClosePopup();
+
+            Image win = Kit.Box("UpgradeWindow", _popups, Pal.C(PageBg), 8f);
+            win.raycastTarget = true;
+            RectTransform rect = win.rectTransform;
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.sizeDelta = new Vector2(width, 0f);
+            Kit.Col(win.gameObject, 0f);
+            win.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            win.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            CanvasGroup appearing = win.gameObject.AddComponent<CanvasGroup>();
+            Tween(PopupTime, win, t => appearing.alpha = t);
+
+            RectTransform head = Kit.Node("Head", rect);
+            head.gameObject.AddComponent<LayoutElement>().preferredHeight = HeadHeight;
+            Image headBg = Kit.Box("Bg", head, Pal.C(Chrome));
+            headBg.rectTransform.Fill();
+            headBg.raycastTarget = true;
+            Kit.Box("Border", head, Pal.C(0x111215)).rectTransform.Css(0f, float.NaN, 0f, 0f, float.NaN, 1f);
+            RectTransform headRow = Kit.Node("Row", head).Fill(14f, 0f, 6f, 1f);
+            Kit.Row(headRow.gameObject, 6f);
+            Kit.Text("Title", headRow, title, AboutTextSize, accent, TextAnchor.MiddleLeft, true);
+            new Spacer(headRow);
+            IconButton(headRow, "close", "Close", ClosePopup);
+
+            DragHandler drag = headBg.gameObject.AddComponent<DragHandler>();
+            Vector2 start = Vector2.zero, mouse = Vector2.zero;
+            drag.onBeginDrag = e =>
+            {
+                start = rect.anchoredPosition;
+                mouse = e.position / _canvas.scaleFactor;
+            };
+            drag.onDrag = e =>
+            {
+                float scale = _canvas.scaleFactor;
+                Vector2 at = start + e.position / scale - mouse;
+                Vector2 area = _popups.rect.size;
+                at.x = Mathf.Clamp(at.x, 40f - width, area.x - 40f);
+                at.y = Mathf.Clamp(at.y, -(area.y - HeadHeight), 0f);
+                rect.anchoredPosition = new Vector2(Mathf.Round(at.x * scale), Mathf.Round(at.y * scale)) / scale;
+            };
+
+            RectTransform body = Kit.Node("Body", rect);
+            Kit.Col(body.gameObject, 8f, new RectOffset(16, 16, 12, 16));
+            AboutNote(body, "Choose a platform to support the project and get access:");
+            PlatformButton(body, "Patreon", patreonUrl);
+            PlatformButton(body, "Gumroad", gumroadUrl);
+            PlatformButton(body, "Afdian", afdianUrl);
+
+            Color border = new Color(accent.r, accent.g, accent.b, 0.85f);
+            Kit.Ring("Border", rect, border, 8f, 1.5f).gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+            Vector2 pos = new Vector2(
+                _win.anchoredPosition.x + (_win.sizeDelta.x - width) * 0.5f,
+                _win.anchoredPosition.y - (_win.sizeDelta.y - rect.rect.height) * 0.5f);
+            pos.x = Mathf.Clamp(pos.x, 0f, Mathf.Max(0f, _popups.rect.width - width));
+            pos.y = Mathf.Clamp(pos.y, -Mathf.Max(0f, _popups.rect.height - rect.rect.height), 0f);
+            rect.anchoredPosition = new Vector2(Mathf.Round(pos.x), Mathf.Round(pos.y));
+            _popupRect = rect;
+        }
+
+        private static void PlatformButton(RectTransform parent, string name, string url)
+        {
+            Clickable b = Pill(parent, "PlatformBtn", 32f, 12f, 8f, Pal.C(0x393C43), Pal.C(0x44474E), 5f);
+            Kit.Ring("Ring", b.transform, Pal.C(CardEdge), 5f).gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            Text label = Kit.Text("Text", b.transform, name, AboutTextSize, Pal.C(TextC), TextAnchor.MiddleLeft, true);
+            Kit.Spacer(b.transform);
+            IconView icon = Kit.Icon("Icon", b.transform, "popout", Pal.C(Dim));
+            b.Tint(Pal.C(Dim), Pal.C(TextC), icon);
+            b.tooltip = string.IsNullOrEmpty(url) ? "Coming soon" : url;
+            b.onClick = () =>
+            {
+                if (string.IsNullOrEmpty(url) == false)
+                    Application.OpenURL(url);
+            };
+        }
+
+        private static void AboutSubHeading(RectTransform parent, string title)
+        {
+            Kit.Size(Kit.Node("Gap", parent).gameObject, -1f, 2f);
+            Text heading = Kit.Paragraph("SubHeading", parent, title, AboutTextSize, Pal.C(TextC));
+            heading.fontStyle = FontStyle.Bold;
+            heading.lineSpacing = 1.2f;
+        }
+
+        private static Clickable HighlightButton(RectTransform parent, string text, Color accent, Action act)
+        {
+            Color hover = Color.Lerp(accent, Color.white, 0.14f);
+            Color pressed = Color.Lerp(accent, Color.black, 0.1f);
+            Clickable b = Pill(parent, "HighlightBtn", 30f, 12f, 5f, accent, hover, 5f);
+            b.pressed = pressed;
+            b.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+            float lum = accent.r * 0.299f + accent.g * 0.587f + accent.b * 0.114f;
+            Color onHighlight = lum > 0.53f ? Pal.Hex(0x1B1D21) : Color.white;
+            Kit.Text("Text", b.transform, text, AboutTextSize, onHighlight, TextAnchor.MiddleCenter, true);
+            b.onClick = act;
+            return b;
+        }
+
+        private static RectTransform HighlightCard(RectTransform parent, Color accent)
+        {
+            Color baseBg = Surface(CardBg);
+            Color bg = Color.Lerp(baseBg, new Color(accent.r, accent.g, accent.b, baseBg.a), 0.06f);
+            Image card = Kit.Box("HighlightCard", parent, bg, 6f);
+            Kit.Col(card.gameObject, 0f);
+            Color border = new Color(accent.r, accent.g, accent.b, 0.8f);
+            Kit.Ring("Ring", card.transform, border, 6f, 1.5f).gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            return card.rectTransform;
+        }
+
+        private static void AboutCardTitle(RectTransform card, string title, Color? color = null)
+        {
+            RectTransform head = Kit.Node("Head", card);
+            Kit.Row(head.gameObject, 8f, AboutCardPad, AboutCardPad);
+            Kit.Size(head.gameObject, -1f, 38f);
+            Kit.Text("Name", head, title, AboutTitleSize, color ?? Pal.C(TextC), TextAnchor.MiddleLeft, true);
+        }
+
+        private static RectTransform AboutCardBody(RectTransform card, float spacing)
+        {
+            RectTransform body = Kit.Node("Body", card);
+            Kit.Col(body.gameObject, spacing, new RectOffset(AboutCardPad, AboutCardPad, 4, 16));
+            return body;
+        }
+
+        private static void AboutNote(RectTransform parent, string text)
+        {
+            Text note = Kit.Paragraph("Note", parent, text, AboutTextSize, Pal.C(Dim));
+            note.lineSpacing = 1.25f;
+        }
+
+        private static void AboutButton(RectTransform parent, string text, Action act, string tip)
+        {
+            Clickable b = Button(parent, text, act, tip);
+            Kit.Flex(b.gameObject, 26f);
+            Text label = b.GetComponentInChildren<Text>();
+            if (label != null)
+                label.fontSize = AboutTextSize;
+        }
+
+        private static void Bullet(RectTransform parent, string text, Color? dotColor = null)
+        {
+            string prefix = "<color=" + Pal.Html(dotColor ?? Pal.accent) + ">\u2022</color>  ";
+            Text item = Kit.Paragraph("Item", parent, prefix + Lang.T(text), AboutTextSize, Pal.C(Dim));
+            item.lineSpacing = 1.25f;
+        }
+
+        private static void InfoRow(RectTransform parent, string label, string value)
+        {
+            RectTransform row = Line(parent);
+            Text name = Kit.Text("Name", row, label, AboutTextSize, Pal.C(Dim), TextAnchor.MiddleLeft);
+            Kit.Size(name.gameObject, LabelWidth, RowHeight);
+            Text val = Kit.Text("Value", row, Kit.Escape(value), AboutTextSize, Pal.C(TextC), TextAnchor.MiddleLeft);
+            Kit.Flex(val.gameObject, RowHeight);
         }
         #endregion
 
