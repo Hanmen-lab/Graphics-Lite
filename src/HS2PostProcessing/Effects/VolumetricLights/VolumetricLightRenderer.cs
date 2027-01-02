@@ -59,6 +59,7 @@ namespace HS2PostProcessing.Effects
 
         private Camera _camera;
         private CommandBuffer _preLightPass;
+        private CameraEvent? _attachedEvent;
 
         private Matrix4x4 _viewProj;
         private Material _blitAddMaterial;
@@ -186,13 +187,36 @@ namespace HS2PostProcessing.Effects
             }
         }
 
+        private void SyncPreLightPass()
+        {
+            if (_camera == null || _preLightPass == null)
+                return;
+
+            bool forward = _camera.actualRenderingPath == RenderingPath.Forward;
+            if (forward)
+                _camera.depthTextureMode |= DepthTextureMode.Depth; // not =: TAA and CTAA need the motion vectors
+
+            CameraEvent want = forward ? CameraEvent.AfterDepthTexture : CameraEvent.BeforeLighting;
+            if (_attachedEvent == want)
+                return;
+
+            if (_attachedEvent.HasValue)
+                _camera.RemoveCommandBuffer(_attachedEvent.Value, _preLightPass);
+
+            _camera.AddCommandBuffer(want, _preLightPass);
+            _attachedEvent = want;
+        }
+
+        private void DetachPreLightPass()
+        {
+            if (_camera != null && _preLightPass != null && _attachedEvent.HasValue)
+                _camera.RemoveCommandBuffer(_attachedEvent.Value, _preLightPass);
+            _attachedEvent = null;
+        }
+
         void OnEnable()
         {
-            //_camera.RemoveAllCommandBuffers();
-            if (_camera.actualRenderingPath == RenderingPath.Forward)
-                _camera.AddCommandBuffer(CameraEvent.AfterDepthTexture, _preLightPass);
-            else
-                _camera.AddCommandBuffer(CameraEvent.BeforeLighting, _preLightPass);
+            SyncPreLightPass();
 
             //foreach (VolumetricLight volumetricLight in Resources.FindObjectsOfTypeAll<VolumetricLight>())
             //    volumetricLight.enabled = true;
@@ -203,11 +227,7 @@ namespace HS2PostProcessing.Effects
 
         void OnDisable()
         {
-            //_camera.RemoveAllCommandBuffers();
-            if (_camera.actualRenderingPath == RenderingPath.Forward)
-                _camera.RemoveCommandBuffer(CameraEvent.AfterDepthTexture, _preLightPass);
-            else
-                _camera.RemoveCommandBuffer(CameraEvent.BeforeLighting, _preLightPass);
+            DetachPreLightPass();
 
             //foreach (VolumetricLight volumetricLight in Resources.FindObjectsOfTypeAll<VolumetricLight>())
             //    volumetricLight.enabled = false;
@@ -321,11 +341,17 @@ namespace HS2PostProcessing.Effects
             }
         }
 
+        void OnPreCull()
+        {
+            SyncPreLightPass();
+        }
+
         /// <summary>
         /// 
         /// </summary>
         public void OnPreRender()
         {
+            SyncPreLightPass();
             Matrix4x4 proj = Matrix4x4.Perspective(_camera.fieldOfView, _camera.aspect, 0.01f, _camera.farClipPlane);
 
             if (UnityEngine.XR.XRSettings.enabled)
